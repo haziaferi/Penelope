@@ -314,3 +314,14 @@ this was a naming and package-identity change only, not a design change.
   *before* installing this version — Backup & Restore reads across the rename (accepts
   files tagged `patina`), but there's no path for a package-identity change to carry data
   across automatically the way an in-place update would.
+
+## How changes land
+
+Changes reach `main` only through pull requests, merged by the owner after CI passes;
+nothing is pushed to `main` directly. Releases are tagged `vX.Y.Z` (see `SPEC.md`, R47
+and R50).
+
+## Licence
+
+The code is licensed under the GNU General Public License v3.0 (`LICENSE`). The vendored
+Fraunces font keeps its SIL Open Font License (`www/fonts/OFL.txt`).

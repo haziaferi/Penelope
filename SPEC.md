@@ -644,7 +644,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `settings` | the phone's |
 | `today` | the phone's; an unconfirmed deep prompt the file already completed moves on to the next |
 
-**Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin), and the cases under `node --test`, since Node is not installed on the build machine.
+**Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. The same cases pass under `node --test` in CI (R51). Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin).
 
 **Acceptance:** The R41 cases in `tests/penelope-cases.js` pass under `node --test tests/`.
 
@@ -735,7 +735,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** The first public release is 1.0.0. `package.json` `version` and `versionName` are always the same `X.Y.Z`, and `versionCode` grows by one with each release.
 
-**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. `tools/check-versions.js` compares them, and the release tag too; `ci.yml` and `release.yml` run it. Not checked: the script has not run, since Node is not installed on the build machine.
+**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. `tools/check-versions.js` compares them, and the release tag too; `ci.yml` and `release.yml` run it. Checked 2026-12-10 in the first CI run on `main`: it printed "versions match: 1.0.0". Not checked: that it fails on a mismatch.
 
 **Acceptance:** CI fails when `versionName` and `package.json` `version` differ.
 
@@ -746,6 +746,8 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 ### D-R48 · Code licence
 
 **Rule:** The code is licensed GPL-3.0. The vendored Fraunces font keeps its SIL OFL licence.
+
+**Evidence:** `LICENSE` is the standard 674-line GPL-3.0 text, the same file as in five other local repositories; `www/fonts/OFL.txt` sits beside the font; the README's "Licence" section names both. Checked 2026-12-10.
 
 **Acceptance:** `LICENSE` holds the GPL-3.0 text, and the font's licence file sits beside it in `www/fonts/`.
 
@@ -763,6 +765,8 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Keystore, `keystore.properties`, signing passwords | gitignored; CI reads GitHub secrets |
 | `android/local.properties`, `.idea/`, build output | gitignored |
 | Every push | runs `publish_check.py` as the pre-push hook |
+
+**Evidence:** `haziaferi/Penelope` created public on 2026-12-10. Before the first push, `publish_check.py --history` found nothing in 114 files, 3 commits and their authors (the GitHub noreply address); a planted local path in a test file was caught, so the check can fail. The pre-commit and pre-push hooks are installed in the build machine's checkout and ran on the first push.
 
 **Acceptance:** `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
 
@@ -790,7 +794,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | CodeQL advanced | languages `javascript-typescript`, `java-kotlin`, `actions` | every pull request and weekly |
 | Release | signed APK attached to the GitHub Release | tag `vX.Y.Z` |
 
-**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. Not checked: no workflow has run, since the repository has no GitHub remote; the Gradle tasks were not run locally either, because the wrapper wanted to download Gradle 8.11.1 and that was stopped.
+**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. First run on `main`, 2026-12-10: unit tests and CodeQL passed; the build failed with exit code 126 because `android/gradlew` was stored without its execute bit, which the pull request after it fixes. Not checked: the release workflow, which needs the shared key (R46).
 
 **Acceptance:** All five jobs exist and the pull-request jobs are required checks on `main`.
 
@@ -812,7 +816,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
 | Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
 
-**Evidence:** `tests/penelope-cases.js` holds 19 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. Checked 2026-12-10: all 19 pass in the browser. Not checked: the run under Node, which is not installed on the build machine; CI (R51) will run it.
+**Evidence:** `tests/penelope-cases.js` holds 19 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. Checked 2026-12-10: all 19 pass in the browser, and under `node --test` in the first CI run on `main` (19 pass, 0 fail).
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 

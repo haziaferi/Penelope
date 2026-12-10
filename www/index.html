@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Native pinch-zoom is intentionally off: this app has a fixed topbar and bottom
+       nav, and free-form OS-level zoom stretches those out of the viewport instead of
+       just the text. Settings > Dimensione testo (--font-scale in style.css) is the
+       supported way to make everything bigger, with a 100% floor. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Penelope</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#7e492c" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <!-- iOS: Safari ignores the manifest for install behavior, so these three do the work
+       manifest.webmanifest does on other platforms — standalone display, status bar style,
+       and the Home Screen icon shown after "Add to Home Screen". -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Penelope" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <div class="topbar">
+      <div class="brand">Penelope</div>
+      <button class="support-fab" id="supportFab" data-i18n="support.fabLabel" data-i18n-aria="support.fabAria" aria-label="Supporto">☎ Supporto</button>
+    </div>
+
+    <div id="saveWarning" class="save-warning" role="alert" hidden data-i18n="saveWarning.text">
+      Non è stato possibile salvare i tuoi progressi su questo dispositivo. Prova a liberare un po' di spazio, oppure esporta un backup dalla schermata Impostazioni non appena possibile.
+    </div>
+
+    <main>
+      <!-- OGGI -->
+      <section class="screen active" id="screen-today">
+        <h1 class="page-title" data-i18n="today.pageTitle">Gli spunti di oggi</h1>
+        <p class="page-sub" id="todaySubline"></p>
+        <div id="todayCards"></div>
+      </section>
+
+      <!-- PROGRESSI -->
+      <section class="screen" id="screen-progress">
+        <h1 class="page-title" data-i18n="progress.pageTitle">Progressi</h1>
+        <p class="page-sub" data-i18n="progress.pageSub">A che punto è ogni percorso. Il contenuto di ciò che scrivi non viene mai salvato — solo quale spunto hai usato, e quando.</p>
+        <div id="progressList"></div>
+      </section>
+
+      <!-- SAPERE (glossario + ricerca, in due schede) -->
+      <section class="screen" id="screen-sapere">
+        <h1 class="page-title" data-i18n="sapere.pageTitle">Sapere</h1>
+        <p class="page-sub" data-i18n="sapere.pageSub">I concetti psicologici dietro ai cinque percorsi, e la ricerca che li sostiene.</p>
+
+        <div class="search-field" id="sapereSearchField">
+          <svg class="search-field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M17 17l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" id="sapereSearchInput" class="search-field-input" data-i18n-placeholder="sapere.searchPlaceholder" placeholder="Cerca nel glossario e nelle ricerche…" autocomplete="off">
+          <button type="button" class="search-field-clear" id="sapereSearchClear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="segmented" id="sapereSegmented">
+          <button class="active" data-view="glossario" data-i18n="sapere.tabGlossary">Glossario</button>
+          <button data-view="ricerche" data-i18n="sapere.tabResearch">Ricerche</button>
+        </div>
+
+        <div class="view active" id="view-glossario"></div>
+        <div class="view" id="view-ricerche"></div>
+        <div class="view" id="view-sapere-search"></div>
+      </section>
+
+      <!-- IMPOSTAZIONI -->
+      <section class="screen" id="screen-settings">
+        <h1 class="page-title" data-i18n="settings.pageTitle">Impostazioni</h1>
+        <p class="page-sub" data-i18n="settings.pageSub">Scegli quali temi ti senti a tuo agio a esplorare in questo momento. Puoi cambiare idea quando vuoi.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="openRoadmapBtn" style="margin-bottom:var(--space-md);" data-i18n="settings.roadmapButton">Come si relazionano i percorsi</button>
+        <div id="tracksToggleList"></div>
+
+        <h1 class="page-title section-heading" data-i18n="settings.languageHeading">Lingua</h1>
+        <p class="page-sub" data-i18n="settings.languageSub">La lingua dei testi e degli spunti dell'app.</p>
+        <div class="card" id="languageCard"></div>
+
+        <h1 class="page-title section-heading" data-i18n="settings.fontSizeHeading">Dimensione testo</h1>
+        <p class="page-sub" data-i18n="settings.fontSizeSub">Ingrandisce i testi in tutta l'app, incluso il menù in basso.</p>
+        <div class="card" id="fontSizeCard"></div>
+
+        <h1 class="page-title section-heading" data-i18n="settings.reminderHeading">Promemoria giornaliero</h1>
+        <div class="card" id="reminderCard"></div>
+
+        <h1 class="page-title section-heading" data-i18n="settings.backupHeading">Backup e ripristino</h1>
+        <p class="page-sub" data-i18n="settings.backupSub">Salva i tuoi progressi in un file a tua scelta, o ripristinali da uno — tutto sul dispositivo, senza account né connessione a internet. Utile prima di cambiare telefono.</p>
+        <div class="card" id="backupCard"></div>
+      </section>
+    </main>
+
+    <div class="bottomnav">
+      <div class="bottomnav-inner">
+        <button class="nav-btn active" data-screen="today"><span class="nav-icon">◐</span><span data-i18n="nav.today">Oggi</span></button>
+        <button class="nav-btn" data-screen="progress"><span class="nav-icon">◔</span><span data-i18n="nav.progress">Progressi</span></button>
+        <button class="nav-btn" data-screen="sapere"><span class="nav-icon">❦</span><span data-i18n="nav.sapere">Sapere</span></button>
+        <button class="nav-btn" data-screen="settings"><span class="nav-icon">⚙</span><span data-i18n="nav.settings">Impostazioni</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/pwa.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/queue-engine.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/export-import.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

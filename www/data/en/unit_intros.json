@@ -1,0 +1,272 @@
+[
+ {
+  "track": "0",
+  "unit_num": 1,
+  "intro": "This phase is just building a raw record — noticing what pulled a reaction out of you, and what you did without quite deciding to. Nothing here needs to be figured out yet; Phase 2 is where patterns get looked for. For now, the only job is accurate noticing."
+ },
+ {
+  "track": "0",
+  "unit_num": 2,
+  "intro": "With a week or so of noticing behind you, this phase turns backward: reading across what Phase 1 generated for anything that shows up more than once. A pattern that appears in only one entry is probably a Tuesday; one that appears in four is worth paying attention to."
+ },
+ {
+  "track": "0",
+  "unit_num": 3,
+  "intro": "This phase is unlike any other in the app: instead of only writing alone, it asks you to actually pose a question to someone who knows you. Self-observation has a blind spot by definition — there are things about you that are more visible from outside than from within — and this is the one place built specifically to borrow someone else’s vantage point."
+ },
+ {
+  "track": "0",
+  "unit_num": 4,
+  "intro": "This closing phase asks you to look back across everything so far and sort it — what actually energized you, what quietly drained you — less as a verdict than as raw material for deciding where to focus once you move into the tracks that follow."
+ },
+ {
+  "track": "A",
+  "unit_num": 1,
+  "intro": "DBT’s biosocial theory suggests that intense emotional patterns often develop from a transaction between a person’s natural emotional sensitivity and an environment that struggled to validate or make sense of that sensitivity. This theme helps you see your own emotional history and current patterns clearly, without assigning yourself blame."
+ },
+ {
+  "track": "A",
+  "unit_num": 2,
+  "intro": "Self-compassion is placed early, right after understanding your patterns, because it tends to make the harder work ahead — distress tolerance, difficult emotions, assertiveness — more possible, not less rigorous. This theme has no DBT-specific source; it draws on self-compassion research (Kristin Neff, Chris Germer, and related work) that sits alongside DBT well."
+ },
+ {
+  "track": "A",
+  "unit_num": 3,
+  "intro": "Dialectics means holding two seemingly opposite truths at once and finding a synthesis, rather than getting stuck in all-or-nothing thinking. “Walking the middle path” applies this to relationships, balancing acceptance with the push for change."
+ },
+ {
+  "track": "A",
+  "unit_num": 4,
+  "intro": "DBT mindfulness centers on “wise mind” — a synthesis of emotion mind and reasonable mind — and a set of “what” skills (observe, describe, participate) and “how” skills (nonjudgmentally, one-mindfully, effectively). A closing thread on loving-kindness and balancing “doing” with “being” widens the practice outward.\n\n*Note: if you’re also using Track B, its Modules 1–7 cover much of this same ground through an ACT lens. You don’t need both — see Start Here.*"
+ },
+ {
+  "track": "A",
+  "unit_num": 5,
+  "intro": "Crisis survival skills (distraction, self-soothing, improving the moment, weighing pros and cons) are meant to help you get through overwhelming moments without making the situation worse — not to solve the underlying problem. *These prompts assume the underlying skills have already been taught by a therapist, skills group, or source manual; this theme is for reflecting on and personalizing skills you already know. If you are in crisis right now, please pause and use the resources in the safety note at the top of this track rather than working through prompts alone.*"
+ },
+ {
+  "track": "A",
+  "unit_num": 6,
+  "intro": "Radical acceptance means fully acknowledging reality as it is, without necessarily approving of it, in order to stop the added suffering that comes from fighting what has already happened or what currently is."
+ },
+ {
+  "track": "A",
+  "unit_num": 7,
+  "intro": "This theme focuses on accurately identifying emotions, understanding what function they serve, and checking whether a reaction fits the facts. Anger gets particular attention here — it’s common, often misunderstood, and responds well to the same skills as any other emotion, with a few of its own wrinkles."
+ },
+ {
+  "track": "A",
+  "unit_num": 8,
+  "intro": "This theme covers acting opposite to an emotion’s urge when the emotion doesn’t fit the facts, solving real problems that emotions point to, building regular mastery and positive experience, and reducing the physical vulnerability factors (sleep, food, substances, movement) that raise your baseline reactivity."
+ },
+ {
+  "track": "A",
+  "unit_num": 9,
+  "intro": "Assertiveness sits between passivity and aggression: expressing what you think, feel, and need directly and honestly, while respecting both yourself and the other person. This theme covers making effective requests, setting boundaries, and saying what’s true — including anger — in ways that are actually heard."
+ },
+ {
+  "track": "A",
+  "unit_num": 10,
+  "intro": "This theme covers keeping relationships healthy through gentleness, genuine interest, and validation, while staying fair, honest, and true to your own values so relationships don’t come at the cost of self-respect."
+ },
+ {
+  "track": "A",
+  "unit_num": 11,
+  "intro": "Compassion widens outward here — from the self-compassion of Theme 2 toward genuine care for others, including people who are difficult to feel warmth toward. This theme has no single-DBT-module source; it draws on compassion-practice research that complements DBT’s loving-kindness work from Theme 4."
+ },
+ {
+  "track": "A",
+  "unit_num": 12,
+  "intro": "Chain analysis means examining, in detail, the events, thoughts, and feelings that lead up to a problem behavior and what follows it, in order to find earlier points where a different choice becomes possible. Alongside this, DBT emphasizes building a genuinely meaningful life so that difficult behaviors become less necessary in the first place."
+ },
+ {
+  "track": "A",
+  "unit_num": 13,
+  "intro": "Repairing what conflict and disconnection have damaged, and building the capacity to turn toward difficulty — including painful history — without being overwhelmed by it. Several Tier 3–4 prompts here touch deeper material; pacing, and professional support where relevant, matter more in this theme than in most others."
+ },
+ {
+  "track": "A",
+  "unit_num": 14,
+  "intro": "These closing prompts are intentionally the most demanding in the track — they ask you to draw on more than one theme at once, which is closer to how skills actually get used in real life. Consider working through this theme only after spending real time in at least several of the themes above, and treat it as an ongoing practice to revisit rather than a one-time finish line."
+ },
+ {
+  "track": "B",
+  "unit_num": 1,
+  "intro": "Like Track A’s mindfulness unit, this borrows DBT’s three states of mind — Emotion Mind, Reasonable Mind, and their synthesis, Wise Mind — but leans more ACT: rather than training you to shift deliberately into Wise Mind, the aim here is just to notice, without judgment, which state you’re already in. If you’re also using Track A, its mindfulness unit covers the same three states more directly as a skill to practice; here they’re more a lens for observing than a target to hit."
+ },
+ {
+  "track": "B",
+  "unit_num": 2,
+  "intro": "Observing, in ACT terms, means letting an experience arrive and pass without immediately naming, judging, or acting on it — the raw noticing that has to happen before any of the other skills in this track are possible. It’s deliberately the least “doing” unit in the whole track."
+ },
+ {
+  "track": "B",
+  "unit_num": 3,
+  "intro": "Where observing is wordless noticing, describing is putting words to what was noticed — factually, without the interpretive layer (“my chest feels tight” rather than “I’m having a panic attack”). ACT treats this distinction as one of the more reliable ways to loosen a thought’s grip on you."
+ },
+ {
+  "track": "B",
+  "unit_num": 4,
+  "intro": "Nonjudgment doesn’t mean pretending something is fine when it isn’t — it means separating the fact of an experience from the evaluation stacked on top of it (“this is hard” rather than “this is bad, and I’m bad for struggling with it”). Most people find the evaluation, not the experience itself, is what actually hurts."
+ },
+ {
+  "track": "B",
+  "unit_num": 5,
+  "intro": "One-Mindfulness is doing one thing at a time, fully — not because multitasking is a moral failing, but because attention split across several things is attention given fully to none of them. This unit is as much about noticing when you’ve drifted as it is about the doing itself."
+ },
+ {
+  "track": "B",
+  "unit_num": 6,
+  "intro": "Participating means throwing yourself into an experience instead of standing slightly outside it, narrating or evaluating as you go. It’s the most active of DBT’s “what” skills, and often the hardest for people who default to self-monitoring."
+ },
+ {
+  "track": "B",
+  "unit_num": 7,
+  "intro": "Effectiveness is choosing what actually works in a given moment over what feels righter or more satisfying — “being right” and “being effective” aren’t always the same thing, and this unit asks which one you’re actually optimizing for."
+ },
+ {
+  "track": "B",
+  "unit_num": 8,
+  "intro": "Radical acceptance means acknowledging reality exactly as it is, without the added suffering of fighting the fact that it’s true — which is different from approving of it or giving up on changing it. Willingness is the active companion to acceptance: choosing to have an experience rather than struggle against having it, since the struggle itself is usually what costs the most."
+ },
+ {
+  "track": "B",
+  "unit_num": 9,
+  "intro": "Defusion is the ACT skill of relating to a thought as a mental event passing through, rather than as literal truth you have to obey or argue with — the same thought, held a little more loosely. It doesn’t require the thought to be false; it just loosens how tightly it’s gripping you."
+ },
+ {
+  "track": "B",
+  "unit_num": 10,
+  "intro": "In ACT, values and goals aren’t the same thing: a value is a chosen direction (“being generous”) that’s never finished, while a goal is a checkable outcome along that direction (“call a friend this week”). This unit asks you to name the direction before the next check-box."
+ },
+ {
+  "track": "B",
+  "unit_num": 11,
+  "intro": "Self-as-context is the observing “you” that has been present for every thought, feeling, and role you’ve ever had, without being any one of them — the sky, in the classic ACT metaphor, rather than the weather passing through it. It’s usually the most abstract unit in this track, and the one worth rereading rather than rushing."
+ },
+ {
+  "track": "B",
+  "unit_num": 12,
+  "intro": "Worry is mostly made of words — rehearsing, predicting, narrating — which is part of why it can feel endless: there’s no sensation to complete, just more talk to generate. This unit turns the earlier defusion and observing skills on worry specifically, rather than trying to reason your way out of it."
+ },
+ {
+  "track": "B",
+  "unit_num": 13,
+  "intro": "An urge, watched rather than acted on or fought, tends to behave like a wave — it rises, peaks, and recedes on its own, usually faster than it feels like it will from the inside. This unit is about testing that directly, in small ways, rather than taking it on faith."
+ },
+ {
+  "track": "B",
+  "unit_num": 14,
+  "intro": "Validating someone doesn’t mean agreeing they’re right — it means confirming that their reaction makes sense given how they see things, which is a different, and lower, bar. This unit turns that same skill inward too: most people are far quicker to validate a friend’s reaction than their own."
+ },
+ {
+  "track": "B",
+  "unit_num": 15,
+  "intro": "**This module deliberately stays at the level of present-moment grounding and general awareness. It does not ask you to recall, describe, or process specific traumatic memories — that kind of work benefits from being done with a trained trauma therapist, at a pace they can help you set. If any of these prompts bring up more than feels manageable, that’s a signal to pause and reach out for support, not a sign you’re doing it wrong.**"
+ },
+ {
+  "track": "B",
+  "unit_num": 16,
+  "intro": "**This module stays strictly at the level of gentle, nonjudgmental body awareness — noticing sensations and thoughts as they arise, the way earlier modules approached urges and emotions — rather than offering any eating behavior, food, weight, or exercise guidance. This module is not a treatment for disordered eating. If any of these prompts bring up more than feels manageable, or if you recognize a pattern of restriction, bingeing, purging, or persistent body-image distress in yourself, please consider reaching out to a professional who specializes in eating disorders — this kind of pattern responds well to real support. (Track D, `05_eating_recovery.md`, goes further into this territory and is built for exactly this.)**"
+ },
+ {
+  "track": "C",
+  "unit_num": 0,
+  "intro": "Trauma-informed and schema-based approaches agree that affect-regulation capacity must precede processing difficult material. The “window of tolerance” concept (van der Kolk; Ogden) describes the optimal arousal zone where processing is possible without flooding or shutdown — felt safety (Porges’ polyvagal theory) is a biological prerequisite for this kind of work. Memory reconsolidation research (Ecker, Ticic & Hulley) shows that lasting change comes from “mismatch” experiences — moments where a safe, caring experience contradicts an old prediction. This phase begins building the internal “safe witness” that will later provide those mismatch experiences. No inner child or adolescent work should begin without this foundation."
+ },
+ {
+  "track": "C",
+  "unit_num": 1,
+  "intro": "IFS identifies the first step of working with any exiled part as *finding and focusing* — locating the part without merging with it, sensing toward it with curiosity. Schema Therapy similarly emphasizes mode awareness before mode work. Naming an internal state (affect labeling) measurably reduces amygdala reactivity (Lieberman et al., 2007) — making the implicit explicit is itself regulatory. This phase establishes the capacity to *be with* the child without being *overtaken* by the child."
+ },
+ {
+  "track": "C",
+  "unit_num": 2,
+  "intro": "Schema Therapy identifies five core emotional needs whose frustration in childhood creates lasting maladaptive patterns: safe attachment, autonomy/competence, freedom to express needs and emotions, spontaneity and play, and realistic limits. Attachment theory (Bowlby, Ainsworth) explains how unmet needs become relational templates — internal working models carried into adult relationships. This phase creates a needs inventory that becomes the foundation for reparenting work in Phase 8."
+ },
+ {
+  "track": "C",
+  "unit_num": 3,
+  "intro": "Beck’s cognitive model holds that automatic negative thoughts are surface expressions of deeper core beliefs about self, others, and the world, identifiable through the *downward arrow technique* — repeatedly asking “and if that were true, what would that mean about you?” until you reach an unconditional belief (J. Beck, 2011). Young’s Schema Therapy extends this into 18 Early Maladaptive Schemas across five domains (disconnection/rejection, impaired autonomy, impaired limits, other-directedness, overvigilance/inhibition). These schemas operate largely outside conscious awareness, encoded procedurally; naming them explicitly is the first step toward change."
+ },
+ {
+  "track": "C",
+  "unit_num": 4,
+  "intro": "Gilbert’s Compassion-Focused Therapy distinguishes external shame (believing others view you negatively) from internal shame (a self-directed sense of defectiveness), maintained by an overactive threat system and an underactive soothing system. Deliberately activating the soothing system through self-compassion measurably shifts autonomic tone (Longe et al., 2010) and reduces self-critical rumination — with better outcomes than self-esteem-focused approaches, because self-compassion isn’t contingent on performance (Neff, 2003; Germer & Neff, 2013). Brown’s shame research adds that shame thrives in secrecy and dissolves through empathic witness."
+ },
+ {
+  "track": "C",
+  "unit_num": 5,
+  "intro": "Greenberg’s Emotion-Focused Therapy distinguishes primary adaptive emotions (the real grief or anger, responding to genuine loss or threat) from secondary emotions that cover them — the goal is accessing the primary emotion and letting it run to completion. Bonanno’s bereavement research shows grief is oscillating rather than linear, and that genuinely feeling and expressing it predicts recovery, while cognitive avoidance maintains chronic grief. Levine’s Somatic Experiencing model adds that emotions mobilized but never discharged are stored in the body as incomplete actions — the cry never cried, the rage never expressed — which the following practices aim to let complete in a safe context."
+ },
+ {
+  "track": "C",
+  "unit_num": 6,
+  "intro": "Fredrickson’s Broaden-and-Build Theory (2001) shows positive emotional experience isn’t a reward for finishing grief work — it independently expands cognitive and behavioral repertoires and builds lasting psychological resources. Stuart Brown’s play research identifies play deprivation as a measurable developmental deficit with adult consequences (rigidity, reduced creativity, impaired social attunement). This phase is deliberately placed after grief work, as a counterbalance, not a postponed reward."
+ },
+ {
+  "track": "C",
+  "unit_num": 7,
+  "intro": "Van der Kolk’s research and Levine’s Somatic Experiencing framework converge on a central finding: early adverse experience is encoded somatically — in posture, tissue tone, autonomic regulation — in ways verbal narrative alone can’t fully reach. Ogden’s Sensorimotor Psychotherapy identifies “procedural action tendencies” — incomplete defensive responses (braced shoulders, a collapsed posture) that once communicated something and now run automatically, requiring physical rather than only verbal completion."
+ },
+ {
+  "track": "C",
+  "unit_num": 8,
+  "intro": "Schema Therapy’s *limited reparenting* has your own Healthy Adult mode provide, toward your Vulnerable Child, what a good-enough caregiver would have: validation, warmth, and encouragement of authentic expression. Memory reconsolidation research (Ecker, Ticic & Hulley, 2012) supplies the mechanism: when an old emotional memory is reactivated and met with a felt experience that contradicts the old prediction, a window opens during which the memory can genuinely be updated — this reparenting imagery is not fantasy, it’s a neurobiologically coherent intervention."
+ },
+ {
+  "track": "C",
+  "unit_num": 9,
+  "intro": "IFS defines exiles as the parts carrying the core pain, shame, grief, and fear of early adverse experience, typically pushed out of awareness by managers (perfectionism, people-pleasing) and firefighters (dissociation, distraction, rage) to keep the system from being overwhelmed. Anderson, Sweezy & Schwartz’s unburdening protocol finds the exile, identifies what it carries, has the Self witness it, and invites release. Van der Kolk’s research confirms avoidance maintains distress while graduated, titrated approach — accessing without flooding — promotes integration; this phase is built around that titration, not around forcing a breakthrough."
+ },
+ {
+  "track": "C",
+  "unit_num": 10,
+  "intro": "Erikson’s fifth psychosocial stage — Identity vs. Role Confusion — names the central task of adolescence: forming a coherent sense of self integrating past identifications with present values and direction. Failure to navigate this, through environmental pressure or early trauma, leaves an “identity residue” that continues organizing adult experience. Marcia’s four identity statuses (Achievement, Moratorium, Foreclosure, Diffusion) give this residue a shape you can name; foreclosed and diffused statuses are linked to adult internalizing symptoms (Crocetti et al., 2013)."
+ },
+ {
+  "track": "C",
+  "unit_num": 11,
+  "intro": "Eisenberger et al.’s fMRI research (2003, *Science*) found social exclusion activates the same brain regions as physical pain — explaining why adolescent rejection is experienced as catastrophic, not merely unpleasant. Nolen-Hoeksema’s rumination research shows these wounds often seed ruminative patterns (replaying humiliation, scanning for rejection) that persist into adulthood. Elkind’s “imaginary audience” construct — the adolescent sense of being constantly watched and judged — helps locate where that internalized panel of judges still operates in adult life."
+ },
+ {
+  "track": "C",
+  "unit_num": 12,
+  "intro": "Greenberg’s EFT distinguishes primary adaptive anger (a genuine response to violation or thwarted need, functioning as information) from secondary anger (defensive anger masking vulnerability). Adolescent anger is frequently primary anger responding to genuine injustice — excessive control, invalidation, powerlessness — that adults treated as pathological. Blos identified individuation as adolescence’s central psychological work; when thwarted or punished, that developmental energy gets trapped, surfacing in adulthood as either chronic compliance or indiscriminate rebellion. ACT reframes the question from “what am I rebelling against?” to “what am I moving toward?”"
+ },
+ {
+  "track": "C",
+  "unit_num": 13,
+  "intro": "Werner and Smith’s longitudinal resilience research identified mentorship by at least one stable adult as the single most consistent predictor of resilience in adolescents raised in adverse environments — functioning as an alternative attachment figure. Where no mentor was present, the unmet longing for recognition becomes an ongoing deficit Schema Therapy calls the Emotional Deprivation schema, often producing an adult oscillation between chasing validation and dismissing it once received. IFS’s unburdening protocol applies here too, with an added dimension: adolescent exiles often carry not only pain but *unburned potential* — gifts that were never recognized and remain available to recover now."
+ },
+ {
+  "track": "C",
+  "unit_num": 14,
+  "intro": "IFS calls the final stage of exile work *unburdening* — releasing what a part has carried — followed by integration, where the part takes on a new role, its energy now available to the whole system. Frankl’s Logotherapy adds a capstone idea: meaning-making from even painful experience is itself a healing act, and posttraumatic growth research (Tedeschi & Calhoun, 2004) confirms many people report genuine positive change — new possibilities, personal strength, appreciation for life — when meaning-making is supported. ACT’s self-as-context concept (Track B, Module 11) gives this integration a stable ground: an adult neither defined by the child’s wounds nor by their adaptive survival self, but who contains and moves beyond both."
+ },
+ {
+  "track": "D",
+  "unit_num": 1,
+  "intro": "*Core idea: learning to notice and describe your experience — thoughts, feelings, urges, judgments — without immediately reacting to it, and to act from a grounded “Wise Mind” rather than pure emotion or pure logic.*"
+ },
+ {
+  "track": "D",
+  "unit_num": 2,
+  "intro": "*Core idea: learning to identify, understand, and work with emotions — including reducing your vulnerability to overwhelming emotion and building a life that generates fewer of the states that are hardest to tolerate.*"
+ },
+ {
+  "track": "D",
+  "unit_num": 3,
+  "intro": "*Core idea: building a toolkit for getting through painful moments that can’t be changed right now, without making things worse — and, further along, practicing radical acceptance of realities that are genuinely outside your control.*"
+ },
+ {
+  "track": "D",
+  "unit_num": 4,
+  "intro": "*Core idea: asking for what you need, saying no, and maintaining relationships and self-respect, all at once — a module from standard DBT not included in every eating-disorder-specific protocol, but closely tied to the isolation, people-pleasing, and conflict-avoidance patterns that often surround disordered eating.*"
+ },
+ {
+  "track": "D",
+  "unit_num": 5,
+  "intro": "*Core idea: putting the other four skill areas together to understand your own patterns — the chain of events leading up to a difficult behavior, the small decisions that quietly set it up, and what recovery and relapse response look like in practice over time.*"
+ }
+]

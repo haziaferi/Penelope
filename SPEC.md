@@ -1,0 +1,909 @@
+# Penelope spec
+
+Scope: the Penelope guided-writing app (Android APK and PWA from one `www/` folder), its content, build, repository and release.
+
+History: `SPEC-history.md`, one line per change. It is never a source of current rules.
+
+Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
+
+## Rule index
+
+| ID | Name | Section |
+|---|---|---|
+| D-R01 | Jobs and how often | 1. Purpose and jobs |
+| D-R02 | Users | 1. Purpose and jobs |
+| O-R03 | Writing is never stored | 2. Principles |
+| O-R04 | Nothing leaves the device | 2. Principles |
+| O-R05 | Support always reachable | 2. Principles |
+| D-R06 | Layout stays within the principles | 2. Principles |
+| D-R07 | Visual identity | 2. Principles |
+| I-R08 | Saved state | 3. Data |
+| I-R09 | Storage | 3. Data |
+| A-R10 | History growth | 3. Data |
+| I-R11 | State repair on load | 3. Data |
+| I-R12 | Content set | 4. Content |
+| D-R13 | Original language of the content | 4. Content |
+| D-R14 | Content provenance | 4. Content |
+| Q-R15 | Content licence | 4. Content |
+| Q-R16 | Crediting the source books | 4. Content |
+| O-R17 | Sparse unit intros | 4. Content |
+| D-R18 | Gender-neutral asterisks | 4. Content |
+| O-R19 | Track order | 5. Deep prompts |
+| O-R20 | Track C unit order | 5. Deep prompts |
+| O-R21 | One deep prompt a day | 5. Deep prompts |
+| D-R22 | Tracks on by default | 5. Deep prompts |
+| D-R23 | Track B overlap units | 5. Deep prompts |
+| D-R24 | Unit switches | 5. Deep prompts |
+| D-R25 | Onboarding cards | 5. Deep prompts |
+| I-R26 | No deep prompt available | 5. Deep prompts |
+| D-R27 | Light prompt selection | 6. Light prompts |
+| D-R28 | Start screen | 7. Today |
+| D-R29 | One session per day | 7. Today |
+| I-R30 | Confirm and undo | 7. Today |
+| I-R31 | Navigation | 8. Screens |
+| I-R32 | Progress | 8. Screens |
+| I-R33 | Sapere | 8. Screens |
+| D-R34 | Language | 9. Language and text size |
+| D-R35 | Text size | 9. Language and text size |
+| D-R36 | Daily reminder | 10. Reminder |
+| I-R37 | Reminder reliability on Android | 10. Reminder |
+| I-R38 | Reminder on the web | 10. Reminder |
+| D-R39 | Support content | 11. Support |
+| D-R40 | Backup file | 12. Backup and restore |
+| D-R41 | Restore: merge or replace | 12. Backup and restore |
+| D-R42 | Platforms | 13. Platform and build |
+| D-R43 | One source for the web code | 13. Platform and build |
+| I-R44 | Android permissions and hardening | 13. Platform and build |
+| D-R45 | PWA offline cache | 13. Platform and build |
+| D-R46 | Signing | 13. Platform and build |
+| D-R47 | Version numbers | 13. Platform and build |
+| D-R48 | Code licence | 14. Repository |
+| D-R49 | Public repository | 14. Repository |
+| D-R50 | How changes land | 14. Repository |
+| D-R51 | Continuous integration | 14. Repository |
+| D-R52 | Test plan | 15. Test plan |
+| D-R53 | Release phases | 16. Rollout |
+| I-R54 | Content removed under existing progress | 17. Edge cases |
+| I-R55 | Light category with no prompt left | 17. Edge cases |
+| D-R56 | Out of scope | Out of scope |
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| Track | One of the five ordered practice curricula, `0`, `A`, `B`, `C`, `D`, each a sequence of units |
+| Unit | A numbered group of prompts within a track (a module or phase in the source material) |
+| Tier | The difficulty band of a Track C unit, 1 to 3 |
+| Deep prompt | A prompt from a track, offered in sequence |
+| Light prompt | A prompt from the rotating pool, drawn at random from one light category |
+| Light category | One of `gratitude`, `expressive`, `savoring`, `values` |
+| Session | The set of prompts offered for one calendar day, kept in `state.today` |
+| Onboarding card | The one-time note a track shows before its first deep prompt, from `track_notes.json` |
+| Unit intro | The "why this, right now?" note for a unit, from `unit_intros.json` |
+| Sapere | The reference screen holding the glossary and the research library |
+| Backup file | The JSON file written by export and read by restore |
+| Support button | The `supportFab` button that opens the Support sheet |
+| Sheet | A dismissible full-screen overlay opened over the current screen (`openSheet()` in `app.js`) |
+| Text size step | One allowed value of `settings.fontScale` |
+
+## 1. Purpose and jobs
+
+People working through a structured self-help practice (DBT skills, mindfulness, inner-child work, eating recovery) need a small daily push to write, in a sensible order, without handing their writing to an app. Penelope offers one prompt from the curriculum and two lighter prompts each day; the writing happens on paper or wherever the person already journals, and the app keeps only which prompts were used and when.
+
+### D-R01 · Jobs and how often
+
+**Rule:** Penelope serves the jobs below, as often as each row says.
+
+**Values:**
+
+| Job | How often | Done when |
+|---|---|---|
+| As a user, I write today's deep prompt on paper and confirm it, so the curriculum moves on | daily | the deep prompt is confirmed |
+| As a user, I do up to two light prompts, reshuffling one that does not fit | daily | each chosen light prompt is confirmed |
+| As a user, I look at how far each track has come | weekly | Progress shows done and total per track |
+| As a user, I look up a term or a study | occasionally | the Sapere entry is open |
+| As a user, I change tracks, units, reminder, language or text size | rarely | the setting is saved and applied |
+| As a user, I back up my progress or restore it | rarely | the backup file is written or read back |
+| As a user in distress, I reach a helpline | when needed | the Support sheet is open with dialable numbers |
+
+**Acceptance:** Each job can be completed on the Android build and on the PWA, starting from a fresh install.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R02 · Users
+
+**Rule:** Penelope is used by its owner, sideloaded, and after release by anyone installing it from GitHub Releases, IzzyOnDroid or F-Droid. Every user has the same single role: there are no accounts and nothing is shared between users.
+
+**Acceptance:** none: a statement of audience, checked by R04 and R53.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 2. Principles
+
+### O-R03 · Writing is never stored
+
+**Rule:** The app never stores, transmits or asks for what the user writes. It records only the date, the prompt's type, its track or light category, and its id.
+
+**Why:** Writing that never exists in a file cannot leak.
+
+**Evidence:** `queue-engine.js` writes only `{ date, type, track or category, id }` to `history`; checked 2026-12-10.
+
+**Acceptance:** No text input in the app accepts prompt responses; the backup file holds no free text written by the user.
+
+**Not:** An in-app journal: it would hold exactly what this rule keeps out of the app.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### O-R04 · Nothing leaves the device
+
+**Rule:** The app makes no network request after it is installed or loaded: no `INTERNET` permission, no Web Push, no analytics, no crash reporting. Data leaves the device only in a backup file the user saves themselves.
+
+**Why:** The same as R03: what never leaves the phone cannot leak.
+
+**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission; checked 2026-12-10.
+
+**Acceptance:** The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
+
+**Not:** Web Push for the PWA reminder: it would route through an external server.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### O-R05 · Support always reachable
+
+**Rule:** The Support button is visible and one tap away on every screen and every sheet, including onboarding cards, in both languages and at every text size step.
+
+**Why:** It is for emergencies.
+
+**Evidence:** `.support-fab` has `z-index: 110`, above `.support-overlay` (`100`), so the button stays on top of every sheet; tapped over a sheet, the Support sheet opens on top and closing it returns to the sheet beneath (`openSupportOverlay()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780: the button is the topmost element at its centre and both ends on all four tabs, with and without the roadmap sheet, at every text size step from 100% to 200%; with the old `z-index: 30` the same check fails. Not checked: the Android build. The restore choice is a sheet (R41), and the button stays on top of it; checked 2026-12-10. No native dialog remains in `app.js`.
+
+**Acceptance:** On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R06 · Layout stays within the principles
+
+**Rule:** Layout and navigation may change, but only within the principles below.
+
+**Values:**
+
+| Principle | Source |
+|---|---|
+| Calm, wabi-sabi register: imperfection honoured, nothing urgent or gamified | R07 |
+| Writing never stored | R03 |
+| Nothing leaves the device | R04 |
+| Support always reachable | R05 |
+
+**Acceptance:** none: a constraint on future design work, checked against each principle's own rule.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R07 · Visual identity
+
+**Rule:** The app keeps the wabi-sabi identity below. Exact values live in `www/css/style.css` and are refined by design work, not changed in kind.
+
+**Values:**
+
+| Element | Identity |
+|---|---|
+| Palette | one warm clay and umber hue family; muted teal reserved for `--color-support` only |
+| Contrast | text pairs at least 4.5:1; tier dots at least 3:1 against the card surface |
+| Type | Fraunces variable, vendored in `www/fonts/`, with the `WONK` axis on |
+| Shape | irregular fixed radius presets per component, alternating on cards |
+| Texture | tiled paper-grain image at low opacity |
+| Icon | the ensō in `ic_launcher_foreground.xml`, the same mark in `www/icons/` |
+
+**Acceptance:** The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 3. Data
+
+### I-R08 · Saved state
+
+**Rule:** All progress lives in one state object with the fields below.
+
+**Values:**
+
+| Field | Holds |
+|---|---|
+| `settings.language` | `it` or `en` |
+| `settings.tracksEnabled` | one boolean per track |
+| `settings.unitsDisabled` | per track, the unit numbers switched off |
+| `settings.reminder` | `enabled` and `time` (`HH:MM`) |
+| `settings.fontScale` | one text size step |
+| `trackOnboardingSeen` | per track, whether its onboarding card was dismissed |
+| `trackBOverlapSeeded` | whether the one-time Track B migration ran |
+| `deepDone` | per track, the ids of confirmed deep prompts |
+| `lightRecents` | per light category, the ids of the last confirmed light prompts |
+| `today` | the current session |
+| `history` | one entry per confirmation, as R03 says |
+
+**Evidence:** `getDefaultState()` in `queue-engine.js:45`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### I-R09 · Storage
+
+**Rule:** The state is saved under the key `penelope_state_v1`, in Capacitor `Preferences` on Android and in `localStorage` on the web. When a save fails, the `saveWarning` banner is shown until a save succeeds.
+
+**Evidence:** `storage.js:5`, `persist()` in `app.js:99`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### A-R10 · History growth
+
+**Rule:** `history` grows without a limit, and stays within storage limits and fast enough to load for many years of daily use.
+
+**Evidence:** Not checked: storage size and load time after years of entries. To be measured by the performance and Android audits before R53's first phase.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### I-R11 · State repair on load
+
+**Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`.
+
+**Evidence:** `migrateState()` in `queue-engine.js:81`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 4. Content
+
+### I-R12 · Content set
+
+**Rule:** Each language has its own copy of the content files below in `www/data/<lang>/`, with the same ids in both.
+
+**Values:**
+
+| File | Holds | Count |
+|---|---|---|
+| `all_prompts.json` | deep prompts (Track 0: 22, A: 440, B: 212, C: 190, D: 168) | 1032 |
+| `light_prompts.json` | light prompts, 48 per light category | 192 |
+| `track_unit_order.json` | the unit order of each track | 5 tracks |
+| `track_notes.json` | onboarding cards | 5 |
+| `unit_intros.json` | unit intros | 54 |
+| `glossary.json` | Sapere glossary | not counted |
+| `research_library.json` | Sapere research entries | not counted |
+| `consolidated_safety.md` | safety note shown in the Support sheet | 1 |
+| `roadmap.md` | the roadmap sheet | 1 |
+
+**Evidence:** Prompt counts read from both languages' files on 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### D-R13 · Original language of the content
+
+**Rule:** Italian is the original content and English is kept in step with it. Where the two disagree in meaning, the Italian text wins and the English is corrected.
+
+**Evidence:** Both languages were corrected by hand by the owner.
+
+**Acceptance:** Both languages have the same ids in every content file.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R14 · Content provenance
+
+**Rule:** The content is the owner's own writing. Some of it is based on books, and none of it is taken from them verbatim.
+
+**Evidence:** Not checked: no comparison against the source books has been made.
+
+**Acceptance:** none: the owner's own account of how the content was written.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### Q-R15 · Content licence
+
+**Rule:** Which licence covers the content files in `www/data/`?
+
+**Default:** CC BY-SA 4.0 for `www/data/`, beside GPL-3.0 for the code (R48). Changes: a second licence file, the README's licence section, and what F-Droid's review reads.
+
+**Why:** GPL-3.0 for everything is one licence to state; CC BY-SA 4.0 is written for text and is the usual choice for content in F-Droid apps.
+
+**Since:** 2026-12-10 · builder · own words
+
+### Q-R16 · Crediting the source books
+
+**Rule:** Are the books the content is based on named anywhere?
+
+**Default:** A "Sources" section in the README naming the books each track draws on; nothing in the app. Changes: the README, and whether the roadmap sheet needs a credits paragraph.
+
+**Why:** Naming the books is transparent and courteous to their authors; with no verbatim text (R14), it is not required.
+
+**Since:** 2026-12-10 · builder · own words
+
+### O-R17 · Sparse unit intros
+
+**Rule:** A unit intro exists only where the practice shifts and something needs framing it did not need before. Track 0 has none, and a unit without an intro is not a gap in the content.
+
+**Why:** An intro marks a real shift in the practice, not a running commentary.
+
+**Acceptance:** none: an authoring rule, checked by the owner when content is added.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R18 · Gender-neutral asterisks
+
+**Rule:** Italian text may use a gender-neutral asterisk (`sul* bambin*`) anywhere. `markdown.js` renders it as a literal asterisk, and bold and italic spans around it still render.
+
+**Evidence:** `mdInline()` in `www/js/markdown.js`, from the audit's Section 1, Option 2; checked 2026-12-10.
+
+**Acceptance:** A unit test renders Track C's name with literal asterisks and a bold span containing a gender-neutral asterisk as one `<strong>`.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 5. Deep prompts
+
+### O-R19 · Track order
+
+**Rule:** Deep prompts come from the tracks in the order 0, A, B, C, D. A track that is off or finished is skipped for the next one.
+
+**Why:** The order goes from generic to specific.
+
+**Evidence:** `MACRO_ORDER` in `queue-engine.js:4`; checked 2026-12-10.
+
+**Acceptance:** A unit test with all tracks on and Track 0 finished offers Track A's first prompt.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### O-R20 · Track C unit order
+
+**Rule:** Track C's units run grouped by tier, in the order below.
+
+**Why:** The order follows difficulty and keeps related themes together.
+
+**Values:**
+
+| Position | Units | Tier |
+|---|---|---|
+| 1 | 1, 2, 10 | 1 |
+| 2 | 4, 5, 6, 11 | 2 |
+| 3 | 3, 7, 12 | 2 (labelled tier 1–2 or 2–3 in the source) |
+| 4 | 8, 9, 13 | 3 |
+| 5 | 14 | not tiered |
+
+**Evidence:** `www/data/it/track_unit_order.json` lists `1, 2, 10, 4, 5, 6, 11, 3, 7, 12, 8, 9, 13, 14`; checked 2026-12-10.
+
+**Acceptance:** Both languages' `track_unit_order.json` list Track C in this order.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### O-R21 · One deep prompt a day
+
+**Rule:** A session offers at most one deep prompt, the first unconfirmed prompt of the first enabled track. It moves on only when the user confirms it; an unconfirmed prompt is offered again the next day.
+
+**Why:** The curriculum is ordered by difficulty; depth matters more than volume.
+
+**Evidence:** `getNextDeep()` and `confirmDeep()` in `queue-engine.js`; checked 2026-12-10.
+
+**Acceptance:** A unit test: a session left unconfirmed yields the same deep prompt the next day; a confirmed one yields the next prompt.
+
+**Not:** Free browsing of the deep prompts: it is a different project's approach, and this app's ordered pace is the point.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R22 · Tracks on by default
+
+**Rule:** A fresh install has Tracks 0 and A on and Tracks B, C and D off.
+
+**Evidence:** `getDefaultState()` in `queue-engine.js:49`; checked 2026-12-10.
+
+**Acceptance:** A unit test on `getDefaultState()`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R23 · Track B overlap units
+
+**Rule:** Track B's units 1 to 7 start switched off and are ordinary unit switches from then on, independent of whether Track A is on.
+
+**Why:** They cover the same mindfulness ground as Track A.
+
+**Evidence:** `getDefaultState()` and the `trackBOverlapSeeded` block in `migrateState()`; checked 2026-12-10.
+
+**Acceptance:** A unit test: a fresh state's Track B starts at unit 8; switching unit 3 on offers unit 3 first.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R24 · Unit switches
+
+**Rule:** Each unit of each track can be switched off in Settings, inside its track's inline accordion. A switched-off unit is skipped in the sequence and left out of Progress totals. Progress is kept by prompt id, so switching units or tracks never loses or repeats a confirmed prompt.
+
+**Evidence:** `buildTrackOrderedIds()` and `deepDone` in `queue-engine.js`; the audit's Section 4, Option A; checked 2026-12-10.
+
+**Acceptance:** A unit test: confirm a prompt, switch its unit off and on again, and the prompt is still done.
+
+**Not:** A separate screen per track (the audit's Option B): it adds a navigation level the four flat tabs avoid.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R25 · Onboarding cards
+
+**Rule:** Before a track's first deep prompt, the session shows that track's onboarding card once, in the deep slot. Track C's card adds its safety note (Track C's phase 0 unit intro). Dismissing the card replaces it with the track's first prompt without changing the light prompts already shown.
+
+**Evidence:** `getNextDeep()` and `acknowledgeTrackOnboarding()` in `queue-engine.js`; checked 2026-12-10.
+
+**Acceptance:** A unit test: each of the five tracks shows its card exactly once, in track order.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### I-R26 · No deep prompt available
+
+**Rule:** When no deep prompt can be offered (no track on, or all finished) or an onboarding card fills the deep slot, the session offers three light prompts instead of two. Once a card is dismissed, one unconfirmed light prompt is removed, if there is one.
+
+**Evidence:** `generateSession()` and `acknowledgeTrackOnboarding()` in `queue-engine.js`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 6. Light prompts
+
+### D-R27 · Light prompt selection
+
+**Rule:** A session's light prompts come from different light categories chosen at random, one prompt each. A prompt among the last confirmed prompts of its category is not offered; when that leaves none, the category's whole pool is used again. An unconfirmed light prompt can be reshuffled for another from the same category.
+
+**Values:**
+
+| Setting | Value |
+|---|---|
+| Light prompts per session | 2 (3 under R26) |
+| Light categories | `gratitude`, `expressive`, `savoring`, `values` |
+| Recent prompts not repeated, per category | 6 (`RECENT_COOLDOWN`) |
+
+**Evidence:** `pickLightPrompt()`, `generateSession()`, `reshuffleLight()` in `queue-engine.js`; checked 2026-12-10.
+
+**Acceptance:** A unit test: across 100 generated sessions, no light prompt repeats one of its category's last 6 confirmed prompts while others are available.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 7. Today
+
+### D-R28 · Start screen
+
+**Rule:** The app opens on Today.
+
+**Evidence:** `index.html` marks the Today tab `active`; checked 2026-12-10.
+
+**Acceptance:** A cold start shows Today.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R29 · One session per day
+
+**Rule:** A session belongs to the device's local calendar date. A launch or a restore builds a new session when the state has none for today's date, and otherwise keeps the saved one.
+
+**Evidence:** `getTodaysSession()` in `queue-engine.js`, called from `boot()` and after a restore in `openRestoreChoiceSheet()` (`app.js`). Checked 2026-12-10 in the PWA: replacing with a backup whose session was empty or dated 2025-01-01 built a session for 2026-12-10; a backup with a session for 2026-12-10 kept it. Before this, an empty session crashed the Today screen after Replace.
+
+**Acceptance:** After Replace with a backup made on an earlier day, Today shows a session for today's date.
+
+**Since:** 2026-12-10 · builder · own words
+
+### I-R30 · Confirm and undo
+
+**Rule:** Each prompt in the session can be confirmed, and a confirmation can be undone the same day. Undoing leaves the state exactly as if the confirmation had not happened (`deepDone`, `lightRecents` and `history` alike).
+
+**Evidence:** `unconfirmDeep()` and `unconfirmLight()` in `queue-engine.js`; checked 2026-12-10.
+
+**Acceptance:** A unit test: confirm then undo returns a state deep-equal to the one before.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 8. Screens
+
+### I-R31 · Navigation
+
+**Rule:** Four tabs sit in the bottom bar, the Support button in the top bar, and the roadmap opens as a sheet from Settings.
+
+**Values:**
+
+| Tab | Italian | English |
+|---|---|---|
+| Today | "Oggi" | "Today" |
+| Progress | "Progressi" | "Progress" |
+| Sapere | "Sapere" | "Learn" |
+| Settings | "Impostazioni" | "Settings" |
+
+**Evidence:** `index.html:101` to `index.html:104`, `strings.js:48` to `strings.js:51` and `strings.js:148` to `strings.js:151`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### I-R32 · Progress
+
+**Rule:** Progress shows, for each track, the confirmed deep prompts out of the prompts in its switched-on units, and whether the track is on.
+
+**Evidence:** `getProgressSummary()` in `queue-engine.js:428`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### I-R33 · Sapere
+
+**Rule:** Sapere has two tabs, Glossario and Ricerche, a search across both, and links from each term to its research entries and back.
+
+**Evidence:** `renderSapere()` and its helpers in `app.js:411` to `app.js:680`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 9. Language and text size
+
+### D-R34 · Language
+
+**Rule:** On first launch the app follows the system language: Italian for Italian, English for any other. The language switch in Settings overrides it, and the choice is kept from then on.
+
+**Evidence:** `systemLanguage()` in `queue-engine.js` reads the first of `navigator.languages`, which the Android WebView fills from the system locale; `getDefaultState()` and `migrateState()` (for a missing or unknown saved language) both use it, and a saved `it` or `en` is never overridden. Checked 2026-12-10 in the PWA: `it-IT`, `it` and `IT-ch` give Italian; `en-GB`, `fr-FR`, `de` and no language give English; a saved `en` stays English on an Italian system; after switching to English in Settings, a reload opens in English. Not checked: the Android build on a device set to a language other than Italian.
+
+**Acceptance:** A fresh install on an Italian device opens in Italian, on an English or French device in English; after switching in Settings, a restart keeps the chosen language.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R35 · Text size
+
+**Rule:** Text size is set in Settings to one of the steps `1`, `1.15`, `1.3`, `1.5`, `1.75` and `2` (100% to 200%) and applies through `--font-scale`, up to the limit each row below gives. 100% is the floor, pinch-zoom stays off, and long words hyphenate or break rather than overflow; the app's step applies on top of Android's system font size.
+
+**Why:** The bottom nav and wordmark are capped so nav labels stay whole words, the nav stays about 100 px tall on a 360 dp screen, and the Support button never covers the wordmark.
+
+**Values:**
+
+| Text | Grows to |
+|---|---|
+| Screens, sheets, cards, buttons | 200% |
+| Support button | 200% |
+| Bottom nav icons and labels | 150% (`--chrome-scale`) |
+| Wordmark in the top bar | 150% (`--chrome-scale`) |
+
+**Evidence:** `FONT_SCALE_STEPS` in `queue-engine.js`; `--chrome-scale`, `hyphens` and `overflow-wrap` in `style.css`; `main`'s bottom padding follows the measured nav height (`wireBottomNavHeight()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780, every step, both languages, nine views (Today, Progress, Settings closed and open, Glossario, Ricerche, Support sheet, roadmap sheet, Support over the roadmap): no text wider than its box or off-screen, nav labels on one line, content ends above the nav, Support on top and clear of the wordmark. Markdown tables scroll sideways inside their own wrapper, as data tables may. Not checked: the Android build, and how the WebView combines the system font size with `--font-scale`.
+
+**Acceptance:** The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
+
+**Not:** Nav and wordmark growing to 200%: labels broke mid-word ("Impos", "tazion", "i") and the nav took up to 196 px of a 780 px screen.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 10. Reminder
+
+### D-R36 · Daily reminder
+
+**Rule:** One daily reminder, off by default. When turned on it fires at 20:00 unless the user sets another time.
+
+**Evidence:** `settings.reminder` in `getDefaultState()`; checked 2026-12-10.
+
+**Acceptance:** A fresh state has the reminder off with time `20:00`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### I-R37 · Reminder reliability on Android
+
+**Rule:** Every launch reschedules the reminder when it is on. While it is on, Settings checks the exact-alarm permission and battery-optimisation exemption, offers a fix for each that is missing, and checks again when the app returns to the foreground.
+
+**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `PowerPlugin.java`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### I-R38 · Reminder on the web
+
+**Rule:** The PWA cannot fire a background alarm (R04 rules out Web Push). If notification permission is granted, opening it after the reminder time on a day not yet done shows one notification that day, and Settings says plainly that this is all the web build can do.
+
+**Evidence:** `checkAndNudgeIfDue()` in `notifications.js:81`, `renderWebReminderStatus()` in `app.js:743`; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+## 11. Support
+
+### D-R39 · Support content
+
+**Rule:** The Support sheet lists the helplines of the UI language, each dialable with one tap, followed by the safety note from `consolidated_safety.md`.
+
+**Values:**
+
+| Language | Helpline | Number |
+|---|---|---|
+| Italian | Emergenza | `112` |
+| Italian | Telefono Amico Italia | `02 2327 2327` |
+| Italian | Numero Verde SOS Disturbi Alimentari | `800 180 969` |
+| English | Emergency | `911` |
+| English | 988 Suicide & Crisis Lifeline | `988` |
+| English | Crisis Text Line | text HOME to `741741` |
+| English | National Alliance for Eating Disorders Helpline | `1-866-662-1235` |
+
+**Evidence:** `SUPPORT_RESOURCES` in `strings.js`. The ISS line `800 011 110` was removed on 2026-12-10 from `strings.js`, from both languages' `track_notes.json` (two passages each) and from `www/data/it/consolidated_safety.md`, the surrounding sentences kept as written. Checked 2026-12-10 in the PWA: the Support sheet lists exactly the rows above per language, and no loaded text contains `800 011 110`. Not checked: the English onboarding notes still name the Italian lines (Telefono Amico, `112`) while the English Support sheet lists US lines.
+
+**Acceptance:** Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
+
+**Not:** The ISS line `800 011 110`: it could not be confirmed from a primary source.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 12. Backup and restore
+
+### D-R40 · Backup file
+
+**Rule:** Export writes the whole state in the envelope below to `penelope-backup-YYYY-MM-DD.json`, through Android's system file picker on Android and as a download on the web. Restore accepts only a file with a known app tag and a format version no newer than the app's, and reports any refusal in the UI language.
+
+**Values:**
+
+| Field | Value |
+|---|---|
+| `app` | `penelope` on export; `penelope` or `patina` accepted on restore |
+| `formatVersion` | `1` |
+| `exportedAt` | ISO 8601 time of export |
+| `state` | the state of R08; `settings`, `lightRecents` and `history` required |
+
+**Evidence:** `export-import.js`; checked 2026-12-10.
+
+**Acceptance:** Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R41 · Restore: merge or replace
+
+**Rule:** Restore first lets the user pick a file; a valid backup then opens a sheet offering Merge, Replace and Cancel, in that order, and nothing changes until one is tapped. Replace swaps the whole state for the file's. Merge combines them as the rows below say.
+
+**Values:**
+
+| Part | Merge result |
+|---|---|
+| `deepDone` | union per track |
+| `history` | union, duplicates of the same date, type and id dropped, sorted by date |
+| `lightRecents` | the phone's |
+| `trackOnboardingSeen` | seen if seen on either side |
+| `settings` | the phone's |
+| `today` | the phone's; an unconfirmed deep prompt the file already completed moves on to the next |
+
+**Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin), and the cases under `node --test`, since Node is not installed on the build machine.
+
+**Acceptance:** The R41 cases in `tests/penelope-cases.js` pass under `node --test tests/`.
+
+**Not:** A native confirmation dialog: it blocks the Support button (R05).
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 13. Platform and build
+
+### D-R42 · Platforms
+
+**Rule:** Penelope ships as an Android app built with Capacitor 7 and as a PWA, both from the same `www/` folder. Every Capacitor call has a web fallback.
+
+**Values:**
+
+| Setting | Value |
+|---|---|
+| `appId` | `com.hazia.penelope` |
+| `minSdkVersion` | 23 |
+| `compileSdk` and `targetSdk` | 36 |
+| JDK | 21 |
+
+**Evidence:** `capacitor.config.json`, `android/variables.gradle`; checked 2026-12-10.
+
+**Acceptance:** CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R43 · One source for the web code
+
+**Rule:** `www/` is the only source of the app's web code and content. `android/app/src/main/assets/public/` is written only by `npx cap sync android` and is never edited by hand or committed.
+
+**Evidence:** On 2026-12-10 the two folders differed only by the `cordova.js` and `cordova_plugins.js` files that sync adds.
+
+**Acceptance:** `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
+
+**Not:** Hand-maintained copies checked by `tools/sync-check.sh`: it approves a hand-kept divergence between the copies, which R43 rules out.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### I-R44 · Android permissions and hardening
+
+**Rule:** The Android build requests only the permissions below and keeps the hardening settings below.
+
+**Values:**
+
+| Item | Value |
+|---|---|
+| Permissions | `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `POST_NOTIFICATIONS` |
+| `allowBackup` | `false` |
+| Cleartext traffic | off, through `networkSecurityConfig` |
+| `android:exported` | set on every component |
+| Release build | `minifyEnabled` and `shrinkResources` on |
+
+**Evidence:** `AndroidManifest.xml:54` to `AndroidManifest.xml:59`; checked 2026-12-10. Not checked: whether IzzyOnDroid and F-Droid accept both exact-alarm permissions together.
+
+**Since:** 2026-12-10 · builder · own words
+
+### D-R45 · PWA offline cache
+
+**Rule:** The service worker precaches the app shell, the font, the icons and every content file of both languages, fetched past the browser's HTTP cache, and serves them cache-first. `CACHE_VERSION` in `sw.js` changes whenever a cached file changes.
+
+**Values:**
+
+| Setting | Value |
+|---|---|
+| `CACHE_VERSION` | `penelope-v7` |
+
+**Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
+
+**Acceptance:** Every file `loadAllData()` fetches, for both languages, is in `PRECACHE_URLS`; after a version change, each cached file matches the deployed one.
+
+**Not:** `cache.addAll()` on plain URLs: it may store the browser's HTTP-cached copy instead of the deployed file.
+
+**Since:** 2026-12-10 · builder · own words
+
+### D-R46 · Signing
+
+**Rule:** Until the shared release key for the owner's Android apps exists, Penelope is installed as a debug APK. Every published APK is signed with that shared key, which is never committed; CI reads it from GitHub secrets.
+
+**Acceptance:** `apksigner verify --print-certs` on a release APK shows the shared key's certificate.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R47 · Version numbers
+
+**Rule:** The first public release is 1.0.0. `package.json` `version` and `versionName` are always the same `X.Y.Z`, and `versionCode` grows by one with each release.
+
+**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. Not built: the CI check below waits for R51.
+
+**Acceptance:** CI fails when `versionName` and `package.json` `version` differ.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 14. Repository
+
+### D-R48 · Code licence
+
+**Rule:** The code is licensed GPL-3.0. The vendored Fraunces font keeps its SIL OFL licence.
+
+**Acceptance:** `LICENSE` holds the GPL-3.0 text, and the font's licence file sits beside it in `www/fonts/`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R49 · Public repository
+
+**Rule:** The project is published as `haziaferi/Penelope`. No personal details other than the `haziaferi` handle and `com.hazia` package appear in it, and secrets stay out of it.
+
+**Values:**
+
+| Item | Handling |
+|---|---|
+| Names, emails, local paths, personal wording in docs | removed or made general |
+| Keystore, `keystore.properties`, signing passwords | gitignored; CI reads GitHub secrets |
+| `android/local.properties`, `.idea/`, build output | gitignored |
+| Every push | runs `publish_check.py` as the pre-push hook |
+
+**Acceptance:** `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R50 · How changes land
+
+**Rule:** Changes reach `main` only through pull requests that the owner merges after CI passes; nothing is pushed to `main` directly. Each release is tagged `vX.Y.Z`.
+
+**Acceptance:** A ruleset on `main` requires a pull request and passing CI checks.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R51 · Continuous integration
+
+**Rule:** GitHub Actions runs the jobs below on the triggers each row gives.
+
+**Values:**
+
+| Job | Runs | Trigger |
+|---|---|---|
+| Unit tests | `node --test` | every pull request |
+| Build | `./gradlew assembleDebug` after `npx cap sync android` | every pull request |
+| Lint | Android lint | every pull request |
+| CodeQL advanced | languages `javascript-typescript`, `java-kotlin`, `actions` | every pull request and weekly |
+| Release | signed APK attached to the GitHub Release | tag `vX.Y.Z` |
+
+**Acceptance:** All five workflows exist and the pull-request jobs are required checks on `main`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 15. Test plan
+
+### D-R52 · Test plan
+
+**Rule:** Each level below runs as its row says. Unit tests use Node's built-in test runner, with no test dependency added.
+
+**Values:**
+
+| Level | Covers | Rules | Runs |
+|---|---|---|---|
+| Unit | queue engine, state repair, backup validation and merge, markdown | R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R40, R41 | every pull request |
+| Build and lint | the APK builds; lint passes | R42 | every pull request |
+| Static analysis | CodeQL | R51 | every pull request and weekly |
+| Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
+| Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
+
+**Evidence:** `tests/penelope-cases.js` holds 19 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. Checked 2026-12-10: all 19 pass in the browser. Not checked: the run under Node, which is not installed on the build machine; CI (R51) will run it.
+
+**Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 16. Rollout
+
+### D-R53 · Release phases
+
+**Rule:** Penelope is published in the phases below. A phase starts only when its gate holds, and a release is withdrawn when its rollback trigger fires.
+
+**Values:**
+
+| Phase | Channel | Gate | Rollback trigger |
+|---|---|---|---|
+| 1 | GitHub Releases (signed APK) and the PWA | R15 and R16 answered; R05, R34, R35, R39, R41, R47 built; test plan passes | any report of lost progress or an unreachable Support button |
+| 2 | IzzyOnDroid | phase 1 out for 30 days without a rollback; shared release key in use | the same as phase 1 |
+| 3 | F-Droid | phase 2 accepted; reproducible build; no non-free dependency | the same as phase 1 |
+
+**Acceptance:** Each release's notes name its phase and the gate checks that passed.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+## 17. Edge cases
+
+### I-R54 · Content removed under existing progress
+
+**Rule:** A confirmed prompt id absent from the content stays in `deepDone`, is ignored by the sequence and is not counted in Progress.
+
+**Evidence:** `getNextDeep()` and `getProgressSummary()` walk the current content's ids only; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+### I-R55 · Light category with no prompt left
+
+**Rule:** When a light category has no prompt to offer, its slot is left out of the session rather than filled from another category.
+
+**Evidence:** `generateSession()` drops `null` picks; checked 2026-12-10.
+
+**Since:** 2026-12-10 · builder · own words
+
+## Acceptance list
+
+- R01 · Jobs and how often: Each job can be completed on the Android build and on the PWA, starting from a fresh install.
+- R03 · Writing is never stored: No text input in the app accepts prompt responses; the backup file holds no free text written by the user.
+- R04 · Nothing leaves the device: The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
+- R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
+- R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
+- R13 · Original language of the content: Both languages have the same ids in every content file.
+- R18 · Gender-neutral asterisks: A unit test renders Track C's name with literal asterisks and a bold span containing a gender-neutral asterisk as one `<strong>`.
+- R19 · Track order: A unit test with all tracks on and Track 0 finished offers Track A's first prompt.
+- R20 · Track C unit order: Both languages' `track_unit_order.json` list Track C in this order.
+- R21 · One deep prompt a day: A unit test: a session left unconfirmed yields the same deep prompt the next day; a confirmed one yields the next prompt.
+- R22 · Tracks on by default: A unit test on `getDefaultState()`.
+- R23 · Track B overlap units: A unit test: a fresh state's Track B starts at unit 8; switching unit 3 on offers unit 3 first.
+- R24 · Unit switches: A unit test: confirm a prompt, switch its unit off and on again, and the prompt is still done.
+- R25 · Onboarding cards: A unit test: each of the five tracks shows its card exactly once, in track order.
+- R27 · Light prompt selection: A unit test: across 100 generated sessions, no light prompt repeats one of its category's last 6 confirmed prompts while others are available.
+- R28 · Start screen: A cold start shows Today.
+- R29 · One session per day: After Replace with a backup made on an earlier day, Today shows a session for today's date.
+- R30 · Confirm and undo: A unit test: confirm then undo returns a state deep-equal to the one before.
+- R34 · Language: A fresh install on an Italian device opens in Italian, on an English or French device in English; after switching in Settings, a restart keeps the chosen language.
+- R35 · Text size: The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
+- R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
+- R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
+- R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
+- R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test tests/`.
+- R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+- R43 · One source for the web code: `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
+- R45 · PWA offline cache: Every file `loadAllData()` fetches, for both languages, is in `PRECACHE_URLS`; after a version change, each cached file matches the deployed one.
+- R46 · Signing: `apksigner verify --print-certs` on a release APK shows the shared key's certificate.
+- R47 · Version numbers: CI fails when `versionName` and `package.json` `version` differ.
+- R48 · Code licence: `LICENSE` holds the GPL-3.0 text, and the font's licence file sits beside it in `www/fonts/`.
+- R49 · Public repository: `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
+- R50 · How changes land: A ruleset on `main` requires a pull request and passing CI checks.
+- R51 · Continuous integration: All five workflows exist and the pull-request jobs are required checks on `main`.
+- R52 · Test plan: The unit test files cite the rule they check as `SPEC:Rnn`.
+- R53 · Release phases: Each release's notes name its phase and the gate checks that passed.
+
+## Out of scope
+
+### D-R56 · Out of scope
+
+**Rule:** The items below are ruled out.
+
+**Values:**
+
+| Item | Why |
+|---|---|
+| In-app writing or journal | R03 |
+| Cloud sync, accounts | R04 |
+| Analytics, crash reporting | R04 |
+| Web Push | R04 |
+| Native iOS app | the PWA covers iPhone |
+
+**Acceptance:** none: a scope boundary.
+
+**Since:** 2026-12-10 · owner · agreed rewording

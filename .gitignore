@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# IDE
+.idea/
+*.iml
+
+# Android build output and local machine settings
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/captures/
+
+# Copy written by `npx cap sync` from www/ (SPEC:R43)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+android/capacitor-cordova-android-plugins/
+
+# Signing material: never committed (SPEC:R46, SPEC:R49)
+*.jks
+*.keystore
+keystore.properties
+
+# Built packages
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local preview config
+.claude/

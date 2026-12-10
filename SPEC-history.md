@@ -1,0 +1,76 @@
+# Penelope spec history
+
+Not a source of current rules: `SPEC.md` is. One line per change, newest at the bottom. Retired wording is in git.
+
+- 2026-12-10 · R01 · added · jobs and how often · owner
+- 2026-12-10 · R02 · added · users · owner
+- 2026-12-10 · R03 · added · writing never stored · owner
+- 2026-12-10 · R04 · added · nothing leaves the device · owner
+- 2026-12-10 · R05 · added · Support always reachable · owner
+- 2026-12-10 · R06 · added · layout stays within the principles · owner
+- 2026-12-10 · R07 · added · visual identity · owner
+- 2026-12-10 · R08 · added · saved state · builder
+- 2026-12-10 · R09 · added · storage · builder
+- 2026-12-10 · R10 · added · history growth, unchecked · owner
+- 2026-12-10 · R11 · added · state repair on load · builder
+- 2026-12-10 · R12 · added · content set · builder
+- 2026-12-10 · R13 · added · Italian is the original content · owner
+- 2026-12-10 · R14 · added · content provenance · owner
+- 2026-12-10 · R15 · added · content licence, open · builder
+- 2026-12-10 · R16 · added · crediting the source books, open · builder
+- 2026-12-10 · R17 · added · sparse unit intros · owner
+- 2026-12-10 · R18 · added · gender-neutral asterisks · builder
+- 2026-12-10 · R19 · added · track order · owner
+- 2026-12-10 · R20 · added · Track C unit order · owner
+- 2026-12-10 · R21 · added · one deep prompt a day · owner
+- 2026-12-10 · R22 · added · tracks on by default · owner
+- 2026-12-10 · R23 · added · Track B overlap units · owner
+- 2026-12-10 · R24 · added · unit switches · owner
+- 2026-12-10 · R25 · added · onboarding cards · owner
+- 2026-12-10 · R26 · added · no deep prompt available · builder
+- 2026-12-10 · R27 · added · light prompt selection · owner
+- 2026-12-10 · R28 · added · start screen · owner
+- 2026-12-10 · R29 · added · one session per day · builder
+- 2026-12-10 · R30 · added · confirm and undo · builder
+- 2026-12-10 · R31 · added · navigation · owner
+- 2026-12-10 · R32 · added · Progress · builder
+- 2026-12-10 · R33 · added · Sapere · builder
+- 2026-12-10 · R34 · added · language follows the system · owner
+- 2026-12-10 · R35 · added · text size steps up to 200% · owner
+- 2026-12-10 · R36 · added · daily reminder · owner
+- 2026-12-10 · R37 · added · reminder reliability on Android · builder
+- 2026-12-10 · R38 · added · reminder on the web · builder
+- 2026-12-10 · R39 · added · Support content per language, ISS line dropped · owner
+- 2026-12-10 · R40 · added · backup file · owner
+- 2026-12-10 · R41 · added · restore merge or replace · owner
+- 2026-12-10 · R42 · added · platforms · owner
+- 2026-12-10 · R43 · added · one source for the web code · owner
+- 2026-12-10 · R44 · added · Android permissions and hardening · builder
+- 2026-12-10 · R45 · added · PWA offline cache · builder
+- 2026-12-10 · R46 · added · signing · owner
+- 2026-12-10 · R47 · added · version numbers · owner
+- 2026-12-10 · R48 · added · code licence · owner
+- 2026-12-10 · R49 · added · public repository · owner
+- 2026-12-10 · R50 · added · how changes land · owner
+- 2026-12-10 · R51 · added · continuous integration · owner
+- 2026-12-10 · R52 · added · test plan · owner
+- 2026-12-10 · R53 · added · release phases · owner
+- 2026-12-10 · R54 · added · content removed under existing progress · builder
+- 2026-12-10 · R55 · added · light category with no prompt left · builder
+- 2026-12-10 · R56 · added · out of scope · owner
+- 2026-12-10 · R05 · changed · Support button raised above sheets; evidence updated · builder
+- 2026-12-10 · R34 · changed · first launch follows the system language; built · builder
+- 2026-12-10 · R45 · kind · I → D · builder
+- 2026-12-10 · R45 · changed · precache past the HTTP cache, glossary and roadmap added, v4 · builder
+- 2026-12-10 · R35 · changed · steps 175% and 200%; nav and wordmark capped at 150% · owner
+- 2026-12-10 · R05 · changed · checked at 175% and 200% · builder
+- 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v5 · builder
+- 2026-12-10 · R39 · changed · ISS line removed from strings and content; built · builder
+- 2026-12-10 · R47 · changed · versionName 1.0 → 1.0.0; built · builder
+- 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v6 · builder
+- 2026-12-10 · R41 · changed · Merge/Replace sheet and mergeStates() built; done deep prompt moves on · builder
+- 2026-12-10 · R29 · kind · I → D · builder
+- 2026-12-10 · R29 · changed · restore also builds today's session · builder
+- 2026-12-10 · R05 · changed · native restore dialog replaced by a sheet · builder
+- 2026-12-10 · R52 · changed · 19 unit cases added · builder
+- 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v7 · builder

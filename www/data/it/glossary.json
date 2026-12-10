@@ -1,0 +1,247 @@
+[
+ {
+  "id": "term-acceptance",
+  "term": "ACCETTAZIONE (in ottica ACT)",
+  "track": "B",
+  "definition": "nell’ACT, accettazione significa fare spazio a pensieri, emozioni e sensazioni difficili, senza combatterli né cercare di controllarli, quando il tentativo di controllo si è dimostrato inefficace o costoso. A differenza dell’accettazione radicale della DBT (più centrata sui fatti della realtà esterna), qui il focus è sulla propria esperienza interna.",
+  "application": "si applica in modo mirato, non come principio assoluto - l’ACT non propone un’accettazione incondizionata di ogni situazione, ma una disponibilità legata a obiettivi concreti: si accetta un disagio interno quando resistergli impedisce di muoversi verso ciò che conta."
+ },
+ {
+  "id": "term-radical-acceptance",
+  "term": "ACCETTAZIONE RADICALE (Radical Acceptance)",
+  "track": "A",
+  "definition": "abilità di tolleranza della sofferenza sviluppata da Marsha Linehan, consiste nel riconoscere pienamente la realtà per come è - con mente, corpo e comportamento - senza combatterla e senza che questo implichi approvazione. Linehan la descrive come «lasciare andare l’illusione del controllo e la disponibilità a notare e accettare le cose come sono in questo momento, senza giudicare». Accettare non significa essere d’accordo: significa smettere di spendere energie a negare che qualcosa sia accaduto.",
+  "application": "quando ci si accorge di pensieri come «non dovrebbe essere così» o «non è giusto», questo è il segnale che si sta combattendo la realtà. Il passo successivo è riconoscere che quella realtà ha una causa (anche se non la si approva) e scegliere, ripetutamente, di «girare la mente» verso l’accettazione invece che verso la resistenza - non come atto unico, ma come pratica da rinnovare ogni volta che la resistenza riemerge."
+ },
+ {
+  "id": "term-chain-analysis",
+  "term": "ANALISI COMPORTAMENTALE A CATENA (Chain Analysis)",
+  "track": "A",
+  "definition": "tecnica DBT che ricostruisce, passo dopo passo, la sequenza di eventi, pensieri, emozioni e sensazioni che ha condotto a un comportamento problematico, dai fattori di vulnerabilità precedenti fino alle conseguenze del comportamento stesso. Non è un esercizio di colpevolizzazione, ma un’analisi funzionale: quali anelli della catena, se modificati, avrebbero potuto portare a un esito diverso.",
+  "application": "dopo un comportamento che si vuole capire o cambiare, si ricostruisce la catena partendo dall’evento scatenante (spesso lontano nel tempo dal comportamento stesso) fino al comportamento e alle sue conseguenze, individuando in quali punti sarebbe stato possibile intervenire con un’abilità diversa."
+ },
+ {
+  "id": "term-savoring",
+  "term": "ASSAPORARE (savoring)",
+  "track": "0",
+  "definition": "secondo gli psicologi Fred Bryant e Joseph Veroff (2007), assaporare è la capacità di notare, amplificare e prolungare consapevolmente un’esperienza positiva mentre accade (o nel ricordarla, o nell’anticiparla) - a differenza della gratitudine, non richiede che ci sia un beneficio da attribuire a qualcuno, ma un’attenzione deliberata al piacere dell’esperienza in sé. Gli autori la considerano un’abilità distinta dalla gratitudine, non una sua variante.",
+  "application": "nella pratica quotidiana, significa rallentare deliberatamente durante un momento piacevole - un pasto, una conversazione, un paesaggio - invece di lasciarlo scorrere sullo sfondo dell’attenzione. L’esercizio delle «tre cose belle» (annotare a fine giornata tre momenti positivi e il perché sono accaduti), spesso associato a questa voce, nasce in realtà da un filone di ricerca diverso - la psicologia positiva di Seligman e colleghi (2005) - ed è più vicino alla gratitudine, che dà merito a qualcosa o a qualcuno, rispetto al savoring in senso stretto, che si concentra sul prolungare il piacere in sé; resta comunque un buon punto di partenza pratico per chi vuole allenare l’attenzione al positivo."
+ },
+ {
+  "id": "term-self-compassion",
+  "term": "AUTOCOMPASSIONE (Self-compassion)",
+  "track": "A",
+  "definition": "concetto sviluppato dalla psicologa Kristin Neff, si compone di tre elementi interconnessi: gentilezza verso se stessi (rispondere ai propri errori e alle proprie difficoltà con comprensione invece che con giudizio severo), umanità comune (riconoscere che soffrire e sbagliare fa parte dell’esperienza umana condivisa, non un segno di essere soli o inadeguati) e mindfulness (tenere il proprio dolore in una consapevolezza equilibrata, senza negarlo né amplificarlo).",
+  "application": "un esercizio tipico consiste nel chiedersi, di fronte a un proprio errore, «Cosa direi a un amico che si trovasse nella mia stessa situazione?» e provare a rivolgere a se stessi lo stesso tono. La ricerca chiarisce che l’autocompassione non riduce la motivazione al cambiamento, anzi tende a sostenerla in modo più stabile della severità verso se stessi."
+ },
+ {
+  "id": "term-committed-action",
+  "term": "AZIONE IMPEGNATA (Committed Action)",
+  "track": "B",
+  "definition": "l’impegno costante ad agire in modo coerente con i propri valori, anche quando questo comporta il contatto con emozioni difficili lungo il percorso. È il processo che traduce la chiarificazione dei valori in comportamento concreto e ripetuto nel tempo.",
+  "application": "si costruisce attraverso passi piccoli e verificabili, coerenti con un valore individuato, accettando che il disagio (paura, fatica, incertezza) possa presentarsi senza che questo sia un segnale per fermarsi."
+ },
+ {
+  "id": "term-clarifying-values",
+  "term": "CHIARIFICAZIONE DEI VALORI (in ottica ACT)",
+  "track": "B",
+  "definition": "nell’ACT, i valori sono qualità dell’azione scelte liberamente - direzioni di vita, non traguardi da raggiungere una volta per tutte. Lo psicologo Steven C. Hayes distingue esplicitamente i valori dagli obiettivi: un obiettivo si può completare (laurearsi), un valore no (essere una persona che apprende con curiosità è una direzione continua).",
+  "application": "chiarificare i valori significa esplorare cosa conta davvero in diverse aree della vita (relazioni, lavoro, salute, crescita personale) indipendentemente da quanto ci si senta lontani da quella direzione in questo momento - un valore resta valido anche quando non lo si sta onorando pienamente."
+ },
+ {
+  "id": "term-self-awareness",
+  "term": "CONSAPEVOLEZZA DI SÉ (interna ed esterna)",
+  "track": "0",
+  "definition": "la psicologa organizzativa Tasha Eurich distingue due forme di autoconsapevolezza che si sviluppano in modo largamente indipendente l’una dall’altra. La consapevolezza di sé interna è la chiarezza su valori, passioni, aspirazioni e reazioni; quella esterna è la comprensione accurata di come gli altri ci percepiscono davvero. Le sue ricerche mostrano che le due dimensioni non sono correlate: essere forti in una non predice l’essere forti nell’altra, e solo una minoranza delle persone possiede entrambe.",
+  "application": "un diario che raccoglie solo osservazioni interiori costruisce metà del quadro. Va affiancato da un canale di riscontro esterno reale (chiedere attivamente come si viene percepiti, non presumerlo) e da un’attenzione a cosa è successo, più che al perché - Eurich e altri ricercatori notano che la domanda «perché» tende a produrre spiegazioni plausibili ma non sempre accurate, mentre «cosa è successo» resta ancorata ai fatti osservabili."
+ },
+ {
+  "id": "term-contact-with-the-present-moment",
+  "term": "CONTATTO CON IL MOMENTO PRESENTE",
+  "track": "B",
+  "definition": "capacità di essere presenti e partecipare in modo consapevole a ciò che accade ora, sia nell’ambiente esterno sia nell’esperienza interna, invece di essere assorbiti dal rimuginio sul passato o dalla preoccupazione per il futuro. È uno dei sei processi del modello Hexaflex ed è strettamente legato alle abilità di mindfulness della DBT.",
+  "application": "qualunque pratica che riporti l’attenzione a ciò che si sta effettivamente percependo in questo momento (il respiro, i suoni, le sensazioni corporee) allena questo processo - non come tecnica di rilassamento fine a se stessa, ma come base per scegliere l’azione successiva con più chiarezza."
+ },
+ {
+  "id": "term-building-mastery-and-reducing-emotional-vulnerability",
+  "term": "COSTRUIRE LA PADRONANZA E RIDURRE LA VULNERABILITÀ EMOTIVA (Building Mastery / ABC PLEASE)",
+  "track": "A",
+  "definition": "nel modulo DBT di Tolleranza della sofferenza e Regolazione delle emozioni, Linehan distingue le abilità da usare durante una crisi da quelle preventive, che riducono nel tempo la probabilità di essere sopraffatti dalle emozioni. Tra queste: costruire padronanza (svolgere regolarmente almeno un’attività moderatamente impegnativa, che dia un senso di competenza e controllo) e curare i fattori fisici di base che abbassano la soglia di vulnerabilità emotiva (sonno, alimentazione regolare, malattia, sostanze, movimento fisico).",
+  "application": "si tratta di pratiche da svolgere quando si è relativamente stabili, non nel mezzo della crisi - l’obiettivo è alzare la soglia generale di resistenza, così che gli eventi difficili abbiano meno probabilità di travolgere la capacità di regolazione nel momento in cui si presentano."
+ },
+ {
+  "id": "term-cognitive-distancing",
+  "term": "DEFUSIONE COGNITIVA",
+  "track": "B",
+  "definition": "capacità di osservare i propri pensieri come eventi mentali che passano, invece che come fatti letterali da seguire automaticamente – è il contrario della «fusione cognitiva», in cui un pensiero viene preso per la realtà stessa. Non punta a cambiare il contenuto del pensiero (come nella ristrutturazione cognitiva classica), ma la relazione che si ha con esso.",
+  "application": "una tecnica comune è aggiungere la cornice «sto notando che sto avendo il pensiero che...» prima del pensiero stesso (per esempio: «sto notando che sto avendo il pensiero che non ce la farò», invece di «non ce la farò»). Questo piccolo spostamento linguistico crea distanza tra chi osserva e ciò che viene osservato."
+ },
+ {
+  "id": "term-dissociation",
+  "term": "DISSOCIAZIONE",
+  "track": "C",
+  "definition": "interruzione, temporanea e su un continuum di intensità, della normale integrazione tra pensieri, emozioni, sensazioni corporee e senso di identità - dalla lieve sensazione di «assenza» o distacco, fino a forme più marcate di distacco dalla realtà percepita. È spesso una risposta protettiva del sistema nervoso di fronte a un’attivazione emotiva percepita come eccessiva.",
+  "application": "se un esercizio di esplorazione emotiva produce una dissociazione significativa, il segnale corretto è fermarsi e usare tecniche di radicamento, non insistere sull’esercizio - una dissociazione persistente indica che il ritmo del lavoro autogestito ha superato la capacità attuale di elaborazione, e va portata a un professionista della salute mentale invece che affrontata da soli."
+ },
+ {
+  "id": "term-interpersonal-effectiveness",
+  "term": "EFFICACIA INTERPERSONALE (Interpersonal Effectiveness)",
+  "track": "A",
+  "definition": "modulo della DBT organizzato attorno a tre obiettivi distinti in ogni interazione difficile: ottenere ciò che si vuole o dire di no in modo chiaro (DEAR MAN), mantenere la relazione (GIVE) e mantenere il rispetto di sé (FAST). I tre acronimi ricordano i passaggi da seguire quando la pressione del momento rende difficile pensare con lucidità.",
+  "application": "DEAR MAN guida la richiesta o il rifiuto (descrivere i fatti, esprimere i sentimenti, chiedere in modo assertivo, rinforzare, restare centrati, apparire sicuri, essere disposti a negoziare); GIVE aiuta a proteggere la relazione (gentilezza, interesse genuino, validazione, tono disteso); FAST aiuta a proteggere il rispetto di sé (equità verso se stessi, non scusarsi eccessivamente, restare fedeli ai propri valori, essere sinceri)."
+ },
+ {
+  "id": "term-psychological-flexibility",
+  "term": "FLESSIBILITÀ PSICOLOGICA",
+  "track": "B",
+  "definition": "obiettivo centrale dell’Acceptance and Commitment Therapy (ACT), è la capacità di restare in contatto con il momento presente e, sulla base di ciò che la situazione permette, cambiare o persistere in un comportamento al servizio dei propri valori – anche in presenza di pensieri o emozioni difficili. Nel modello Hexaflex di Hayes, la flessibilità psicologica risulta dall’interazione di sei processi: accettazione, defusione cognitiva, contatto con il momento presente, sé come contesto, valori e azione impegnata.",
+  "application": "è l’opposto dell’evitamento esperienziale (il tentativo di controllare o eliminare pensieri ed emozioni sgradevoli anche a costo di allontanarsi da ciò che conta). Concretamente, significa notare quando ci si sta irrigidendo attorno a una regola interna («non devo sentire ansia per fare questo») e chiedersi se quella regola stia servendo i propri valori o li stia ostacolando."
+ },
+ {
+  "id": "term-habit-formation",
+  "term": "FORMAZIONE DELLE ABITUDINI (Habit Formation)",
+  "track": "0",
+  "definition": "uno studio guidato dalla psicologa Phillippa Lally ha seguito per 12 settimane 96 persone che avevano scelto una nuova abitudine da ripetere ogni giorno in un contesto fisso (per esempio «dopo colazione»), misurando quanto quel comportamento diventasse automatico nel tempo. Il tempo necessario per avvicinarsi alla piena automaticità è risultato molto variabile — da 18 a 254 giorni, con una mediana di circa 66 giorni — smentendo la diffusa convinzione dei «21 giorni». Saltare un giorno qui e là non ha rallentato in modo significativo il processo.",
+  "application": "non esiste un numero fisso di giorni valido per tutti, quindi è utile aspettarsi che una nuova pratica richieda settimane, non giorni, per sentirsi naturale — e non abbandonarla solo perché non è ancora automatica. Legare la nuova abitudine a un momento fisso della giornata (per esempio, praticarla sempre dopo lo stesso pasto) aiuta a costruirla più rapidamente. Un giorno saltato non compromette il percorso: quello che conta è la costanza nell’arco delle settimane, non l’assenza totale di eccezioni. Questo vale per qualunque pratica descritta in questo glossario, dato che tutti e cinque i percorsi richiedono di sostenere un esercizio quotidiano o settimanale nel tempo."
+ },
+ {
+  "id": "term-gratitude",
+  "term": "GRATITUDINE (come pratica strutturata)",
+  "track": "0",
+  "definition": "lo studio di riferimento degli psicologi Robert Emmons e Michael McCullough (2003) ha confrontato un gruppo che scriveva quotidianamente le seccature della giornata, uno che scriveva le cose per cui era grato e un gruppo di controllo che elencava semplicemente gli eventi passati. Il gruppo della gratitudine ha superato entrambi gli altri sulle misure di benessere, con un miglioramento specifico e costante dell’affettività positiva.",
+  "application": "un diario di gratitudine funziona meglio quando ha una direzione precisa (per cosa, verso chi) piuttosto che restare un elenco generico; la sola istruzione di «scrivere cose belle» senza una cornice più mirata è la versione più debole della pratica. Un esempio di questa direzione precisa è l’esercizio delle «tre cose belle» proposto dallo psicologo Martin Seligman e colleghi (2005): annotare ogni sera tre cose andate bene e il perché siano accadute — uno dei pochi esercizi di psicologia positiva che negli studi ha mantenuto benefici misurabili anche a distanza di mesi."
+ },
+ {
+  "id": "term-the-self-as-context",
+  "term": "IL SÉ COME CONTESTO (Self-as-Context)",
+  "track": "B",
+  "definition": "prospettiva secondo cui esiste una parte di noi – a volte chiamata «io osservatore» – che rimane stabile mentre pensieri, emozioni e ruoli cambiano nel tempo. È il contrario del «sé concettualizzato», ossia l’insieme di etichette con cui ci si definisce automaticamente («sono una persona ansiosa», «sono un fallimento»).",
+  "application": "aiuta a creare distanza dalle proprie autodefinizioni rigide, distinguendo tra «avere un pensiero o un’emozione» e «essere quel pensiero o quell’emozione». Esercizi di osservazione mindful del proprio flusso interno (notare i pensieri che passano, senza identificarsi con essi) allenano questa prospettiva."
+ },
+ {
+  "id": "term-parts-work",
+  "term": "LAVORO SULLE PARTI (Parts work)",
+  "track": "C",
+  "definition": "approccio, condiviso da più modelli terapeutici, che considera la personalità come composta da diverse «parti» con vissuti, bisogni e funzioni distinte (per esempio una parte protettiva e una parte ferita), invece che come un blocco unico e coerente. Nella terapia degli schemi, questo lavoro coincide in larga parte con l’esplorazione dei diversi mode.",
+  "application": "consiste nell’imparare a riconoscere quale parte stia parlando o agendo in un dato momento, e a costruire un dialogo interno tra le parti - spesso guidato da una parte più stabile e osservante - invece di reagire come se ci fosse un’unica voce interiore."
+ },
+ {
+  "id": "term-wise-mind",
+  "term": "MENTE SAGGIA (Wise Mind)",
+  "track": "A",
+  "definition": "la psicologa Marsha Linehan descrive tre stati della mente. La mente emotiva, in cui pensieri e comportamenti sono guidati dalle emozioni del momento; la mente ragionevole (Reasonable Mind - non «mente razionale»: nella letteratura DBT il termine originale è «reasonable», scelto proprio per indicare la logica fredda e distaccata dai fatti, non la razionalità in senso ampio), guidata da logica e fatti; e la mente saggia, che integra le altre due, aggiungendo una componente intuitiva alla ragione e all’emozione. Non è una via di mezzo statistica tra le altre due, ma una sintesi qualitativamente diversa.",
+  "application": "prima di agire in una situazione carica emotivamente, ci si può chiedere «cosa direbbe la mia mente saggia?» – una domanda che crea uno spazio tra l’impulso emotivo e l’azione, senza negare l’emozione né ignorarne il valore informativo."
+ },
+ {
+  "id": "term-improving-the-moment",
+  "term": "MIGLIORARE IL MOMENTO (IMPROVE the moment)",
+  "track": "A",
+  "definition": "abilità di sopravvivenza alla crisi del modulo DBT di Tolleranza della sofferenza, distinta dall’accettazione radicale: non punta ad accettare la realtà, ma a rendere un momento difficile più sopportabile nell’immediato (per esempio tramite immaginazione, significato, momento presente, rilassamento, una cosa alla volta, vacanza breve, auto-incoraggiamento), quando il dolore non può essere evitato né risolto subito.",
+  "application": "si usa nel picco dell’attivazione emotiva, come alternativa a un comportamento impulsivo che peggiorerebbe la situazione – non elimina il dolore, ma introduce un elemento che lo rende gestibile per il tempo necessario a superare la fase acuta."
+ },
+ {
+  "id": "term-mindfulness",
+  "term": "MINDFULNESS (modulo DBT: abilità «cosa» e abilità «come»)",
+  "track": "A",
+  "definition": "primo e «nucleare» dei quattro moduli DBT di Linehan, propedeutico agli altri tre. Si articola in tre abilità «cosa» (cosa fare per essere mindful: osservare, descrivere, partecipare) e tre abilità «come» (come farlo: senza giudicare, un elemento alla volta — one-mindfully — ed efficacemente, cioè facendo ciò che funziona nella situazione data invece di insistere su cosa sarebbe «giusto» o «ingiusto»). Le abilità DBT di mindfulness derivano da pratiche contemplative orientali adattate a un contesto laico e clinico.",
+  "application": "«un elemento alla volta» significa fare una cosa sola con piena attenzione (per esempio mangiare senza contemporaneamente scorrere il telefono), invece di dividere l’attenzione tra più stimoli; «senza giudicare» significa descrivere i fatti così come sono, senza etichettarli come buoni o cattivi; «efficacemente» significa scegliere l’azione che funziona nel contesto reale, anche quando si vorrebbe insistere su chi ha ragione."
+ },
+ {
+  "id": "term-modes",
+  "term": "MODALITÀ (Mode)",
+  "track": "C",
+  "definition": "nella terapia degli schemi, i mode sono stati emotivi e comportamentali momentanei in cui una persona entra quando uno o più schemi si attivano. Young li raggruppa in quattro categorie: modalità Bambino (per esempio il bambino vulnerabile, che si sente spaventato o abbandonato, o il bambino arrabbiato), modalità di Coping disfunzionale (come il protettore distaccato, che evita il contatto emotivo), modalità Genitore disfunzionale (voci interiorizzate critiche o eccessivamente esigenti) e l’Adulto sano, la modalità che la terapia mira a rafforzare.",
+  "application": "riconoscere in quale modalità ci si trova in un dato momento («questa è la voce del genitore critico, non un giudizio oggettivo su di me») è il primo passo per rispondere da una posizione di adulto sano, invece che restare guidati automaticamente dal mode attivato."
+ },
+ {
+  "id": "term-doing-mode-being-mode",
+  "term": "MODALITÀ FARE / MODALITÀ ESSERE (Doing Mode / Being Mode)",
+  "track": "A",
+  "definition": "distinzione introdotta nella tradizione della mindfulness clinica (Kabat-Zinn, poi ripresa nella Mindfulness-Based Cognitive Therapy di Segal, Williams e Teasdale). La modalità fare è orientata agli obiettivi, confronta lo stato attuale con quello desiderato e pianifica come colmare la distanza; utile per compiti pratici, ma se applicata alla vita emotiva può alimentare il rimuginio. La modalità essere non persegue un obiettivo: è la capacità di stare nell’esperienza presente, accettandola così com’è, senza il bisogno immediato di cambiarla o valutarla.",
+  "application": "riconoscere in quale modalità ci si trova aiuta a scegliere quella più adatta al momento — la modalità fare per un compito concreto da risolvere, la modalità essere quando insistere a «risolvere» un’emozione o uno stato interiore finisce per alimentarlo invece che placarlo."
+ },
+ {
+  "id": "term-self-concordant-goals",
+  "term": "OBIETTIVI AUTOCONCORDANTI (Self-concordant goals)",
+  "track": "0",
+  "definition": "concetto sviluppato dallo psicologo Kennon Sheldon, indica obiettivi perseguiti perché autenticamente allineati con i propri valori e interessi, e non perché imposti da pressioni esterne, sensi di colpa o dall’immagine di chi si pensa di dover essere. La ricerca associa gli obiettivi autoconcordanti a un impegno più sostenuto nel tempo e a un maggiore benessere quando vengono raggiunti, rispetto a obiettivi vissuti come obblighi.",
+  "application": "prima di fissare un obiettivo, verificare la sua origine con una domanda semplice: «questo obiettivo viene da me, o da un’aspettativa che ho interiorizzato?». Nella definizione di obiettivi futuri, dare priorità a quelli che risuonano con i propri valori già esplorati, invece che a quelli che «si dovrebbero» avere."
+ },
+ {
+  "id": "term-dialectical-thinking",
+  "term": "PENSIERO DIALETTICO (e la via di mezzo)",
+  "track": "A",
+  "definition": "nella DBT, «dialettico» indica la tensione produttiva fra due poli apparentemente opposti — tipicamente accettazione e cambiamento - che vengono tenuti insieme invece che scelti l’uno a discapito dell’altro. Il pensiero dialettico è la capacità di uscire dal ragionamento tutto-o-nulla («o ho ragione io o hai ragione tu») per trovare una sintesi che onori la verità di entrambe le posizioni.",
+  "application": "di fronte a un conflitto interiore o relazionale, si cerca la formula «sia... sia...» al posto di «o... o...»: ad esempio, «posso accettare come sto in questo momento e allo stesso tempo lavorare per cambiare»."
+ },
+ {
+  "id": "term-relapse-prevention",
+  "term": "PREVENZIONE DELLE RICADUTE (Relapse Prevention)",
+  "track": "D",
+  "definition": "insieme di strategie, mutuate in parte dal trattamento delle dipendenze e adattate ai disturbi alimentari, per riconoscere in anticipo i segnali che precedono una ricaduta in comportamenti problematici (per esempio abbuffate o condotte di compenso) e intervenire prima che il comportamento si verifichi, invece che gestirne solo le conseguenze.",
+  "application": "si costruisce identificando i propri fattori di rischio ricorrenti (situazioni, stati emotivi, pensieri specifici) attraverso l’analisi a catena di episodi passati e preparando in anticipo una risposta alternativa da usare quando quei segnali si ripresentano - senza considerare un’eventuale ricaduta come un fallimento totale del percorso, ma come informazione su cosa rafforzare."
+ },
+ {
+  "id": "term-grounding-somatic-anchoring",
+  "term": "RADICAMENTO / ANCORAGGIO SOMATICO (Grounding)",
+  "track": "C",
+  "definition": "insieme di tecniche che usano le sensazioni corporee e i sensi per riportare l’attenzione al momento presente, in particolare quando l’intensità emotiva o il contatto con ricordi difficili rischia di sopraffare la capacità di restare regolati. Il corpo, essendo sempre «nel presente», offre un punto di ancoraggio più immediato del pensiero.",
+  "application": "tecniche tipiche includono il sentire il contatto dei piedi con il pavimento, nominare oggetti visibili nell’ambiente o notare la temperatura dell’aria sulla pelle. Nel lavoro su materiale emotivamente carico (come l’esplorazione della storia infantile), una pratica di radicamento all’inizio e alla fine della sessione aiuta a restare entro una finestra di attivazione gestibile."
+ },
+ {
+  "id": "term-emotion-regulation",
+  "term": "REGOLAZIONE DELLE EMOZIONI (Emotion Regulation)",
+  "track": "A",
+  "definition": "modulo della DBT che insegna a identificare e nominare le emozioni con precisione, a comprendere la loro funzione (ogni emozione comunica qualcosa e spinge verso un’azione) e a ridurre la vulnerabilità a emozioni intense curando fattori di base come sonno, alimentazione, malattie e sostanze.",
+  "application": "include tecniche come il «controllo dei fatti» (chiamato anche «verifica dei fatti»: verificare se l’intensità dell’emozione è proporzionata alla situazione reale) e l’azione opposta (agire deliberatamente in modo contrario all’impulso dell’emozione quando quell’impulso non è utile - per esempio avvicinarsi invece di evitare, quando la paura non è giustificata dai fatti)."
+ },
+ {
+  "id": "term-resilience",
+  "term": "RESILIENZA",
+  "track": "A",
+  "definition": "capacità di affrontare avversità, cambiamenti o eventi stressanti senza esserne travolti in modo duraturo e, in alcuni casi, di uscirne con risorse rinnovate. Non è un tratto fisso: la ricerca la considera un processo che coinvolge più fattori (relazioni di supporto, regolazione emotiva, senso di significato) e che quindi può essere coltivato.",
+  "application": "nella pratica, si costruisce meno attraverso l’assenza di difficoltà e più attraverso l’esperienza ripetuta di attraversarle con un supporto adeguato - il che rende utile documentare, dopo un periodo difficile, cosa ha funzionato e quali risorse sono state d’aiuto."
+ },
+ {
+  "id": "term-expressive-writing",
+  "term": "SCRITTURA ESPRESSIVA (expressive writing)",
+  "track": "0",
+  "definition": "tecnica sviluppata dallo psicologo James Pennebaker a partire dal suo studio pionieristico del 1986, consiste nello scrivere liberamente per 15-20 minuti, per alcuni giorni consecutivi, di un’esperienza emotivamente carica, mettendo in parole sia i fatti sia i pensieri e le emozioni che li accompagnano. L’ipotesi è che l’inibizione di eventi emotivamente rilevanti richieda un lavoro fisiologico costante, e che metterli in parole liberi questa energia.",
+  "application": "l’effetto è reale ma modesto, e non garantito in ogni singola persona - non è uno strumento risolutivo per un trauma grave, quanto un supporto complementare. È più efficace se si scrive con onestà, senza cercare di «sistemare» subito l’accaduto in una storia rassicurante, e senza esagerare nella frequenza (scrivere troppo a lungo o troppo spesso può diventare una forma di rimuginio piuttosto che di elaborazione)."
+ },
+ {
+  "id": "term-biosocial-theory-and-an-invalidating-environment",
+  "term": "TEORIA BIOSOCIALE E AMBIENTE INVALIDANTE",
+  "track": "A",
+  "definition": "modello di Marsha Linehan sull’origine della disregolazione emotiva. Propone che essa nasca dalla transazione, cioè dallo scambio reciproco e continuo nel tempo, tra una vulnerabilità emotiva di natura biologica (sensibilità più alta agli stimoli emotivi, reazioni più intense e ritorno più lento alla calma) e un ambiente invalidante, cioè un contesto (spesso familiare) che risponde alle esperienze emotive della persona con critica, minimizzazione, punizione o messaggi incoerenti, invece che con riconoscimento e insegnamento di come regolarle. Non è né solo biologia né solo ambiente: è l’interazione ripetuta tra i due fattori, ciascuno dei quali amplifica l’altro, a produrre nel tempo schemi di regolazione emotiva problematici.",
+  "application": "riconoscere questa transazione aiuta a smettere di cercare un’unica causa («è colpa mia» o «è colpa loro») e a osservare invece come la propria sensibilità di partenza e le risposte ricevute si siano rinforzate a vicenda nel tempo – un’osservazione che serve a capire, non a distribuire colpe."
+ },
+ {
+  "id": "term-schema-therapy",
+  "term": "TERAPIA DEGLI SCHEMI (Schema Therapy)",
+  "track": "C",
+  "definition": "approccio sviluppato dallo psicologo Jeffrey Young che integra elementi di terapia cognitivo-comportamentale, teoria dell’attaccamento e tecniche esperienziali, centrato sugli «schemi maladattivi precoci»: credenze profonde e rigide su di sé, gli altri e il mondo, che si formano nell’infanzia quando bisogni emotivi fondamentali (come sicurezza, connessione, autonomia, validazione dei propri bisogni e limiti realistici) restano insoddisfatti in modo ripetuto.",
+  "application": "il lavoro terapeutico mira a riconoscere quando uno schema precoce si sta attivando nel presente (spesso con un’intensità emotiva sproporzionata alla situazione attuale) e a distinguere la reazione automatica guidata dallo schema da una risposta più adeguata al contesto adulto."
+ },
+ {
+  "id": "term-distress-tolerance",
+  "term": "TOLLERANZA DELLA SOFFERENZA (Distress Tolerance)",
+  "track": "A",
+  "definition": "modulo della DBT dedicato a due compiti distinti: attraversare i momenti di crisi acuta senza peggiorare la situazione con azioni impulsive e accettare i fatti della vita che non possono essere cambiati nell’immediato. Non punta a far sparire il dolore, ma a evitare che al dolore si aggiunga un danno ulteriore causato dal modo in cui si reagisce ad esso.",
+  "application": "comprende abilità di sopravvivenza alla crisi (per esempio tecniche di autoregolazione fisiologica rapida) da usare quando l’intensità emotiva è troppo alta per pensare con chiarezza, e abilità di accettazione della realtà (tra cui l’accettazione radicale, vedi sotto) da usare quando la crisi acuta è passata ma il dolore di fondo resta."
+ },
+ {
+  "id": "term-validation",
+  "term": "VALIDAZIONE",
+  "track": "A",
+  "definition": "nella DBT, validare significa comunicare che i pensieri, le emozioni o i comportamenti di una persona (propri o altrui) sono comprensibili nel contesto in cui sono sorti - senza che questo implichi essere d’accordo con l’azione stessa. È l’altra faccia dialettica del cambiamento: si valida per creare le condizioni in cui il cambiamento diventa possibile, non al suo posto.",
+  "application": "verso se stessi, significa riconoscere «ha senso che io mi senta così, dati i fatti» prima di passare a valutare cosa fare. Verso gli altri, significa rispecchiare la comprensibilità del loro vissuto prima di offrire una prospettiva diversa o un confine."
+ },
+ {
+  "id": "term-a-life-worth-living",
+  "term": "VITA DEGNA DI ESSERE VISSUTA (Life Worth Living)",
+  "track": "A",
+  "definition": "espressione centrale nella visione di Marsha Linehan, indica l’obiettivo ultimo della DBT: non la sola riduzione dei comportamenti disfunzionali, ma la costruzione attiva di una vita percepita come significativa secondo i valori della persona. Linehan ha scritto un intero libro su questo tema (Building a Life Worth Living).",
+  "application": "le abilità DBT non sono fini a se stesse, ma strumenti al servizio di questo obiettivo più ampio - il che significa periodicamente chiedersi non solo «sto usando bene le abilità?», ma «questa vita, nel suo insieme, mi sembra degna di essere vissuta, e cosa manca?»."
+ }
+]

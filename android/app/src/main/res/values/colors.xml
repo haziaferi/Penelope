@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wabi-sabi palette accent, kept in sync with the color-accent token in
+         www/css/style.css so the native theme (status bar, system dialogs)
+         matches the web UI. -->
+    <color name="colorPrimary">#7E492C</color>
+    <color name="colorPrimaryDark">#5C3520</color>
+    <color name="colorAccent">#7E492C</color>
+</resources>

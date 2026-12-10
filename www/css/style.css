@@ -1,0 +1,809 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/Fraunces-Variable.ttf') format('truetype-variations'),
+       url('../fonts/Fraunces-Variable.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Wabi-sabi palette — one warm hue family (clay/umber, H ~16-40) throughout, with a
+     single deliberate break for --color-support (H~186, near-complementary) so the
+     crisis-support button never reads as just another "confirm" action. Every text pair
+     verified >=4.5:1 (WCAG AA), every tier dot >=3:1 against --color-surface. */
+  --color-bg: #ece8e4;
+  --color-surface: #d8cec5;
+  --color-surface-raised: #f4f2f0;
+  --color-text: #3d2a1a;
+  --color-text-muted: #67533f;
+  --color-border-solid: #c4b8ab;
+  --color-accent: #7e492c;
+  --color-accent-soft: #e0cfc2;
+  --color-support: #44666a;
+  --color-support-soft: #dde7e9;
+  --color-warning: #8a3820;
+  --color-warning-soft: #f0ddd3;
+  /* Tier progression reads as depth via hue-drift + saturation (raw clay -> fired
+     terracotta) rather than a flat lightness ramp, so it stays legible at dot-size
+     while still visibly deepening as the practice deepens. */
+  --color-tier1: #836e44;
+  --color-tier2: #88633a;
+  --color-tier3: #865332;
+  --color-tier4: #7c3e27;
+
+  /* User-controlled type scale (Settings > Dimensione testo). 1 = 100%, the floor —
+     never lower, since phone-native pinch-zoom is disabled in favor of this single
+     shared multiplier (see index.html viewport meta). Every font-size in this file
+     is expressed as calc(var(--font-scale) * Npx) so one change here scales the
+     whole app together, incl. the bottom nav. Set on <html> at boot by app.js. */
+  --font-scale: 1;
+
+  --font-serif: 'Fraunces', Georgia, 'Noto Serif', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Fraunces' variable axes: opsz leans into its display-cut curves at large sizes,
+     WONK=1 turns on the font's intentionally-irregular alternate letterforms (this is
+     the axis that actually delivers the brief's "humble, slightly irregular" character),
+     SOFT rounds terminals slightly for warmth without tipping into handwriting. */
+  --display-variation: 'opsz' 32, 'SOFT' 40, 'WONK' 1;
+  --heading-variation: 'opsz' 20, 'SOFT' 30, 'WONK' 1;
+  /* Body-copy-scale variation for inline emphasis (audit 3.1) — same SOFT/WONK character as
+     headings and display text, but opsz tuned down for text sizes emphasis actually appears
+     at (14-20px), not display sizes. */
+  --emphasis-variation: 'opsz' 14, 'SOFT' 30, 'WONK' 1;
+
+  /* Deliberately irregular, per-component radii instead of one uniform value — an
+     intentional Wabi-sabi choice (see design-lexicon: "Shape"), not inconsistency. */
+  --radius-card: 18px 11px 16px 9px;
+  --radius-card-alt: 10px 17px 9px 15px;
+  --radius-notice: 5px 15px 5px 13px;
+  --radius-sheet: 22px 15px 0 0;
+
+  --shadow-soft: 0 2px 10px rgba(43, 38, 33, 0.10);
+
+  /* Spacing scale — named steps for the margins/gaps that were previously one-off
+     inline px values in app.js/index.html with no shared vocabulary between them
+     (audit 2.4/3.2). Values match what the app already uses today exactly, so
+     adopting the scale changes naming, not any actual rendered spacing. */
+  --space-2xs: 6px;
+  --space-xs: 8px;
+  --space-sm: 10px;
+  --space-md: 12px;
+  --space-lg: 14px;
+  --space-xl: 20px;
+  --space-2xl: 28px;
+
+  /* Signature "visible imperfection" texture — a sparse warm paper-grain, not noise for
+     noise's sake. Applied at low opacity so it reads as material, not decoration. */
+  --grain: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAE/klEQVR42u0dSZKjMIzqA5ANCAwceAJ/4PXzh3nCnF0u5j6Xpoqig1dJlg2+dDoJtixrX5wsQxjzNObb/xcphnkaH9k1Vny8Pr15+0ZeZ4Dg5+b1PYZNm+wrKaDnaewZ7qdFmPNFBfz74P1fl1CJh6PuO7FXX1i5hisxNSQihmgz9fffwlV3bLlrkUJrcS1S3CG4OClDwARxGAev+LwiNSZWU5Qhu78wKQ3bklmkKHUAVKycEgRnkK0v4SL752ksiA4nN4BlCOUXuBzI9hlqkfsJmBLiEEI7g1oRc6BzDrnUhn0XKZ6hPNpPB+hq3UAcOOnh74NrixSV4XOF4fdenoisVKJiG89C5Aw+UQKVuFmkKKAV8iJFy2jvdUhzO6OmPtX82KLBWSRjAbZI0Ts+VwAfSpHFMnyANZHdZCHcs41tdHOexhvSGia+QQ3J4TpzeVX45DkQCksiOvHxE/Zme4iLFA13gEvAuVqqEIiPR85KJnPTDxgxpSQQAyEWrhFAV0DpE515nUSufOW6eRpvXjI2VY6nTqr7BtoUyH74rjdPY2urLw4toq0XOk/jk6r4yjZ4FWWxFbV4ovIVPODrgOYZsAHtyRYLvVn9+jdTItMl/r1ZI6SXamJOQsF32gpASBEWEonBcwAOAL8gNqszJ0NWhJhQTGmqrKDTbyYpzjX54ZpzgFLiixRvKqq8M+eawoW4sA0FsOYUkzzrlqUXKTpfJXoGUzg+QB3MRVudQiZWgEXA0xFRXUKHfg+5eOf4XB+NZWK/t0cs3HPfWV1lABjK7BrkFPryrAJ5cooOgCh8GxGksqSOKjMwuiW9TEvI9qS9A8WxXRUTl2vIgyT0YFqQi7R2s1K4VcTxpHI2N0BoD7DOm2g/Dcakta88Ds1NHEIlOj8A3MGzMRcxKOdq9nZ0tnafDcxhf6iIDb0Rw8ebW6ToVIkQCpPQRkn7cqlp0keprwyqgYtEuBJVfKHpJJuo6dUL4IY3LADKhJH75ghUpWBP6PLwPnrC8jHpXCyZmBsvfI2T1GXtmylcLUegcoI1oskJ32LbMKtudKRDGYDmabJrpKvc2HcfHowvpnA9bE28Z9WIqH0YyMZqrlUNurIZX9/E9sq3eRpblCvD5mmsbSnG9Psh7icK6rEmts+SARfmP9jAJoG8V5Bbbza2WI+tsidxpBxER/IZKZuCLZbeLrXPsM3L2sSbVq/coKmjNpxPVfv09q7E4+pc7ZFuGim1yGZVHrANIRCSUxwsdBBOUVlnZDmyKhjgcuvIHg5T/8c0vYiSl8CM26egtI6sKR0ns7mrO5bfoeHlQEQsxjZ1Pg1XZBdnJDKfeJgqL+Ecqb1KSnhRR4/IcbWNpUEoCRog3HW+EwyBDr21Vdiqz3WVyUcOlo0kWKQYNq9fnDhoIFgjj4GwXDZWAc51lZOfzb4P6YU7VW2kdmXBaZs4LKuoh+zsI8a4DNZdQbqbXiCcN9WkjebzN/UlSamJxVQ5uA64tlOl9FfsSN95z7khssCLB37/+fvv0iWOIjUG1i6B5rlRuOg2/ocKlqsB4xpJOWOtAyc9Y9gYWfIGKiTO5mdJYjHVuJugttyCmveACClQ3fHM9j7nRYruUzZIR8EQhVFcOxxNLS/UHxEluljjDsWy0eceQnYgfuIEDuXv4JaRKmG8lcWK6q/4y7FjtZOx13HRBz4EYRqCPiJelwzgf2Wy+ZQTslfdAAAAAElFTkSuQmCC');
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overscroll-behavior: none;
+  background-image: var(--grain);
+  background-repeat: repeat;
+  /* SPEC:R35 at large text sizes a long word ("COMPORTAMENTALE") is wider than its box:
+     hyphenate where the browser can (html lang is set per language), break anywhere else. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+#app {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ---------- Inline emphasis ----------
+   No rule existed for <strong>/<em> before this (audit 3.1). font-family and
+   font-variation-settings are both inherited properties, so in principle bold/italic text
+   would already pick up an ancestor's Fraunces axes with no rule at all — but a UA
+   stylesheet's plain font-weight/font-style bump on b/strong/i/em is exactly the kind of
+   cascade step that in practice does not reliably carry a variable font's axes through,
+   which is what let bold/italic fall back to a generic system-bold look. Explicit rules here
+   remove that ambiguity and keep emphasis reading as part of the same considered type system
+   as headings, rather than as a generic default. This matters more now that Section 1's
+   parser fix means gender-neutral asterisks (~1 in 13 prompts) no longer suppress real
+   bold/italic spans elsewhere in the same string. */
+strong, b {
+  font-weight: 700;
+  font-variation-settings: var(--emphasis-variation), 'wght' 700;
+}
+em, i {
+  font-style: italic;
+  font-variation-settings: var(--emphasis-variation), 'wght' 460;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+
+/* Shown by persist() in app.js only when saveState() actually fails (storage full,
+   permission revoked, etc.) — otherwise stays hidden. Uses [hidden] rather than a class
+   toggle so it can never be left visible by a stale class from a previous render. */
+.save-warning {
+  margin: 0 20px 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-notice);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 13.5px);
+  line-height: 1.4;
+}
+.save-warning[hidden] { display: none; }
+
+.topbar .brand {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--heading-variation), 'wght' 560;
+  font-size: calc(var(--chrome-scale) * 21px);
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: calc(var(--font-scale) * 20px);
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:active { background: var(--color-accent-soft); }
+
+/* ---------- Main content ---------- */
+/* SPEC:R35 the bottom padding follows the bottom nav's real height (--bottomnav-height,
+   kept current by wireBottomNavHeight() in app.js), so the last line of every screen can
+   scroll clear of the nav at any text size. */
+main {
+  flex: 1;
+  padding: 6px 20px calc(var(--bottomnav-height, 78px) + 22px);
+}
+
+.screen { display: none; animation: fadeIn 0.18s ease; }
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-solid);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
+}
+/* Alternate radius on every other card in a list so the asymmetry reads as a considered
+   rhythm rather than one card looking like a mistake. */
+.card:nth-of-type(even) { border-radius: var(--radius-card-alt); }
+
+/* Decision (audit 3.3): this alternating rhythm belongs to standalone content cards — today's
+   prompts, progress rows, glossary/research entries — anything marked up as .card. It is not
+   meant to spread to control-like rows. Section 4's proposed per-unit checklist under each
+   track is a list of toggles, not content, so when it's built it should extend .toggle-row
+   below (already flat, non-alternating, by design) rather than being marked up as .card —
+   see .toggle-row's note. That keeps the Settings screen reading as one consistent rhythm
+   instead of two unrelated ones for the same kind of row. */
+
+.card-label {
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tier-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  display: inline-block;
+}
+.tier-dot.t1 { background: var(--color-tier1); }
+.tier-dot.t2 { background: var(--color-tier2); }
+.tier-dot.t3 { background: var(--color-tier3); }
+.tier-dot.t4 { background: var(--color-tier4); }
+
+.prompt-text {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--display-variation), 'wght' 420;
+  font-size: calc(var(--font-scale) * 19.5px);
+  line-height: 1.5;
+  color: var(--color-text);
+  margin: 0 0 16px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.unit-name {
+  font-size: calc(var(--font-scale) * 12px);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 14px);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  background: var(--color-accent);
+  color: #fff;
+}
+.btn-confirm:active { opacity: 0.85; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-solid);
+}
+
+/* Explanation under each choice in the restore sheet (SPEC:R41). */
+.restore-desc {
+  font-size: calc(var(--font-scale) * 13px);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: var(--space-sm) 0 0;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 14px;
+  font-size: calc(var(--font-scale) * 15px);
+}
+
+/* ---------- Layout utilities (audit 3.4) ----------
+   Consolidates inline `display:flex` groupings and a hardcoded inline <hr> that were
+   repeated near-verbatim across app.js — card-footer button rows, reminder-issue rows, the
+   backup button row, a divider between stacked research entries — into named classes, so the
+   gap/alignment values live in one place instead of being retyped at every call site. Values
+   match what each call site already used exactly, so adopting these changes markup, not any
+   rendered spacing. */
+.row-flex {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.row-flex.tight { gap: var(--space-xs); }
+.row-flex.wrap { flex-wrap: wrap; }
+
+.row-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.hr-thin {
+  border: none;
+  border-top: 1px solid var(--color-border-solid);
+  margin: var(--space-sm) 0;
+}
+
+/* ---------- Language switcher (Settings) ---------- */
+.lang-toggle {
+  display: flex;
+  gap: 8px;
+}
+.lang-btn {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 14px);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border-solid);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- Font-size switcher (Settings) — same visual language as .lang-toggle,
+   just four options instead of two, so it wraps to two rows on narrow phones rather
+   than squeezing four labels onto one. */
+.fontsize-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fontsize-btn {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 76px;
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 14px);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-solid);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.fontsize-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- Section headers ---------- */
+h1.page-title {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--display-variation), 'wght' 480;
+  font-size: calc(var(--font-scale) * 26px);
+  margin: 10px 0 4px;
+}
+.page-sub {
+  font-size: calc(var(--font-scale) * 13px);
+  color: var(--color-text-muted);
+  margin: 0 0 18px;
+}
+/* Extra top margin for a page-title reused as a mid-page section heading (Settings screen's
+   Lingua/Promemoria/Backup headings) — was a repeated `style="margin-top:28px;"` (audit 3.2/3.4). */
+.page-title.section-heading { margin-top: var(--space-2xl); }
+
+/* ---------- Bottom nav ---------- */
+/* SPEC:R35 owner's exception: the bottom nav and the wordmark stop growing at 150%, so
+   nav labels stay whole words and the Support button never covers the wordmark; all other
+   text grows to 200%. The Support button itself is not capped. */
+.bottomnav, .topbar .brand {
+  --chrome-scale: min(var(--font-scale), 1.5);
+}
+.bottomnav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--color-surface-raised);
+  border-top: 1px solid var(--color-border-solid);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 20;
+}
+.bottomnav-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  width: 100%;
+}
+.nav-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 13px 4px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: calc(var(--chrome-scale) * 13px);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  overflow-wrap: normal;
+}
+.nav-btn.active { color: var(--color-accent); font-weight: 700; }
+.nav-icon { font-size: calc(var(--chrome-scale) * 23px); }
+
+/* ---------- Support (persistent, distinct styling) ---------- */
+.support-fab {
+  position: fixed;
+  top: env(safe-area-inset-top);
+  right: 8px;
+  margin-top: 10px;
+  background: var(--color-support-soft);
+  color: var(--color-support);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: calc(var(--font-scale) * 12px);
+  font-weight: 700;
+  /* SPEC:R05 above every sheet (.support-overlay, 100), so Support is one tap away
+     even while a sheet is open. */
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.support-card {
+  background: var(--color-support-soft);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.support-card h3 {
+  margin: 0 0 6px;
+  color: var(--color-support);
+  font-family: var(--font-serif);
+  font-variation-settings: var(--heading-variation), 'wght' 520;
+  font-size: calc(var(--font-scale) * 17px);
+}
+.support-number {
+  font-size: calc(var(--font-scale) * 20px);
+  font-weight: 700;
+  color: var(--color-support);
+  margin: 4px 0;
+}
+.support-note {
+  font-size: calc(var(--font-scale) * 12.5px);
+  color: var(--color-text);
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* ---------- Support overlay ---------- */
+.support-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 38, 33, 0.55);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.support-sheet {
+  background: var(--color-bg);
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: var(--radius-sheet);
+  padding: 22px;
+}
+.notice-card.sans {
+  font-family: var(--font-sans);
+}
+
+/* ---------- Rendered Markdown inside notice cards ---------- */
+.notice-card > *:first-child { margin-top: 0; }
+.notice-card > *:last-child { margin-bottom: 0; }
+
+.notice-card h1, .notice-card h2, .notice-card h3 {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--heading-variation), 'wght' 560;
+  color: var(--color-text);
+  line-height: 1.3;
+  margin: 18px 0 8px;
+}
+.notice-card h1 { font-size: calc(var(--font-scale) * 18.5px); }
+.notice-card h2 { font-size: calc(var(--font-scale) * 16px); }
+.notice-card h3 { font-size: calc(var(--font-scale) * 14.5px); }
+
+.notice-card p { margin: 0 0 12px; }
+
+.notice-card ul, .notice-card ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.notice-card li { margin-bottom: 6px; }
+.notice-card li:last-child { margin-bottom: 0; }
+
+.notice-card hr {
+  border: none;
+  border-top: 1px solid var(--color-border-solid);
+  margin: 16px 0;
+}
+
+.notice-card .md-table-wrap {
+  overflow-x: auto;
+  margin: 4px 0 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.notice-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--font-scale) * 12px);
+}
+.notice-card th, .notice-card td {
+  border: 1px solid var(--color-border-solid);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.notice-card th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.notice-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ---------- Settings toggles ----------
+   Deliberately flat, no alternating radius — see the .card:nth-of-type(even) decision note
+   above. Any future toggle-like row (including Section 4's per-unit list, once built) should
+   extend this pattern rather than .card's. */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--color-border-solid);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info { flex: 1; padding-right: 14px; }
+.toggle-title { font-size: calc(var(--font-scale) * 15px); font-weight: 600; }
+.toggle-desc { font-size: calc(var(--font-scale) * 12.5px); color: var(--color-text-muted); margin-top: 2px; }
+
+.switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: var(--color-border-solid);
+  border-radius: 999px; transition: 0.15s;
+}
+.slider:before {
+  content: ""; position: absolute; height: 20px; width: 20px;
+  left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.15s;
+}
+input:checked + .slider { background: var(--color-accent); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* A track switch shows this when it's on but at least one of its units has been switched
+   off individually (Section 4) — the accent color says "on," the mid-travel dot and lower
+   opacity say "not entirely." Uses the checkbox's real :indeterminate state, set from JS
+   (app.js's renderSettings) since HTML has no attribute for it. */
+input:indeterminate + .slider { background: var(--color-accent); opacity: 0.55; }
+input:indeterminate + .slider:before { transform: translateX(10px); }
+
+/* ---------- Settings: per-unit accordion (Section 4) ----------
+   Nested one level under .toggle-row, inside a track's expanded unit checklist. Extends
+   .toggle-row's flat pattern per the decision recorded above .card:nth-of-type(even) — these
+   are toggles, not standalone content, so they never participate in the alternating-radius
+   rhythm. .unit-row only differs from a top-level .toggle-row by a left indent (to read as
+   nested under its track) and a smaller title, everything else — border, padding rhythm,
+   the switch mechanics — is inherited unchanged. */
+.btn-small {
+  padding: var(--space-2xs) var(--space-md);
+  font-size: calc(var(--font-scale) * 12.5px);
+}
+.unit-disclosure { border: none; padding-left: 0; }
+/* Reuses the exact glyph, rotation, and timing already established by .r-chevron on the
+   Sapere/research screen's <details> disclosure — this is the app's one other "reveal a
+   list of things" affordance, and a unit checklist is that same idea, so it gets the same
+   visual language rather than a new one. Applied via a JS-toggled class rather than the
+   native details[open] selector .r-chevron uses, since this disclosure isn't a <details>
+   element (it needs to re-render its child list's own listeners on every settings change,
+   not just show/hide static content) — same look, different toggle mechanism underneath. */
+.unit-disclosure-chevron { display: inline-block; color: var(--color-text-muted); transition: transform 0.15s; }
+.unit-disclosure-chevron.is-open { transform: rotate(90deg); }
+
+.unit-list {
+  padding-bottom: var(--space-xs);
+}
+.unit-row {
+  padding: var(--space-sm) 2px var(--space-sm) var(--space-xl);
+}
+.unit-row .unit-title { font-size: calc(var(--font-scale) * 14px); font-weight: 500; }
+
+.switch-small { width: 38px; height: 22px; }
+.switch-small .slider:before { height: 16px; width: 16px; left: 3px; bottom: 3px; }
+.switch-small input:checked + .slider:before { transform: translateX(16px); }
+
+/* ---------- Onboarding / notices ---------- */
+.notice-card {
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border-solid);
+  border-left: 4px solid var(--color-tier2);
+  border-radius: var(--radius-notice);
+  padding: 18px;
+  margin-bottom: 16px;
+  font-size: calc(var(--font-scale) * 14px);
+  line-height: 1.5;
+}
+.notice-card.deep {
+  border-left-color: var(--color-tier3);
+}
+
+a { color: var(--color-accent); }
+
+.streak-badge {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--heading-variation), 'wght' 520;
+  font-size: calc(var(--font-scale) * 15px);
+  color: var(--color-accent);
+}
+
+/* ---------- Sapere (search bar + Glossario / Ricerche segmented tabs) ---------- */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-solid);
+  border-radius: 999px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.search-field-icon { flex-shrink: 0; width: 18px; height: 18px; color: var(--color-text-muted); }
+.search-field-input {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 14px);
+  color: var(--color-text);
+  min-width: 0;
+}
+.search-field-input::placeholder { color: var(--color-text-muted); }
+.search-field-input::-webkit-search-cancel-button { display: none; }
+.search-field-clear[hidden] { display: none; }
+.search-field-clear {
+  flex-shrink: 0;
+  border: none;
+  background: var(--color-border-solid);
+  color: var(--color-text-muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  line-height: 1;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.segmented[hidden] { display: none; }
+.segmented {
+  display: flex;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-solid);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+.segmented button {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: calc(var(--font-scale) * 13.5px);
+  padding: 9px 0;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.segmented button.active { background: var(--color-accent); color: #fff; }
+
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.18s ease; }
+
+.term-card, .research-card-outer {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-solid);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.term-card:nth-of-type(even), .research-card-outer:nth-of-type(even) {
+  border-radius: var(--radius-card-alt);
+}
+.term-track-label {
+  font-size: calc(var(--font-scale) * 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+.term-name {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--display-variation), 'wght' 460;
+  font-size: calc(var(--font-scale) * 18px);
+  margin: 0 0 10px;
+  color: var(--color-accent);
+}
+.term-block { margin: 0 0 10px; line-height: 1.5; font-size: calc(var(--font-scale) * 14.5px); }
+.term-block b { color: var(--color-text); }
+.term-block.ref { font-size: calc(var(--font-scale) * 12px); color: var(--color-text-muted); line-height: 1.5; word-break: break-word; }
+
+/* Research items: the title itself is the collapsed summary — no category grouping */
+.research-card-outer { padding: 0; overflow: hidden; }
+.research-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+}
+.research-summary::-webkit-details-marker { display: none; }
+.research-summary .r-title {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--heading-variation), 'wght' 540;
+  font-size: calc(var(--font-scale) * 15.5px);
+  color: var(--color-text);
+  line-height: 1.35;
+}
+.r-chevron { flex-shrink: 0; color: var(--color-text-muted); transition: transform 0.15s; }
+details[open] > .research-summary .r-chevron { transform: rotate(90deg); }
+.research-body { padding: 0 18px 18px; font-size: calc(var(--font-scale) * 14.5px); line-height: 1.5; }
+.research-body p { margin: 0 0 10px; }
+.research-body p:last-child { margin-bottom: 0; }
+.research-body ul, .research-body ol { margin: 0 0 10px; padding-left: 20px; }
+.research-body li { margin-bottom: 6px; }
+.research-body li:last-child { margin-bottom: 0; }
+.research-label, .notice-card .research-label { font-weight: 600; }
+.research-title { font-weight: 700; margin-bottom: 8px; }
+.research-body a, .notice-card a { word-break: break-word; }
+
+.crosslink-row { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border-solid); }
+.crosslink-label {
+  display: block;
+  font-size: calc(var(--font-scale) * 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+.crosslink-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 12.5px);
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
+  padding: 7px 13px;
+  text-decoration: none;
+  margin: 0 6px 6px 0;
+  cursor: pointer;
+  border: none;
+}
+.crosslink-pill:before { content: "↔"; }
+
+/* Brief highlight flash when a cross-link lands on its target */
+@keyframes landHighlight { from { background: var(--color-accent-soft); } to { background: var(--color-surface); } }
+.just-landed { animation: landHighlight 1.4s ease; }

@@ -85,3 +85,11 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R41 · changed · cases pass under node --test in CI · builder
 - 2026-12-10 · R50 · changed · ruleset on main: pull request and five required checks · builder
 - 2026-12-10 · R51 · changed · all five pull-request checks pass; lint suppression on SCHEDULE_EXACT_ALARM · builder
+- 2026-12-10 · R04 · changed · data_extraction_rules.xml excludes all data; CI checks the merged manifest · builder
+- 2026-12-10 · R40 · changed · 10 MiB restore limit; plugin closes its reader · builder
+- 2026-12-10 · R41 · changed · acceptance command node --test "tests/*.test.js" · builder
+- 2026-12-10 · R43 · changed · tools/sync-check.sh removed · builder
+- 2026-12-10 · R47 · changed · tests/versions.test.js checks the failing case · builder
+- 2026-12-10 · R49 · changed · README personal wording and stale claims removed · builder
+- 2026-12-10 · R52 · changed · 20 engine cases and 6 version cases · builder
+- 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v8 · builder

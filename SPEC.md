@@ -140,7 +140,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Why:** The same as R03: what never leaves the phone cannot leak.
 
-**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission; checked 2026-12-10.
+**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission, and no Capacitor plugin manifest in `node_modules/@capacitor/` adds one; checked 2026-12-10. On Android 12 and later `allowBackup="false"` does not stop device-to-device transfer, so `res/xml/data_extraction_rules.xml` excludes every domain from cloud backup and transfer (added 2026-12-10, after lint's `DataExtractionRules` warning). `ci.yml` fails when the merged debug manifest requests `INTERNET` or lacks `dataExtractionRules`. Not checked: a transfer to a new phone.
 
 **Acceptance:** The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
 
@@ -622,8 +622,9 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `formatVersion` | `1` |
 | `exportedAt` | ISO 8601 time of export |
 | `state` | the state of R08; `settings`, `lightRecents` and `history` required |
+| Largest file restore reads | 10 MiB (`MAX_BACKUP_CHARS`); a larger file is refused with `backup.error.readFailed` |
 
-**Evidence:** `export-import.js`; checked 2026-12-10.
+**Evidence:** `export-import.js`; checked 2026-12-10. The size limit is applied in `export-import.js` on both platforms and while reading in `ExportImportPlugin.java`, which also closes its reader (CodeQL `java/input-resource-leak`); added 2026-12-10, with a unit case for an oversized file.
 
 **Acceptance:** Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
 
@@ -646,7 +647,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. The same cases pass under `node --test` in CI (R51). Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin).
 
-**Acceptance:** The R41 cases in `tests/penelope-cases.js` pass under `node --test tests/`.
+**Acceptance:** The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
 
 **Not:** A native confirmation dialog: it blocks the Support button (R05).
 
@@ -677,7 +678,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** `www/` is the only source of the app's web code and content. `android/app/src/main/assets/public/` is written only by `npx cap sync android` and is never edited by hand or committed.
 
-**Evidence:** On 2026-12-10 the two folders differed only by the `cordova.js` and `cordova_plugins.js` files that sync adds.
+**Evidence:** On 2026-12-10 the two folders differed only by the `cordova.js` and `cordova_plugins.js` files that sync adds. `tools/sync-check.sh`, its README and baselines were removed on 2026-12-10.
 
 **Acceptance:** `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
 
@@ -711,7 +712,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v7` |
+| `CACHE_VERSION` | `penelope-v8` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -735,7 +736,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** The first public release is 1.0.0. `package.json` `version` and `versionName` are always the same `X.Y.Z`, and `versionCode` grows by one with each release.
 
-**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. `tools/check-versions.js` compares them, and the release tag too; `ci.yml` and `release.yml` run it. Checked 2026-12-10 in the first CI run on `main`: it printed "versions match: 1.0.0". Not checked: that it fails on a mismatch.
+**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. `tools/check-versions.js` compares them, and the release tag too; `ci.yml` and `release.yml` run it. Checked 2026-12-10 in the first CI run on `main`: it printed "versions match: 1.0.0". `tests/versions.test.js` checks that a differing `versionName`, tag or a version that is not `X.Y.Z` fails, and that the command exits 1 on a wrong tag.
 
 **Acceptance:** CI fails when `versionName` and `package.json` `version` differ.
 
@@ -766,7 +767,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `android/local.properties`, `.idea/`, build output | gitignored |
 | Every push | runs `publish_check.py` as the pre-push hook |
 
-**Evidence:** `haziaferi/Penelope` created public on 2026-12-10. Before the first push, `publish_check.py --history` found nothing in 114 files, 3 commits and their authors (the GitHub noreply address); a planted local path in a test file was caught, so the check can fail. The pre-commit and pre-push hooks are installed in the build machine's checkout and ran on the first push.
+**Evidence:** `haziaferi/Penelope` created public on 2026-12-10. Before the first push, `publish_check.py --history` found nothing in 114 files, 3 commits and their authors (the GitHub noreply address); a planted local path in a test file was caught, so the check can fail. The pre-commit and pre-push hooks are installed in the build machine's checkout and ran on the first push. On 2026-12-10 the README lost its personal wording ("per your request", "per your instruction", references to a design conversation) and its stale claims (English-only interface, 51 light prompts).
 
 **Acceptance:** `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
 
@@ -818,7 +819,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
 | Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
 
-**Evidence:** `tests/penelope-cases.js` holds 19 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. Checked 2026-12-10: all 19 pass in the browser, and under `node --test` in the first CI run on `main` (19 pass, 0 fail).
+**Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser and under `node --test` in the first CI run on `main` (19 pass, 0 fail).
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 
@@ -885,7 +886,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
-- R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test tests/`.
+- R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
 - R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
 - R43 · One source for the web code: `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
 - R45 · PWA offline cache: Every file `loadAllData()` fetches, for both languages, is in `PRECACHE_URLS`; after a version change, each cached file matches the deployed one.

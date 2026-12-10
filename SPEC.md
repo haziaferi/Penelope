@@ -776,6 +776,8 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** Changes reach `main` only through pull requests that the owner merges after CI passes; nothing is pushed to `main` directly. Each release is tagged `vX.Y.Z`.
 
+**Evidence:** Ruleset "main: pull requests and CI" (id 29215718), active on the default branch since 2026-12-10, with no bypass: a pull request with no required approvals, the five pull-request checks of R51, and no deletion or force push. The README's "How changes land" section says the same. Checked 2026-12-10 through `rules/branches/main`. The first three commits reached `main` by the initial push, before the ruleset existed.
+
 **Acceptance:** A ruleset on `main` requires a pull request and passing CI checks.
 
 **Since:** 2026-12-10 · owner · agreed rewording
@@ -794,7 +796,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | CodeQL advanced | languages `javascript-typescript`, `java-kotlin`, `actions` | every pull request and weekly |
 | Release | signed APK attached to the GitHub Release | tag `vX.Y.Z` |
 
-**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. First run on `main`, 2026-12-10: unit tests and CodeQL passed; the build failed with exit code 126 because `android/gradlew` was stored without its execute bit, which the pull request after it fixes. Not checked: the release workflow, which needs the shared key (R46).
+**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. First run on `main`, 2026-12-10: unit tests and CodeQL passed; the build failed with exit code 126 because `android/gradlew` was stored without its execute bit, which the pull request after it fixes. That pull request also scopes lint's `ProtectedPermissions` off `SCHEDULE_EXACT_ALARM` (R44); at `6089bf7` all five pull-request checks pass, and they are the required checks of R50. Not checked: the release workflow, which needs the shared key (R46).
 
 **Acceptance:** All five jobs exist and the pull-request jobs are required checks on `main`.
 

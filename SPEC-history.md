@@ -83,3 +83,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R52 · changed · unit cases pass under node --test in CI · builder
 - 2026-12-10 · R47 · changed · version check ran in CI · builder
 - 2026-12-10 · R41 · changed · cases pass under node --test in CI · builder
+- 2026-12-10 · R50 · changed · ruleset on main: pull request and five required checks · builder
+- 2026-12-10 · R51 · changed · all five pull-request checks pass; lint suppression on SCHEDULE_EXACT_ALARM · builder

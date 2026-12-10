@@ -11,6 +11,11 @@
 
 const EXPORT_FORMAT_VERSION = 1;
 
+// SPEC:R40 the largest backup restore will read. Decades of daily use stay far below it;
+// anything bigger is not a Penelope backup, and reading it whole could exhaust memory.
+// ExportImportPlugin.java applies the same limit on Android.
+const MAX_BACKUP_CHARS = 10 * 1024 * 1024;
+
 const ExportImportNative = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ExportImport)
   ? window.Capacitor.Plugins.ExportImport
   : null;
@@ -58,6 +63,7 @@ function pickAndReadFile() {
     input.addEventListener('change', () => {
       const file = input.files && input.files[0];
       if (!file) { settled = true; cleanup(); resolve(null); return; }
+      if (file.size > MAX_BACKUP_CHARS) { settled = true; cleanup(); reject(new Error('file too large')); return; }
       const reader = new FileReader();
       reader.onload = () => { settled = true; cleanup(); resolve(reader.result); };
       reader.onerror = () => { settled = true; cleanup(); reject(reader.error); };
@@ -147,6 +153,10 @@ async function importState(lang) {
     } catch (e) {
       return { ok: false, error: t('backup.error.readFailed') };
     }
+  }
+
+  if (typeof raw !== 'string' || raw.length > MAX_BACKUP_CHARS) {
+    return { ok: false, error: t('backup.error.readFailed') };
   }
 
   let parsed;

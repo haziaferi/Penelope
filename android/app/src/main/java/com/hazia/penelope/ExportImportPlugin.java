@@ -33,6 +33,8 @@ import java.nio.charset.StandardCharsets;
 @CapacitorPlugin(name = "ExportImport")
 public class ExportImportPlugin extends Plugin {
 
+    private static final int MAX_BACKUP_CHARS = 10 * 1024 * 1024;
+
     @PluginMethod
     public void exportData(PluginCall call) {
         String json = call.getString("json");
@@ -123,11 +125,17 @@ public class ExportImportPlugin extends Plugin {
                 call.reject("Could not open the chosen file for reading");
                 return;
             }
-            BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-            char[] buffer = new char[8192];
-            int read;
-            while ((read = reader.read(buffer)) != -1) {
-                sb.append(buffer, 0, read);
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                char[] buffer = new char[8192];
+                int read;
+                while ((read = reader.read(buffer)) != -1) {
+                    sb.append(buffer, 0, read);
+                    // SPEC:R40 same limit as MAX_BACKUP_CHARS in export-import.js.
+                    if (sb.length() > MAX_BACKUP_CHARS) {
+                        call.reject("The chosen file is too large to be a backup");
+                        return;
+                    }
+                }
             }
         } catch (Exception e) {
             call.reject("Could not read the chosen file: " + e.getMessage(), e);

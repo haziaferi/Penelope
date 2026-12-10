@@ -39,7 +39,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: node tools/check-versions.js "$TAG"
       - name: Unit tests (SPEC:R52)
-        run: node --test tests/engine.test.js
+        run: node --test "tests/*.test.js"
       - name: Install dependencies
         run: npm ci
       - name: Copy www/ into the Android project (SPEC:R43)

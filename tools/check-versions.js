@@ -4,20 +4,28 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.join(__dirname, '..');
-const pkgVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
-const gradle = fs.readFileSync(path.join(root, 'android', 'app', 'build.gradle'), 'utf8');
-const match = gradle.match(/versionName\s+"([^"]+)"/);
-const versionName = match ? match[1] : null;
-
-const problems = [];
-if (!/^\d+\.\d+\.\d+$/.test(pkgVersion || '')) problems.push(`package.json version "${pkgVersion}" is not X.Y.Z`);
-if (versionName !== pkgVersion) problems.push(`versionName "${versionName}" differs from package.json "${pkgVersion}"`);
-const tag = process.argv[2];
-if (tag && tag !== `v${pkgVersion}`) problems.push(`tag "${tag}" differs from v${pkgVersion}`);
-
-if (problems.length) {
-  problems.forEach(p => console.error(`SPEC:R47 ${p}`));
-  process.exit(1);
+// Returns the list of problems; empty when everything matches.
+function versionProblems(pkgVersion, gradleText, tag) {
+  const match = gradleText.match(/versionName\s+"([^"]+)"/);
+  const versionName = match ? match[1] : null;
+  const problems = [];
+  if (!/^\d+\.\d+\.\d+$/.test(pkgVersion || '')) problems.push(`package.json version "${pkgVersion}" is not X.Y.Z`);
+  if (versionName !== pkgVersion) problems.push(`versionName "${versionName}" differs from package.json "${pkgVersion}"`);
+  if (tag && tag !== `v${pkgVersion}`) problems.push(`tag "${tag}" differs from v${pkgVersion}`);
+  return problems;
 }
-console.log(`versions match: ${pkgVersion}${tag ? ` (${tag})` : ''}`);
+
+if (require.main === module) {
+  const root = path.join(__dirname, '..');
+  const pkgVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  const gradle = fs.readFileSync(path.join(root, 'android', 'app', 'build.gradle'), 'utf8');
+  const tag = process.argv[2];
+  const problems = versionProblems(pkgVersion, gradle, tag);
+  if (problems.length) {
+    problems.forEach(p => console.error(`SPEC:R47 ${p}`));
+    process.exit(1);
+  }
+  console.log(`versions match: ${pkgVersion}${tag ? ` (${tag})` : ''}`);
+}
+
+module.exports = { versionProblems };

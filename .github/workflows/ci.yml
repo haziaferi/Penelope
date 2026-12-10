@@ -28,7 +28,7 @@ jobs:
       - name: Versions in step (SPEC:R47)
         run: node tools/check-versions.js
       - name: Unit tests (SPEC:R52)
-        run: node --test tests/engine.test.js
+        run: node --test "tests/*.test.js"
 
   android:
     name: Build and lint
@@ -54,6 +54,17 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
+      - name: Merged manifest has no INTERNET permission (SPEC:R04)
+        run: |
+          manifest=$(find android/app/build/intermediates -path '*merged_manifest*' -name AndroidManifest.xml | head -1)
+          if [ -z "$manifest" ]; then echo "::error::merged manifest not found"; exit 1; fi
+          echo "checking $manifest"
+          if grep -q 'android.permission.INTERNET' "$manifest"; then
+            echo "::error::the merged manifest requests INTERNET (SPEC:R04)"; exit 1
+          fi
+          if ! grep -q 'android:dataExtractionRules' "$manifest"; then
+            echo "::error::the merged manifest has no dataExtractionRules (SPEC:R04)"; exit 1
+          fi
       - name: Android lint
         working-directory: android
         run: ./gradlew --no-daemon lintDebug

@@ -1,4 +1,4 @@
-// Runs tests/penelope-cases.js under Node's built-in test runner: `node --test tests/`.
+// Runs tests/penelope-cases.js under Node's built-in test runner: `node --test "tests/*.test.js"`.
 // No test dependency is installed (SPEC:R52).
 const { test } = require('node:test');
 const assert = require('node:assert/strict');

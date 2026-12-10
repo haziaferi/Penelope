@@ -243,6 +243,14 @@ function penelopeCases(sources, assert) {
       assert.equal(results.other.error, 'backup.error.notExported');
     }],
 
+    ['SPEC:R40 restore refuses a file larger than the backup limit', async () => {
+      const big = 'x'.repeat(10 * 1024 * 1024 + 1);
+      const capacitor = { Plugins: { ExportImport: { importData: async () => ({ json: big }) } } };
+      const X = loadPenelope(sources, { capacitor }).PenelopeExportImport;
+      const result = await X.importState('en');
+      assert.equal(result.error, 'backup.error.readFailed');
+    }],
+
     ['SPEC:R18 gender-neutral asterisks render literally, and bold around them still renders', () => {
       const M = loadPenelope(sources).PenelopeMarkdown;
       const plain = M.mdInline('Lavoro sul* bambin* interiori');

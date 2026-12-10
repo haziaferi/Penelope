@@ -6,6 +6,11 @@ lighter rotating pool (directed gratitude, expressive processing, savoring, valu
 progress). You write on paper or wherever you already keep a journal; the app never
 stores what you write, only which prompt you used and when.
 
+The interface and all content come in Italian (the original) and English. The first
+launch follows the system language — Italian for an Italian system, English otherwise —
+and Settings can switch it at any time. `SPEC.md` holds the current rules for everything
+below; where this README and the spec disagree, the spec is right.
+
 ## What's in this project
 
 ```
@@ -54,13 +59,16 @@ version — happens in `www/js/export-import.js`, so the native surface stays sm
 to read in one sitting. A backup exported while the app was still called Patina is still
 accepted on import — it's the same app's data, just from before this rename.
 
-Import is destructive (it replaces everything currently on the phone) and asks for
-confirmation before doing anything, since there's no undo.
+Restore first lets you pick the file. A valid backup then opens a sheet with three
+choices: **Merge** adds the file's completed prompts and history to the phone's, keeping
+the phone's settings and today's prompts; **Replace** swaps everything on the phone for
+the file's contents, with no undo; **Cancel** changes nothing.
 
 ## Content included
 
-Parsed directly from the five practice tracks you provided, plus a light rotating pool
-authored for the original gratitude/expressive-processing/savoring/values concept:
+Five practice tracks plus a light rotating pool (gratitude, expressive processing,
+savoring, values), with the same counts in each language (`www/data/it/`,
+`www/data/en/`):
 
 | Source | Prompts |
 |---|---|
@@ -69,7 +77,7 @@ authored for the original gratitude/expressive-processing/savoring/values concep
 | Track B — Mindfulness & Acceptance | 212 |
 | Track C — Inner Child & Adolescent Work | 190 |
 | Track D — Eating Recovery | 168 |
-| Light rotating pool (gratitude / expressive / savoring / values) | 51 |
+| Light rotating pool (gratitude / expressive / savoring / values) | 192 |
 | Research library entries | 11 |
 | Unit intro notes ("why this, right now?", one per unit across all 5 tracks) | 54 |
 
@@ -79,28 +87,23 @@ authored for the original gratitude/expressive-processing/savoring/values concep
 - Tracks are concatenated in the order **0 → A → B → C → D**; only enabled tracks
   (toggled in Settings) are included, and a track already finished is skipped in favor
   of the next enabled one.
-- **Track B modules 1–7 are automatically skipped** whenever Track A is enabled, since
-  the source roadmap notes they cover the same ground as Track A's Mindfulness theme.
+- **Track B starts at unit 8:** units 1–7 are off by default, since the source roadmap
+  notes they cover the same ground as Track A's Mindfulness theme. Any of them can be
+  switched back on per unit in Settings.
 - **Track C's tier-ambiguous phases** (3, 7, 12 — originally labeled "Tier 1–2" / "Tier
   2–3") are grouped into Tier 2, sequenced after the phases that are unambiguously
-  Tier 2 (4, 5, 6, 11), per your instruction. The Tier 1 group (1, 2, 10) and Tier 3
-  group (8, 9, 13) keep their original phase order.
+  Tier 2 (4, 5, 6, 11). The Tier 1 group (1, 2, 10) and Tier 3 group (8, 9, 13) keep
+  their original phase order.
 - **Every track shows a one-time onboarding card** before its first prompt — its
   "before you start" note from `track_notes.json`, plus a safety note for Track C
   specifically (`unit_intros.json`'s Phase 0, which has no discrete prompts of its own).
-  This used to only actually work for Track C, even though onboarding text existed for
-  all five tracks from the start — `getNextDeep()` checked every track correctly, but
-  `generateSession()` had a leftover hardcoded `track: 'C'` from when Track C was the
-  only one implemented, so every track's gate silently displayed as Track C's. Fixed and
-  verified end-to-end (all 5 gates fire exactly once, in order, including a migration
-  path for state saved before this fix — see `migrateState()` in `queue-engine.js`).
 - **"Why this, right now?" (`unit_intros.json`) is not meant to cover every unit.** It
   exists for points where the practice's landscape genuinely shifts — enough steps have
   been taken that something now needs framing it didn't need before — not as a running
   commentary on each unit. Track 0 intentionally has zero coverage: it's explicitly a
   gentle, low-stakes on-ramp, so nothing in it represents that kind of shift. Sparse
-  coverage elsewhere in the data isn't automatically a gap — check with the person who
-  knows the curriculum's actual transition points before assuming it's missing content.
+  coverage elsewhere in the data isn't automatically a gap — check with the content's
+  author about the curriculum's actual transition points before assuming it's missing.
 - The two light-pool prompts each day avoid repeating anything used in the last 6
   sessions per category, and reset automatically if a category's pool runs low.
 - Nothing you write is ever stored. `history` in local storage is metadata only —
@@ -108,14 +111,11 @@ authored for the original gratitude/expressive-processing/savoring/values concep
 
 ## Support resources (persistent, in-app)
 
-A "Support" button sits in the top bar on every screen. It currently shows Italian
-helplines (per your request, even though the app's UI is in English):
-- **112** — single European emergency number
-- **Telefono Amico Italia** — 02 2327 2327, daily 9:00–24:00, general emotional support
-- **Numero Verde SOS Disturbi Alimentari** — 800 180 969, free, anonymous, eating-disorder counselling
-
-These were verified via web search at build time, not pulled from training data — worth
-double-checking they're still current if this app sits unused for a long stretch.
+A "Support" button stays at the top of every screen, above every sheet, and opens a list
+of helplines that depends on the interface language: Italian lines in Italian, US lines
+in English. The list lives in `SUPPORT_RESOURCES` in `www/js/strings.js` (rule R39 in
+`SPEC.md`). Helplines change their numbers and hours, so check each entry before every
+release.
 
 ## Building the APK
 
@@ -193,20 +193,23 @@ sdk.dir=/path/to/your/Android/Sdk
 ```
 (Android Studio → Settings → Languages & Frameworks → Android SDK shows the exact path.)
 
-### Release build (optional, for a signed APK instead of debug)
+### Release build
 
-```bash
-keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key
-```
-Then add a `signingConfigs` block to `android/app/build.gradle` referencing the keystore,
-and run `./gradlew assembleRelease`. Don't commit the keystore or its passwords anywhere.
+Releases are built by `.github/workflows/release.yml` when a `vX.Y.Z` tag is pushed: it
+checks the tag against the versions, runs the tests, signs the APK with the release key
+held in the repository's secrets, and attaches it to a GitHub Release. Locally,
+`./gradlew assembleRelease` signs only when `RELEASE_KEYSTORE_PATH`,
+`RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` are set in the
+environment; otherwise it builds an unsigned APK. Never commit a keystore or its
+passwords.
 
 ## Security/audit self-check
 
 This scaffold already passes the standard hardening checks:
 
 ```
-✓ allowBackup="false"
+✓ allowBackup="false", and dataExtractionRules excluding all data from cloud backup and
+  device-to-device transfer (Android 12+)
 ✓ networkSecurityConfig set, cleartext traffic disabled
 ✓ No INTERNET permission requested at all — the app is fully offline
 ✓ android:exported explicitly set on all components
@@ -257,8 +260,11 @@ app.
 ## Extending this later
 
 - Track toggles, reminder time, and progress are all in Settings — nothing here is final.
-- To add more prompts to the light rotating pool, edit `www/data/light_prompts.json`
-  and re-run `npx cap sync android`.
+- To add more prompts to the light rotating pool, edit `light_prompts.json` in both
+  `www/data/it/` and `www/data/en/`, bump `CACHE_VERSION` in `www/sw.js`, and re-run
+  `npx cap sync android`. `www/` is the only source: never edit the synced copy under
+  `android/app/src/main/assets/public/`.
+- Run the unit tests with `node --test "tests/*.test.js"` (Node 22, no dependencies).
 - The app icon is a generated ensō (imperfect brushstroke circle) — see "Visual identity"
   below if you want to regenerate it with different proportions.
 
@@ -289,14 +295,13 @@ this was a naming and package-identity change only, not a design change.
   `--radius-card-alt`, …) instead of one uniform radius — alternating between two presets
   on cards so the asymmetry reads as a considered rhythm, not a mistake.
 - **Texture**: a small (~1.3KB) generated paper-grain PNG, tiled at low opacity as the
-  page background — the brief's "visible imperfection" signature element.
+  page background — the design's "visible imperfection" signature element.
 - **Icon**: `android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml` — an ensō
   built from actual polar-coordinate stroke geometry (tapering width, wavering
   centerline, deliberate gap), not hand-drawn path data. Legacy (pre-API26) raster
   mipmaps were regenerated at all 5 densities from the same source so old-Android
-  devices see the same icon, not a stale default. Regeneration script logic is in the
-  design conversation, not currently checked into this repo — ask if you want it added
-  as a build script. `www/icons/` (PWA manifest + Home Screen icons) are rendered from
+  devices see the same icon, not a stale default. The script that generated them is not
+  in this repository. `www/icons/` (PWA manifest + Home Screen icons) are rendered from
   this exact same path data on a flat `--color-bg` square, so the installed-PWA icon and
   the APK launcher icon are the same mark, not two different logos.
 - **This time, the identity actually changed underneath too**: `applicationId`/`appId` is
@@ -305,9 +310,9 @@ this was a naming and package-identity change only, not a design change.
   Marginalia → Patina, both of those were deliberately left alone, because changing
   `applicationId` alone makes Android treat it as a completely different app for
   signing/update purposes — there was no reason to also eat the storage-key-orphaning
-  risk on top of that when nothing required it. This time the applicationId change was
-  requested directly, which already means any existing install won't receive this as an
-  update (a fresh install is required, same as any `applicationId` change) — so the
+  risk on top of that when nothing required it. The Penelope rename changed the
+  applicationId on purpose, which already means any existing install won't receive this
+  as an update (a fresh install is required, same as any `applicationId` change) — so the
   storage key had nothing left to protect by staying the same, and renaming it too for
   internal consistency cost nothing extra. If you do have real progress on a
   `com.personal.marginalia`-signed install already on a device, export a backup from it

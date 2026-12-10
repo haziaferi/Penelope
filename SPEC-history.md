@@ -93,3 +93,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R49 · changed · README personal wording and stale claims removed · builder
 - 2026-12-10 · R52 · changed · 20 engine cases and 6 version cases · builder
 - 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v8 · builder
+- 2026-12-10 · R40 · changed · 10 MiB limit confirmed; bytes on the web picker; oversized case in Acceptance · owner
+- 2026-12-10 · R52 · changed · 26 cases pass in CI on pull request 2 · builder

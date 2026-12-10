@@ -622,11 +622,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `formatVersion` | `1` |
 | `exportedAt` | ISO 8601 time of export |
 | `state` | the state of R08; `settings`, `lightRecents` and `history` required |
-| Largest file restore reads | 10 MiB (`MAX_BACKUP_CHARS`); a larger file is refused with `backup.error.readFailed` |
+| Largest file restore reads | 10 MiB (`MAX_BACKUP_CHARS`), measured in characters as the file is read, and in bytes by the web file picker; a larger file is refused with `backup.error.readFailed` |
 
-**Evidence:** `export-import.js`; checked 2026-12-10. The size limit is applied in `export-import.js` on both platforms and while reading in `ExportImportPlugin.java`, which also closes its reader (CodeQL `java/input-resource-leak`); added 2026-12-10, with a unit case for an oversized file.
+**Evidence:** `export-import.js`; checked 2026-12-10. The size limit is applied in `export-import.js` on both platforms and while reading in `ExportImportPlugin.java`, which also closes its reader (CodeQL `java/input-resource-leak`); added 2026-12-10, with a unit case for an oversized file. A `history` entry holds a date, a type and an id, about 80 bytes, and no text the user writes, so daily use stays far below the limit. Not checked: the Android refusal on a device.
 
-**Acceptance:** Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
+**Acceptance:** Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
@@ -819,7 +819,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
 | Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
 
-**Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser and under `node --test` in the first CI run on `main` (19 pass, 0 fail).
+**Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser; all 26 pass under `node --test` in CI on pull request 2 (26 pass, 0 fail).
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 
@@ -885,7 +885,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R35 · Text size: The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 - R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
-- R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`.
+- R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
 - R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
 - R43 · One source for the web code: `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.

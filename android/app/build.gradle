@@ -25,13 +25,28 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
+    // SPEC:R46 the release key comes from the environment (CI secrets) and is never in the
+    // repository (SPEC:R49). Without RELEASE_KEYSTORE_PATH the release build stays unsigned.
+    def releaseKeystore = System.getenv('RELEASE_KEYSTORE_PATH')
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('RELEASE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             debuggable false
-            // Add your own signingConfig here once you have a release keystore.
+            if (releaseKeystore) {
+                signingConfig signingConfigs.release
+            }
         }
         debug {
             debuggable true

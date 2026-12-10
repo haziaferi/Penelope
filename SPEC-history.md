@@ -74,3 +74,6 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R05 · changed · native restore dialog replaced by a sheet · builder
 - 2026-12-10 · R52 · changed · 19 unit cases added · builder
 - 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v7 · builder
+- 2026-12-10 · R51 · changed · CI, CodeQL and release workflows written; acceptance counts jobs · builder
+- 2026-12-10 · R47 · changed · tools/check-versions.js run by CI and release · builder
+- 2026-12-10 · R46 · changed · release signing read from environment secrets · builder

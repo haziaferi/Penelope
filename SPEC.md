@@ -725,6 +725,8 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** Until the shared release key for the owner's Android apps exists, Penelope is installed as a debug APK. Every published APK is signed with that shared key, which is never committed; CI reads it from GitHub secrets.
 
+**Evidence:** `android/app/build.gradle` signs the release build only when `RELEASE_KEYSTORE_PATH` is set, reading the passwords and alias from the environment; `release.yml` decodes the keystore from the `RELEASE_KEYSTORE_BASE64` secret, fails when it is missing, and runs `apksigner verify --print-certs`. Written 2026-12-10. Not checked: the shared key does not exist yet.
+
 **Acceptance:** `apksigner verify --print-certs` on a release APK shows the shared key's certificate.
 
 **Since:** 2026-12-10 · owner · agreed rewording
@@ -733,7 +735,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** The first public release is 1.0.0. `package.json` `version` and `versionName` are always the same `X.Y.Z`, and `versionCode` grows by one with each release.
 
-**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. Not built: the CI check below waits for R51.
+**Evidence:** `versionName "1.0.0"` and `versionCode 1` in `android/app/build.gradle`, `"version": "1.0.0"` in `package.json`; checked 2026-12-10. `tools/check-versions.js` compares them, and the release tag too; `ci.yml` and `release.yml` run it. Not checked: the script has not run, since Node is not installed on the build machine.
 
 **Acceptance:** CI fails when `versionName` and `package.json` `version` differ.
 
@@ -788,7 +790,9 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | CodeQL advanced | languages `javascript-typescript`, `java-kotlin`, `actions` | every pull request and weekly |
 | Release | signed APK attached to the GitHub Release | tag `vX.Y.Z` |
 
-**Acceptance:** All five workflows exist and the pull-request jobs are required checks on `main`.
+**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. Not checked: no workflow has run, since the repository has no GitHub remote; the Gradle tasks were not run locally either, because the wrapper wanted to download Gradle 8.11.1 and that was stopped.
+
+**Acceptance:** All five jobs exist and the pull-request jobs are required checks on `main`.
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
@@ -884,7 +888,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R48 · Code licence: `LICENSE` holds the GPL-3.0 text, and the font's licence file sits beside it in `www/fonts/`.
 - R49 · Public repository: `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
 - R50 · How changes land: A ruleset on `main` requires a pull request and passing CI checks.
-- R51 · Continuous integration: All five workflows exist and the pull-request jobs are required checks on `main`.
+- R51 · Continuous integration: All five jobs exist and the pull-request jobs are required checks on `main`.
 - R52 · Test plan: The unit test files cite the rule they check as `SPEC:Rnn`.
 - R53 · Release phases: Each release's notes name its phase and the gate checks that passed.
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -51,7 +52,11 @@
 
     <!-- Permissions — no INTERNET permission: this app is fully offline by design.
          All content ships bundled in the app; the only native feature is local reminders. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- SPEC:R44 SCHEDULE_EXACT_ALARM is "signature|privileged|appop": any app may hold it
+         once the user allows it under Alarms & reminders, which the reminder card's Fix
+         button opens. Lint reads only "signature" and reports it as system-only. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />

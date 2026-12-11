@@ -278,7 +278,7 @@ const SUPPORT_RESOURCES = {
       title: 'Telefono Amico Italia',
       action: 'tel:0223272327',
       display: '02 2327 2327',
-      note: 'Tutti i giorni, 9:00–24:00. Ascolto emotivo gratuito e confidenziale — non specifico per il suicidio, per qualsiasi tipo di crisi o disagio.'
+      note: 'Tutti i giorni, 9:00–24:00. Ascolto emotivo gratuito e confidenziale — non specifico per il suicidio, per qualsiasi tipo di crisi o disagio. Dalle 24 alle 9, se sei in pericolo chiama il 112.'
     },
     {
       title: 'Numero Verde SOS Disturbi Alimentari',

@@ -601,27 +601,27 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R39 · Support content
 
-**Rule:** The Support sheet lists the helplines of the UI language, each dialable with one tap, followed by the safety note from `consolidated_safety.md`.
+**Rule:** The Support sheet lists the helplines of the UI language, each dialable with one tap, followed by the safety note from `consolidated_safety.md`. Helpline numbers appear only there: track notes send the user to the Support button and name no number other than `112` in Italian.
 
 **Values:**
 
 | Language | Helpline | Number |
 |---|---|---|
 | Italian | Emergenza | `112` |
-| Italian | Telefono Amico Italia | `02 2327 2327` |
+| Italian | Telefono Amico Italia (its note adds: from 24 to 9, call `112` if in danger) | `02 2327 2327` |
 | Italian | Numero Verde SOS Disturbi Alimentari | `800 180 969` |
 | English | Emergency | `911` |
 | English | 988 Suicide & Crisis Lifeline | `988` |
 | English | Crisis Text Line | text HOME to `741741` |
 | English | National Alliance for Eating Disorders Helpline | `1-866-662-1235` |
 
-**Evidence:** `SUPPORT_RESOURCES` in `strings.js`. The ISS line `800 011 110` was removed on 2026-12-10 from `strings.js`, from both languages' `track_notes.json` (two passages each) and from `www/data/it/consolidated_safety.md`, the surrounding sentences kept as written. Checked 2026-12-10 in the PWA: the Support sheet lists exactly the rows above per language, and no loaded text contains `800 011 110`. Not checked: the English onboarding notes still name the Italian lines (Telefono Amico, `112`) while the English Support sheet lists US lines.
+**Evidence:** `SUPPORT_RESOURCES` in `strings.js`. The ISS line `800 011 110` was removed on 2026-12-10 from `strings.js`, from both languages' `track_notes.json` (two passages each) and from `www/data/it/consolidated_safety.md`, the surrounding sentences kept as written. Checked 2026-12-10 in the PWA: the Support sheet lists exactly the rows above per language, and no loaded text contains `800 011 110`. On 2026-12-11 the helpline passages of Tracks A and D in both languages' `track_notes.json` were rewritten to point to the Support button; before that, the English notes named Italian lines while the English Support sheet listed US lines, and Track D said Telefono Amico could be called "at any time" right after giving its 9–24 hours.
 
-**Acceptance:** Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
+**Acceptance:** Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 
-**Not:** The ISS line `800 011 110`: it could not be confirmed from a primary source.
+**Not:** The ISS line `800 011 110`: it could not be confirmed from a primary source. Helpline numbers in the track notes: each copy is one more place to check before every release, and the English notes drifted to Italian lines.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 12. Backup and restore
 
@@ -727,7 +727,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v10` |
+| `CACHE_VERSION` | `penelope-v11` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -901,7 +901,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R34 · Language: A fresh install on an Italian device opens in Italian, on an English or French device in English; after switching in Settings, a restart keeps the chosen language.
 - R35 · Text size: The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 - R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
-- R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes.
+- R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
 - R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.

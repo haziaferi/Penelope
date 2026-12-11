@@ -299,7 +299,7 @@ this was a naming and package-identity change only, not a design change.
   on cards so the asymmetry reads as a considered rhythm, not a mistake.
 - **Texture**: a small (~1.3KB) generated paper-grain PNG, tiled at low opacity as the
   page background — the design's "visible imperfection" signature element.
-- **Icon**: `android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml` — an ensō
+- **Icon**: `android/app/src/main/res/drawable/ic_launcher_foreground.xml` — an ensō
   built from actual polar-coordinate stroke geometry (tapering width, wavering
   centerline, deliberate gap), not hand-drawn path data. Legacy (pre-API26) raster
   mipmaps were regenerated at all 5 densities from the same source so old-Android

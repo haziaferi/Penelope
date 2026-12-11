@@ -16,11 +16,14 @@
     </style>
 
 
-    <!-- SPEC:R07 the launch screen shows the ensō launcher icon on the paper colour, on
-         Android 12+ through the system splash and below it through core-splashscreen. -->
+    <!-- SPEC:R07 the launch screen shows the ensō on the paper colour, on Android 12+ through
+         the system splash and below it through core-splashscreen. Both draw the icon at
+         288dp and show its centre 192dp circle: the 108dp foreground vector, whose visible
+         72dp sits in that same proportion. @mipmap/ic_launcher would not fit below 12: as an
+         adaptive or legacy icon it fills the 288dp box and the circle crops the ensō. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>

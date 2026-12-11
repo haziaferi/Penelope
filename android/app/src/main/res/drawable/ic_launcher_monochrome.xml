@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Monochrome layer of the adaptive launcher icon, used by Android 13+ themed icons.
-     The same ensō path as drawable-v24/ic_launcher_foreground.xml; the launcher keeps
+     The same ensō path as drawable/ic_launcher_foreground.xml; the launcher keeps
      only its alpha and tints it with the wallpaper colours (SPEC:R07). Scaled by 0.95 like
      the foreground, so it stays inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

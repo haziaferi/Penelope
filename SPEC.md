@@ -949,13 +949,13 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Build and lint | the APK builds; lint passes | R42 | every pull request |
 | Static analysis | CodeQL | R51 | every pull request and weekly |
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
-| Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
+| Device walk | every job of R01 on an Android phone and on the PWA; logcat shows no Content-Security-Policy error | R01, R05, R34, R35, R36, R61 | before each release |
 
 **Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser; all 26 pass under `node --test` in CI on pull request 2 (26 pass, 0 fail).
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 16. Rollout
 

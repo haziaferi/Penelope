@@ -132,3 +132,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R61 · added · Content-Security-Policy in index.html limits the page to its own origin · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v16 · builder
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v18 (main reached v17 with #14) · builder
+- 2026-12-11 · R52 · changed · the device walk also checks R61: no Content-Security-Policy error in logcat · owner

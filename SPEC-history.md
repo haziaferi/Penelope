@@ -95,3 +95,7 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R45 · changed · CACHE_VERSION penelope-v8 · builder
 - 2026-12-10 · R40 · changed · 10 MiB limit confirmed; bytes on the web picker; oversized case in Acceptance · owner
 - 2026-12-10 · R52 · changed · 26 cases pass in CI on pull request 2 · builder
+- 2026-12-11 · R15 · kind · Q → D: CC BY-SA 4.0 for www/data/; LICENSE-content.md added · owner
+- 2026-12-11 · R16 · kind · Q → D: README Sources names Track B's two books; no other track, no in-app credits · owner
+- 2026-12-11 · R14 · changed · the one Linehan quotation in the glossaries reworded by the owner · owner
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v9 · builder

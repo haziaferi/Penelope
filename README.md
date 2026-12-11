@@ -328,5 +328,7 @@ and R50).
 
 ## Licence
 
-The code is licensed under the GNU General Public License v3.0 (`LICENSE`). The vendored
-Fraunces font keeps its SIL Open Font License (`www/fonts/OFL.txt`).
+The code is licensed under the GNU General Public License v3.0 (`LICENSE`). The content in
+`www/data/` is licensed under Creative Commons Attribution-ShareAlike 4.0 International
+(`LICENSE-content.md`). The vendored Fraunces font keeps its SIL Open Font License
+(`www/fonts/OFL.txt`).

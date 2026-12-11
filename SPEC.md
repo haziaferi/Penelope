@@ -24,7 +24,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | I-R12 | Content set | 4. Content |
 | D-R13 | Original language of the content | 4. Content |
 | D-R14 | Content provenance | 4. Content |
-| Q-R15 | Content licence | 4. Content |
+| D-R15 | Content licence | 4. Content |
 | Q-R16 | Crediting the source books | 4. Content |
 | O-R17 | Sparse unit intros | 4. Content |
 | D-R18 | Gender-neutral asterisks | 4. Content |
@@ -290,15 +290,19 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
-### Q-R15 · Content licence
+### D-R15 · Content licence
 
-**Rule:** Which licence covers the content files in `www/data/`?
+**Rule:** The content files in `www/data/`, in every language folder, are licensed CC BY-SA 4.0. The code keeps GPL-3.0 (R48).
 
-**Default:** CC BY-SA 4.0 for `www/data/`, beside GPL-3.0 for the code (R48). Changes: a second licence file, the README's licence section, and what F-Droid's review reads.
+**Why:** CC BY-SA 4.0 is written for text, keeps adapted versions open, and is a free licence that F-Droid accepts for content (R53).
 
-**Why:** GPL-3.0 for everything is one licence to state; CC BY-SA 4.0 is written for text and is the usual choice for content in F-Droid apps.
+**Evidence:** `LICENSE-content.md` names the licence, the folder it covers and the licence's URL, which section 3(a)(1)(C) of CC BY-SA 4.0 accepts in place of the full text; the README's "Licence" section names it. Added 2026-12-11.
 
-**Since:** 2026-12-10 · builder · own words
+**Acceptance:** `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
+
+**Not:** GPL-3.0 for the content: it is written for source code, so reusing the text in print or on a website is unclear. CC BY-NC-SA 4.0: non-commercial terms are not free, and F-Droid (R53 phase 3) would refuse or flag the app.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### Q-R16 · Crediting the source books
 
@@ -869,6 +873,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R13 · Original language of the content: Both languages have the same ids in every content file.
+- R15 · Content licence: `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
 - R18 · Gender-neutral asterisks: A unit test renders Track C's name with literal asterisks and a bold span containing a gender-neutral asterisk as one `<strong>`.
 - R19 · Track order: A unit test with all tracks on and Track 0 finished offers Track A's first prompt.
 - R20 · Track C unit order: Both languages' `track_unit_order.json` list Track C in this order.

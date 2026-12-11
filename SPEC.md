@@ -14,6 +14,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R02 | Users | 1. Purpose and jobs |
 | O-R03 | Writing is never stored | 2. Principles |
 | O-R04 | Nothing leaves the device | 2. Principles |
+| D-R61 | Content-Security-Policy | 2. Principles |
 | O-R05 | Support always reachable | 2. Principles |
 | D-R06 | Layout stays within the principles | 2. Principles |
 | D-R07 | Visual identity | 2. Principles |
@@ -151,6 +152,29 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 **Not:** Web Push for the PWA reminder: it would route through an external server.
 
 **Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R61 · Content-Security-Policy
+
+**Rule:** `index.html` carries a Content-Security-Policy that lets the page load and contact only its own origin. Scripts load only from the app's own files; inline style attributes are allowed.
+
+**Why:** It enforces R04 inside the page: a script added by mistake, or markup injected through content, cannot load from or send to another host.
+
+**Values:**
+
+| Directive | Value |
+|---|---|
+| `default-src`, `script-src`, `font-src`, `connect-src`, `manifest-src`, `worker-src`, `base-uri` | `'self'` |
+| `style-src` | `'self' 'unsafe-inline'`: `app.js` writes inline style attributes |
+| `img-src` | `'self' data:`: the paper grain in `style.css` |
+| `object-src`, `form-action` | `'none'` |
+
+**Evidence:** The `<meta http-equiv>` tag at the top of `index.html`, the app's only page. A search of `www/` on 2026-12-11 found no inline `<script>`, inline event handler, `javascript:` URL, `eval`, `new Function`, string timer or `<form>`, and every fetch and image URL relative; `capacitor.config.json` does not enable `CapacitorHttp`. Checked in the PWA on 2026-12-11: every tab, both sheets, the Sapere search and its cross-links, a language switch, a reload served by the service worker and a restore (the Merge/Replace sheet, then Merge) raised no violation, and an injected inline script and an image from another host were both blocked. The web build's backup export, run on 2026-12-11 with the link's click stubbed, built the backup and its `blob:` link with `download` and raised no violation; the download itself, which no CSP directive governs, was not run, to keep a file out of the downloads folder. Capacitor 7 injects its bridge at document start where the WebView supports `DOCUMENT_START_SCRIPT` (`Bridge.java`), which the policy does not touch; on an older WebView it inserts an inline `<script>` instead (`JSInjector.java`), which `script-src 'self'` blocks, and the app would then run as the web build. Not checked: a transfer to a new phone; the policy on a device.
+
+**Acceptance:** In the PWA every screen, both sheets, a restore and a backup export raise no `securitypolicyviolation` event; on an Android device the app opens with its saved progress, the reminder fires, and logcat shows no Content-Security-Policy error.
+
+**Not:** `'unsafe-inline'` for scripts: an injected script would run. A response header instead of the tag: the Capacitor build is served by its local server, where the app sets no headers, so only the tag reaches both builds.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### O-R05 · Support always reachable
 
@@ -819,7 +843,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v17` |
+| `CACHE_VERSION` | `penelope-v18` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -925,13 +949,13 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Build and lint | the APK builds; lint passes | R42 | every pull request |
 | Static analysis | CodeQL | R51 | every pull request and weekly |
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
-| Device walk | every job of R01 on an Android phone and on the PWA | R01, R05, R34, R35, R36 | before each release |
+| Device walk | every job of R01 on an Android phone and on the PWA; logcat shows no Content-Security-Policy error | R01, R05, R34, R35, R36, R61 | before each release |
 
 **Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser; all 26 pass under `node --test` in CI on pull request 2 (26 pass, 0 fail).
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 16. Rollout
 
@@ -974,6 +998,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R01 · Jobs and how often: Each job can be completed on the Android build and on the PWA, starting from a fresh install.
 - R03 · Writing is never stored: No text input in the app accepts prompt responses; the backup file holds no free text written by the user.
 - R04 · Nothing leaves the device: The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
+- R61 · Content-Security-Policy: In the PWA every screen, both sheets, a restore and a backup export raise no `securitypolicyviolation` event; on an Android device the app opens with its saved progress, the reminder fires, and logcat shows no Content-Security-Policy error.
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R58 · Pressed feedback: Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.

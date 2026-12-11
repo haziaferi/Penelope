@@ -1,5 +1,8 @@
 # SPEC:R51 a tag vX.Y.Z builds the release APK, signed with the shared release key
 # (SPEC:R46), and attaches it to a GitHub Release.
+# SPEC:R42 only after that succeeds, the same tag's www/ is published as the PWA on
+# GitHub Pages, https://haziaferi.github.io/Penelope/, so the web version never runs
+# ahead of the released APK.
 #
 # Repository secrets it needs (never committed, SPEC:R49):
 #   RELEASE_KEYSTORE_BASE64   the keystore file, base64-encoded
@@ -72,3 +75,35 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk "penelope-$TAG.apk"
           gh release create "$TAG" "penelope-$TAG.apk" --title "Penelope $TAG" --generate-notes --verify-tag
+
+  pwa-package:
+    name: Package www/ for GitHub Pages
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+  pwa-deploy:
+    name: Publish the PWA
+    needs: pwa-package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

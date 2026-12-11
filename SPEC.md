@@ -672,7 +672,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R42 · Platforms
 
-**Rule:** Penelope ships as an Android app built with Capacitor 7 and as a PWA, both from the same `www/` folder. Every Capacitor call has a web fallback.
+**Rule:** Penelope ships as an Android app built with Capacitor 7 and as a PWA, both from the same `www/` folder. Every Capacitor call has a web fallback. The PWA is hosted on GitHub Pages and changes only when a release tag is pushed.
 
 **Values:**
 
@@ -682,12 +682,16 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `minSdkVersion` | 23 |
 | `compileSdk` and `targetSdk` | 36 |
 | JDK | 21 |
+| PWA address | `https://haziaferi.github.io/Penelope/` |
+| PWA deploy | jobs `pwa-package` and `pwa-deploy` in `.github/workflows/release.yml`, on each `vX.Y.Z` tag, only after the `release` job (version check R47, unit tests R52, signed APK R51) succeeds |
 
-**Evidence:** `capacitor.config.json`, `android/variables.gradle`; checked 2026-12-10.
+**Evidence:** `capacitor.config.json`, `android/variables.gradle`; checked 2026-12-10. GitHub Pages was switched on for `haziaferi/Penelope` on 2026-12-11 with GitHub Actions as its source, and the `github-pages` environment accepts `v*.*.*` tags beside `main`. Every path in `sw.js` and `manifest.webmanifest` is relative, so the app runs under `/Penelope/`. Not checked: a deploy, since no release tag exists yet. The address shares the `haziaferi.github.io` origin, and so its browser storage, with any other Pages site published under that account.
 
-**Acceptance:** CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+**Acceptance:** CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit. After a release tag, `https://haziaferi.github.io/Penelope/` serves that tag's `www/` and loads offline after its first visit.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Not:** Deploying on every merge to `main`: the web version would run ahead of the released APK and of the phase gates (R53). A separate Pages workflow on the same tag: it would publish even when the APK release fails, for example before the shared key exists (R46). Netlify, Cloudflare Pages or Codeberg Pages: each needs an account outside GitHub. An own domain: it costs a yearly fee and DNS upkeep.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R43 · One source for the web code
 
@@ -811,12 +815,13 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Lint | Android lint | every pull request |
 | CodeQL advanced | languages `javascript-typescript`, `java-kotlin`, `actions` | every pull request and weekly |
 | Release | signed APK attached to the GitHub Release | tag `vX.Y.Z` |
+| PWA | `www/` published to GitHub Pages (R42) | tag `vX.Y.Z`, after Release succeeds |
 
-**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. First run on `main`, 2026-12-10: unit tests and CodeQL passed; the build failed with exit code 126 because `android/gradlew` was stored without its execute bit, which the pull request after it fixes. That pull request also scopes lint's `ProtectedPermissions` off `SCHEDULE_EXACT_ALARM` (R44); at `6089bf7` all five pull-request checks pass, and they are the required checks of R50. Not checked: the release workflow, which needs the shared key (R46).
+**Evidence:** `.github/workflows/ci.yml` (unit tests, build, lint), `.github/workflows/codeql.yml` (CodeQL, also weekly on Monday) and `.github/workflows/release.yml` (release, and the PWA jobs added 2026-12-11); written 2026-12-10. Every workflow starts with read-only `permissions`, and checkout keeps no credentials. First run on `main`, 2026-12-10: unit tests and CodeQL passed; the build failed with exit code 126 because `android/gradlew` was stored without its execute bit, which the pull request after it fixes. That pull request also scopes lint's `ProtectedPermissions` off `SCHEDULE_EXACT_ALARM` (R44); at `6089bf7` all five pull-request checks pass, and they are the required checks of R50. Not checked: the release workflow, which needs the shared key (R46).
 
-**Acceptance:** All five jobs exist and the pull-request jobs are required checks on `main`.
+**Acceptance:** All six jobs exist and the pull-request jobs are required checks on `main`.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 15. Test plan
 
@@ -904,7 +909,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
-- R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+- R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit. After a release tag, `https://haziaferi.github.io/Penelope/` serves that tag's `www/` and loads offline after its first visit.
 - R43 · One source for the web code: `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
 - R45 · PWA offline cache: Every file `loadAllData()` fetches, for both languages, is in `PRECACHE_URLS`; after a version change, each cached file matches the deployed one.
 - R46 · Signing: `apksigner verify --print-certs` on a release APK shows the shared key's certificate.
@@ -912,7 +917,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R48 · Code licence: `LICENSE` holds the GPL-3.0 text, and the font's licence file sits beside it in `www/fonts/`.
 - R49 · Public repository: `publish_check.py` passes on every pushed commit, and a search of the repository for the owner's name and email finds nothing.
 - R50 · How changes land: A ruleset on `main` requires a pull request and passing CI checks.
-- R51 · Continuous integration: All five jobs exist and the pull-request jobs are required checks on `main`.
+- R51 · Continuous integration: All six jobs exist and the pull-request jobs are required checks on `main`.
 - R52 · Test plan: The unit test files cite the rule they check as `SPEC:Rnn`.
 - R53 · Release phases: Each release's notes name its phase and the gate checks that passed.
 

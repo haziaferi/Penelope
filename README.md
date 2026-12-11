@@ -159,10 +159,13 @@ the PWA build.
   native SAF plugin isn't present; `notifications.js` now degrades to a best-effort,
   once-a-day "nudge on open" using the web `Notification` API (see limitation below).
 
-**To deploy:** host the contents of `www/` on any static host — GitHub Pages, Netlify,
-Cloudflare Pages, or your own server. No backend, no build step, no environment variables.
+**Where it lives:** https://haziaferi.github.io/Penelope/. On each `vX.Y.Z` release tag,
+`.github/workflows/release.yml` publishes `www/` there once the signed APK's GitHub Release
+has been created, so the web version always matches the released APK (see `SPEC.md`, R42).
+If the APK release fails, the PWA is not published. Merging to `main` does not change it.
+Nothing is published there before the first release tag.
 
-**To install on iPhone:** open the hosted URL in Safari → Share → **Add to Home Screen**.
+**To install on iPhone:** open https://haziaferi.github.io/Penelope/ in Safari → Share → **Add to Home Screen**.
 From then on it opens full-screen from its own icon, like a native app, and works offline
 after the first load.
 

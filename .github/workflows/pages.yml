@@ -1,0 +1,52 @@
+# SPEC:R42 a tag vX.Y.Z publishes www/ as the PWA on GitHub Pages,
+# https://haziaferi.github.io/Penelope/, so the web version always matches the released APK.
+name: PWA
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and package www/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tag matches the versions (SPEC:R47)
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node tools/check-versions.js "$TAG"
+      - name: Unit tests (SPEC:R52)
+        run: node --test "tests/*.test.js"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -672,7 +672,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R42 · Platforms
 
-**Rule:** Penelope ships as an Android app built with Capacitor 7 and as a PWA, both from the same `www/` folder. Every Capacitor call has a web fallback.
+**Rule:** Penelope ships as an Android app built with Capacitor 7 and as a PWA, both from the same `www/` folder. Every Capacitor call has a web fallback. The PWA is hosted on GitHub Pages and changes only when a release tag is pushed.
 
 **Values:**
 
@@ -682,12 +682,16 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | `minSdkVersion` | 23 |
 | `compileSdk` and `targetSdk` | 36 |
 | JDK | 21 |
+| PWA address | `https://haziaferi.github.io/Penelope/` |
+| PWA deploy | `.github/workflows/pages.yml`, on each `vX.Y.Z` tag, after the version check (R47) and the unit tests (R52) |
 
-**Evidence:** `capacitor.config.json`, `android/variables.gradle`; checked 2026-12-10.
+**Evidence:** `capacitor.config.json`, `android/variables.gradle`; checked 2026-12-10. GitHub Pages was switched on for `haziaferi/Penelope` on 2026-12-11 with GitHub Actions as its source, and the `github-pages` environment accepts `v*.*.*` tags beside `main`. Every path in `sw.js` and `manifest.webmanifest` is relative, so the app runs under `/Penelope/`. Not checked: a deploy, since no release tag exists yet. The address shares the `haziaferi.github.io` origin, and so its browser storage, with any other Pages site published under that account.
 
-**Acceptance:** CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+**Acceptance:** CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit. After a release tag, `https://haziaferi.github.io/Penelope/` serves that tag's `www/` and loads offline after its first visit.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Not:** Deploying on every merge to `main`: the web version would run ahead of the released APK and of the phase gates (R53). Netlify, Cloudflare Pages or Codeberg Pages: each needs an account outside GitHub. An own domain: it costs a yearly fee and DNS upkeep.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R43 · One source for the web code
 
@@ -904,7 +908,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
-- R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit.
+- R42 · Platforms: CI builds the debug APK, and the PWA served from `www/` loads offline after its first visit. After a release tag, `https://haziaferi.github.io/Penelope/` serves that tag's `www/` and loads offline after its first visit.
 - R43 · One source for the web code: `.gitignore` excludes the synced folder, and after `npx cap sync android` a recursive diff of the two folders shows only the two `cordova` files.
 - R45 · PWA offline cache: Every file `loadAllData()` fetches, for both languages, is in `PRECACHE_URLS`; after a version change, each cached file matches the deployed one.
 - R46 · Signing: `apksigner verify --print-certs` on a release APK shows the shared key's certificate.

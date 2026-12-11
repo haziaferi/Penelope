@@ -101,3 +101,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v9 · builder
 - 2026-12-11 · R41 · changed · sheet says "this device"; Merge names the today exception · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v10 · builder
+- 2026-12-11 · R39 · changed · track notes point to Support, no numbers but 112 in Italian; Telefono Amico note points to 112 at night · owner
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v11 · builder

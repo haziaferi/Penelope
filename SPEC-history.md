@@ -106,3 +106,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R42 · changed · PWA on GitHub Pages at haziaferi.github.io/Penelope, deployed by pages.yml on each release tag · owner
 - 2026-12-11 · R42 · changed · PWA deploy moved into release.yml, run only after the signed APK release succeeds · builder
 - 2026-12-11 · R51 · changed · PWA job added after Release; six jobs · builder
+- 2026-12-11 · R07 · changed · evidence: monochrome launcher layer (ensō) for Android 13+ themed icons; rule text unchanged · builder

@@ -17,6 +17,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | O-R05 | Support always reachable | 2. Principles |
 | D-R06 | Layout stays within the principles | 2. Principles |
 | D-R07 | Visual identity | 2. Principles |
+| D-R58 | Pressed feedback | 2. Principles |
 | I-R08 | Saved state | 3. Data |
 | I-R09 | Storage | 3. Data |
 | A-R10 | History growth | 3. Data |
@@ -40,13 +41,15 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R28 | Start screen | 7. Today |
 | D-R29 | One session per day | 7. Today |
 | I-R30 | Confirm and undo | 7. Today |
+| D-R59 | Confirmed prompt | 7. Today |
 | I-R31 | Navigation | 8. Screens |
+| D-R57 | Android Back button | 8. Screens |
 | I-R32 | Progress | 8. Screens |
 | I-R33 | Sapere | 8. Screens |
 | D-R34 | Language | 9. Language and text size |
 | D-R35 | Text size | 9. Language and text size |
 | D-R36 | Daily reminder | 10. Reminder |
-| I-R37 | Reminder reliability on Android | 10. Reminder |
+| D-R37 | Reminder reliability on Android | 10. Reminder |
 | I-R38 | Reminder on the web | 10. Reminder |
 | D-R39 | Support content | 11. Support |
 | D-R40 | Backup file | 12. Backup and restore |
@@ -187,14 +190,34 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 |---|---|
 | Palette | one warm clay and umber hue family; muted teal reserved for `--color-support` only |
 | Contrast | text pairs at least 4.5:1; tier dots at least 3:1 against the card surface |
-| Type | Fraunces variable, vendored in `www/fonts/`, with the `WONK` axis on |
+| Type | Fraunces variable, vendored in `www/fonts/` as WOFF2, with the `WONK` axis on |
 | Shape | irregular fixed radius presets per component, alternating on cards |
 | Texture | tiled paper-grain image at low opacity |
-| Icon | the ensō in `ic_launcher_foreground.xml`, the same mark in `www/icons/` |
+| Icon | the ensō in `ic_launcher_foreground.xml`, its themed-icon copy in `ic_launcher_monochrome.xml`, the same mark in `www/icons/` |
 
-**Evidence:** Both adaptive icons in `mipmap-anydpi-v26` draw their foreground from `drawable/ic_launcher_foreground.xml` (in `drawable-v24` until 2026-12-11, for no reason at `minSdkVersion` 23); until 2026-12-11 they drew five PNG copies of the same ensō, which were removed. For Android 13+ themed icons both have a `<monochrome>` layer, `drawable/ic_launcher_monochrome.xml`, with the same ensō path; added 2026-12-11. The path reaches 34.6 dp from the canvas centre, past the 66 dp safe zone that every launcher mask keeps, so both layers scale it by 0.95 about the centre (32.9 dp); measured 2026-12-11. Not checked: the icon and the themed icon on a device. The launch theme `AppTheme.NoActionBarLaunch` in `values/styles.xml` shows the ensō foreground vector (`windowSplashScreenAnimatedIcon`, `@drawable/ic_launcher_foreground`) on the paper colour (`windowSplashScreenBackground`, `@color/ic_launcher_background`), and its `@drawable/splash` is that colour alone. Until 2026-12-11 it painted Capacitor's template `splash.png`, a blue Capacitor logo on white, at 11 densities, and kept the defaults of `Theme.SplashScreen` (read in core-splashscreen 1.2.0's resources): the generic Android icon `sym_def_app_icon` on `?android:colorBackground`, which follows the system's dark mode. The splash draws its icon at 288 dp and shows the centre 192 dp circle, as the 108 dp foreground shows its 72 dp; the launcher icon itself would be cropped below Android 12, where an adaptive or legacy icon fills the 288 dp box. Not checked: the launch screen on a device, below and above Android 12.
+**Evidence:** The font is `Fraunces-Variable.woff2`, converted on 2026-12-11 with fontTools 4.69.1 from the upstream TTF: every table except the `DSIG` signature is byte-identical, all 698 glyph outlines are identical, and the axes `opsz`, `wght`, `SOFT` and `WONK` are kept; it is 195 KB, where the TTF was 360 KB raw and 244 KB gzipped. The OFL names no Reserved Font Name, so the converted font keeps its name. Both adaptive icons in `mipmap-anydpi-v26` draw their foreground from `drawable/ic_launcher_foreground.xml` (in `drawable-v24` until 2026-12-11, for no reason at `minSdkVersion` 23); until 2026-12-11 they drew five PNG copies of the same ensō, which were removed. For Android 13+ themed icons both have a `<monochrome>` layer, `drawable/ic_launcher_monochrome.xml`, with the same ensō path; added 2026-12-11. The path reaches 34.6 dp from the canvas centre, past the 66 dp safe zone that every launcher mask keeps, so both layers scale it by 0.95 about the centre (32.9 dp); measured 2026-12-11. Not checked: the icon and the themed icon on a device. The launch theme `AppTheme.NoActionBarLaunch` in `values/styles.xml` shows the ensō foreground vector (`windowSplashScreenAnimatedIcon`, `@drawable/ic_launcher_foreground`) on the paper colour (`windowSplashScreenBackground`, `@color/ic_launcher_background`), and its `@drawable/splash` is that colour alone. Until 2026-12-11 it painted Capacitor's template `splash.png`, a blue Capacitor logo on white, at 11 densities, and kept the defaults of `Theme.SplashScreen` (read in core-splashscreen 1.2.0's resources): the generic Android icon `sym_def_app_icon` on `?android:colorBackground`, which follows the system's dark mode. The splash draws its icon at 288 dp and shows the centre 192 dp circle, as the 108 dp foreground shows its 72 dp; the launcher icon itself would be cropped below Android 12, where an adaptive or legacy icon fills the 288 dp box. Not checked: the launch screen on a device, below and above Android 12.
 
 **Acceptance:** The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
+### D-R58 · Pressed feedback
+
+**Rule:** The controls in the table show a darker fill while they are held, with no motion. Outlined and bare controls take `--color-accent-soft`; filled ones darken.
+
+**Why:** The tap highlight is off (`-webkit-tap-highlight-color: transparent`), so these controls gave no sign of being pressed.
+
+**Values:**
+
+| Control | While held |
+|---|---|
+| Ghost buttons, unselected language, text-size and segmented buttons, nav buttons | `--color-accent-soft` fill |
+| Selected language, text-size and segmented buttons, cross-link pills | `filter: brightness(0.9)` |
+| Confirm button | `opacity: 0.85`, as before 2026-12-11 |
+
+**Evidence:** the `:active` block before the R35 rule at the end of `style.css`; checked in the PWA on 2026-12-11 that both rules parse and name these selectors. Not checked: the fills under a finger on a touch screen. The Support button, the unit disclosures in Settings and the research summaries in Sapere have no pressed state.
+
+**Acceptance:** Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
 
 **Since:** 2026-12-11 · owner · agreed rewording
 
@@ -501,6 +524,20 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · builder · own words
 
+### D-R59 · Confirmed prompt
+
+**Rule:** A confirmed prompt shows the status `common.written` (a check mark, then "Scritto" / "Written") beside its "Annulla" / "Undo" button. The status is text, not a button, so only "Annulla" reads as tappable.
+
+**Why:** It was a disabled button drawn exactly like the live "Annulla" beside it.
+
+**Evidence:** `.written-label` in `style.css`, `renderDeepCard()` and the light card in `app.js`; checked in the PWA on 2026-12-11.
+
+**Acceptance:** On a confirmed card the only button in the footer is "Annulla", and the status beside it has no outline.
+
+**Not:** A disabled-button style: it is still a button to a screen reader, announced as unavailable rather than as done.
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
 ## 8. Screens
 
 ### I-R31 · Navigation
@@ -520,6 +557,20 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
+### D-R57 · Android Back button
+
+**Rule:** Back closes the topmost open sheet, Support included. With no sheet open, Back on another tab returns to Today, and Back on Today leaves the app.
+
+**Why:** Back left the app even with the Support sheet open, which drops a person out of the one place R05 keeps reachable.
+
+**Evidence:** the `backButton` listener in `wireLifecycle()` and `closeTopSheet()` in `app.js`, which Escape also uses. Not checked: on a device.
+
+**Acceptance:** On a device: with Support open over Settings, Back closes Support, a second Back shows Today, and a third leaves the app.
+
+**Not:** Back through every tab visited: the tabs are not a history, and Today is where every session starts (R28).
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
 ### I-R32 · Progress
 
 **Rule:** Progress shows, for each track, the confirmed deep prompts out of the prompts in its switched-on units, and whether the track is on.
@@ -532,9 +583,9 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** Sapere has two tabs, Glossario and Ricerche, a search across both, and links from each term to its research entries and back.
 
-**Evidence:** `renderSapere()` and its helpers in `app.js:411` to `app.js:680`; checked 2026-12-10.
+**Evidence:** `renderSapere()` and its helpers in `app.js:411` to `app.js:680`; checked 2026-12-10. The search's clear button is named "Cancella ricerca" / "Clear search" for screen readers, from `sapere.clearSearch` in `strings.js`; until 2026-12-11 it was named in English only.
 
-**Since:** 2026-12-10 · builder · own words
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 9. Language and text size
 
@@ -550,7 +601,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R35 · Text size
 
-**Rule:** Text size is set in Settings to one of the steps `1`, `1.15`, `1.3`, `1.5`, `1.75` and `2` (100% to 200%) and applies through `--font-scale`, up to the limit each row below gives. 100% is the floor, pinch-zoom stays off, and long words hyphenate or break rather than overflow; the app's step applies on top of Android's system font size.
+**Rule:** Text size is set in Settings to one of the steps `1`, `1.15`, `1.3`, `1.5`, `1.75` and `2` (100% to 200%) and applies through `--font-scale`, up to the limit each row below gives. 100% is the floor, pinch-zoom stays off, and long words hyphenate or break rather than overflow; Android's system font size does not apply, because the WebView's text zoom is pinned to 100%.
 
 **Why:** The bottom nav and wordmark are capped so nav labels stay whole words, the nav stays about 100 px tall on a 360 dp screen, and the Support button never covers the wordmark.
 
@@ -563,11 +614,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Bottom nav icons and labels | 150% (`--chrome-scale`) |
 | Wordmark in the top bar | 150% (`--chrome-scale`) |
 
-**Evidence:** `FONT_SCALE_STEPS` in `queue-engine.js`; `--chrome-scale`, `hyphens` and `overflow-wrap` in `style.css`; `main`'s bottom padding follows the measured nav height (`wireBottomNavHeight()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780, every step, both languages, nine views (Today, Progress, Settings closed and open, Glossario, Ricerche, Support sheet, roadmap sheet, Support over the roadmap): no text wider than its box or off-screen, nav labels on one line, content ends above the nav, Support on top and clear of the wordmark. Markdown tables scroll sideways inside their own wrapper, as data tables may. The reminder's time field stayed at the browser's default size at every step until 2026-12-11, when it was set to follow `--font-scale` (14 px at 100%, 28 px at 200%, checked in the PWA). Not checked: the Android build, and how the WebView combines the system font size with `--font-scale`.
+**Evidence:** `FONT_SCALE_STEPS` in `queue-engine.js`; `--chrome-scale`, `hyphens` and `overflow-wrap` in `style.css`; `main`'s bottom padding follows the measured nav height (`wireBottomNavHeight()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780, every step, both languages, nine views (Today, Progress, Settings closed and open, Glossario, Ricerche, Support sheet, roadmap sheet, Support over the roadmap): no text wider than its box or off-screen, nav labels on one line, content ends above the nav, Support on top and clear of the wordmark. Markdown tables scroll sideways inside their own wrapper, as data tables may. The reminder's time field stayed at the browser's default size at every step until 2026-12-11, when it was set to follow `--font-scale` (14 px at 100%, 28 px at 200%, checked in the PWA). The WebView's text zoom is pinned to 100% in `MainActivity.java` since 2026-12-11; before that, Android's system font size multiplied the app's step. The Settings subtitle names the nav's limit: "…incluso il menù in basso, fino al 150%." / "…including the bottom nav, up to 150%." Not checked: the Android build.
 
 **Acceptance:** The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 
-**Not:** Nav and wordmark growing to 200%: labels broke mid-word ("Impos", "tazion", "i") and the nav took up to 196 px of a 780 px screen.
+**Not:** Nav and wordmark growing to 200%: labels broke mid-word ("Impos", "tazion", "i") and the nav took up to 196 px of a 780 px screen. The system font size multiplying the app's step: 200% × 200% gave about 400%, past every limit above.
 
 **Since:** 2026-12-11 · owner · agreed rewording
 
@@ -583,13 +634,25 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
-### I-R37 · Reminder reliability on Android
+### D-R37 · Reminder reliability on Android
 
-**Rule:** Every launch reschedules the reminder when it is on. A restore and a language switch reschedule it when it is on and cancel it when it is off. While it is on, Settings checks the exact-alarm permission and battery-optimisation exemption, offers a fix for each that is missing, and checks again when the app returns to the foreground.
+**Rule:** Every launch reschedules the reminder when it is on, and a restore or a language switch reschedules it when it is on and cancels it when it is off. Only turning the reminder on, changing its time and the Fix button ask for notification permission; a launch, a restore and a language switch only check it. While the reminder is on, Settings checks the three conditions in the table, offers a fix for each one missing, and checks again when the app returns to the foreground.
 
-**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `PowerPlugin.java`; checked 2026-12-10. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Not checked: on a device.
+**Why:** A refused permission silenced the reminder while Settings still said it looked good, and every launch asked again.
 
-**Since:** 2026-12-11 · builder · own words
+**Values:**
+
+| Missing | Settings line | Fix |
+|---|---|---|
+| Notification permission | "Le notifiche sono disattivate per questa app, quindi il promemoria non può comparire." / "Notifications are off for this app, so the reminder can't show." | shows the permission dialog; when Android reports the permission as denied for good, opens the app's notification settings instead |
+| Exact alarms | `reminder.exactAlarmsIssue` | opens the exact-alarm setting |
+| Battery exemption | `reminder.batteryIssue` | asks for the exemption |
+
+**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `requestNotificationAccess()` in `notifications.js`, `openNotificationSettings()` in `PowerPlugin.java`. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Until 2026-12-11 every launch requested the permission while the reminder was on, and a refusal was not shown. Not checked: on a device.
+
+**Acceptance:** On an Android 13 device with the reminder on and notifications refused, a launch shows no permission dialog, and Settings shows the notifications line with "Correggi"; after it is granted, the line is gone when the app is back in front.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### I-R38 · Reminder on the web
 
@@ -733,7 +796,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v13` |
+| `CACHE_VERSION` | `penelope-v16` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -890,6 +953,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R04 · Nothing leaves the device: The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
+- R58 · Pressed feedback: Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
 - R13 · Original language of the content: Both languages have the same ids in every content file.
 - R15 · Content licence: `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
 - R16 · Crediting the source books: The README's "Sources" section names exactly the books in the table, and no screen of the app shows a credits paragraph.
@@ -905,9 +969,12 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R28 · Start screen: A cold start shows Today.
 - R29 · One session per day: After Replace with a backup made on an earlier day, Today shows a session for today's date.
 - R30 · Confirm and undo: A unit test: confirm then undo returns a state deep-equal to the one before.
+- R59 · Confirmed prompt: On a confirmed card the only button in the footer is "Annulla", and the status beside it has no outline.
+- R57 · Android Back button: On a device: with Support open over Settings, Back closes Support, a second Back shows Today, and a third leaves the app.
 - R34 · Language: A fresh install on an Italian device opens in Italian, on an English or French device in English; after switching in Settings, a restart keeps the chosen language.
 - R35 · Text size: The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 - R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
+- R37 · Reminder reliability on Android: On an Android 13 device with the reminder on and notifications refused, a launch shows no permission dialog, and Settings shows the notifications line with "Correggi"; after it is granted, the line is gone when the app is back in front.
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.

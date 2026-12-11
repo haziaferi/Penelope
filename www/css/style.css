@@ -1,7 +1,8 @@
 @font-face {
   font-family: 'Fraunces';
-  src: url('../fonts/Fraunces-Variable.ttf') format('truetype-variations'),
-       url('../fonts/Fraunces-Variable.ttf') format('truetype');
+  /* SPEC:R07 WOFF2 of the upstream TTF: same tables and glyphs, without the DSIG signature. */
+  src: url('../fonts/Fraunces-Variable.woff2') format('woff2-variations'),
+       url('../fonts/Fraunces-Variable.woff2') format('woff2');
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
@@ -277,6 +278,16 @@ main {
   background: transparent;
   color: var(--color-text-muted);
   border: 1px solid var(--color-border-solid);
+}
+
+/* SPEC:R59 a confirmed prompt's "✓ Scritto" is a status, not a button: no outline, so
+   only "Annulla" beside it reads as tappable. Same size and weight as the button text. */
+.written-label {
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-scale) * 14px);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 10px 4px;
 }
 
 /* Explanation under each choice in the restore sheet (SPEC:R41). */
@@ -816,6 +827,18 @@ details[open] > .research-summary .r-chevron { transform: rotate(90deg); }
 /* Brief highlight flash when a cross-link lands on its target */
 @keyframes landHighlight { from { background: var(--color-accent-soft); } to { background: var(--color-surface); } }
 .just-landed { animation: landHighlight 1.4s ease; }
+
+/* SPEC:R58 pressed feedback: a darker fill while a control is held, with no motion.
+   Outlined and bare controls take the soft accent; filled ones darken. */
+.btn-ghost:active,
+.lang-btn:not(.active):active,
+.fontsize-btn:not(.active):active,
+.segmented button:not(.active):active,
+.nav-btn:active { background: var(--color-accent-soft); }
+.lang-btn.active:active,
+.fontsize-btn.active:active,
+.segmented button.active:active,
+.crosslink-pill:active { filter: brightness(0.9); }
 
 /* SPEC:R35 the reminder's time field follows the text size like every other text. */
 #reminderTime { font-size: calc(var(--font-scale) * 14px); }

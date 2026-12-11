@@ -5,14 +5,14 @@
 // Bump CACHE_VERSION whenever any cached file changes. That's the entire update mechanism:
 // a new version name means a new cache is populated, the old one is dropped on activate,
 // and app.js's registerServiceWorker() reloads the page once the new worker takes over.
-const CACHE_VERSION = 'penelope-v13';
+const CACHE_VERSION = 'penelope-v16';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
-  './fonts/Fraunces-Variable.ttf',
+  './fonts/Fraunces-Variable.woff2',
   './js/pwa.js',
   './js/strings.js',
   './js/storage.js',

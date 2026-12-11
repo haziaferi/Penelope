@@ -608,7 +608,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Missing | Settings line | Fix |
 |---|---|---|
-| Notification permission | "Le notifiche sono disattivate per questa app, quindi il promemoria non può comparire." / "Notifications are off for this app, so the reminder can't show." | asks again; when Android no longer shows the dialog, opens the app's notification settings |
+| Notification permission | "Le notifiche sono disattivate per questa app, quindi il promemoria non può comparire." / "Notifications are off for this app, so the reminder can't show." | shows the permission dialog; when Android reports the permission as denied for good, opens the app's notification settings instead |
 | Exact alarms | `reminder.exactAlarmsIssue` | opens the exact-alarm setting |
 | Battery exemption | `reminder.batteryIssue` | asks for the exemption |
 

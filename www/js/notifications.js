@@ -141,14 +141,21 @@ async function checkNotificationsAllowed() {
   }
 }
 
-// The Fix for a refused permission: ask again, and when Android no longer shows the
-// dialog (after two refusals on Android 13+ it answers "denied" at once), open this app's
-// notification settings instead.
+// The Fix for a refused permission. Capacitor reports 'denied' only when Android will not
+// show the dialog again (refused for good on Android 13+, or notifications switched off in
+// the system below 13); then only this app's notification settings can change it. Any other
+// state ('prompt', 'prompt-with-rationale') shows the dialog, and a refusal there is final
+// for this tap rather than a jump into the system settings.
 async function requestNotificationAccess() {
   if (IS_WEB_BUILD) return requestPermission();
-  if (await requestPermission()) return true;
-  if (Power && Power.openNotificationSettings) await Power.openNotificationSettings();
-  return false;
+  const perm = await LocalNotifications.checkPermissions();
+  if (perm.display === 'granted') return true;
+  if (perm.display === 'denied') {
+    if (Power && Power.openNotificationSettings) await Power.openNotificationSettings();
+    return false;
+  }
+  const req = await LocalNotifications.requestPermissions();
+  return req.display === 'granted';
 }
 
 async function checkBatteryExempt() {

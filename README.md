@@ -288,7 +288,7 @@ this was a naming and package-identity change only, not a design change.
   (raw clay → fired terracotta) rather than a flat lightness ramp, so all four stay
   legible at 8px dot size instead of collapsing into each other.
 - **Type**: [Fraunces](https://github.com/undercasetype/Fraunces) (SIL OFL, vendored at
-  `www/fonts/Fraunces-Variable.ttf`, ~360KB — the one deliberate asset-weight trade-off
+  `www/fonts/Fraunces-Variable.woff2`, ~195KB, converted losslessly from the upstream TTF — the one deliberate asset-weight trade-off
   in an otherwise tiny offline app), specifically for its `WONK` variable axis, which
   turns on the font's intentionally-irregular alternate letterforms. The previous serif
   stack (`Iowan Old Style` etc.) was never actually available on Android and always

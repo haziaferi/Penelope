@@ -154,11 +154,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Why:** It is for emergencies.
 
-**Evidence:** `.support-fab` has `z-index: 110`, above `.support-overlay` (`100`), so the button stays on top of every sheet; tapped over a sheet, the Support sheet opens on top and closing it returns to the sheet beneath (`openSupportOverlay()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780: the button is the topmost element at its centre and both ends on all four tabs, with and without the roadmap sheet, at every text size step from 100% to 200%; with the old `z-index: 30` the same check fails. Not checked: the Android build. The restore choice is a sheet (R41), and the button stays on top of it; checked 2026-12-10. No native dialog remains in `app.js`.
+**Evidence:** `.support-fab` has `z-index: 110`, above `.support-overlay` (`100`), so the button stays on top of every sheet; tapped over a sheet, the Support sheet opens on top and closing it returns to the sheet beneath (`openSupportOverlay()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780: the button is the topmost element at its centre and both ends on all four tabs, with and without the roadmap sheet, at every text size step from 100% to 200%; with the old `z-index: 30` the same check fails. Not checked: the Android build. The restore choice is a sheet (R41), and the button stays on top of it; checked 2026-12-10. No native dialog remains in `app.js`. At 100% the drawn pill is about 97 × 32 px; since 2026-12-11 a transparent `.support-fab::before` widens the tap target to about 109 × 48 px without changing what is drawn. Checked in the PWA at 360 × 780: taps at the centre, both ends and 6 px above and below the pill reach the button, also over the Support sheet. Sheets carry `role="dialog"` but no `aria-modal`, which would hide this button from screen readers.
 
 **Acceptance:** On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R06 · Layout stays within the principles
 
@@ -242,7 +242,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`; a `reminder.enabled` that is not a boolean becomes `false`, and a `reminder.time` that is not a 24-hour `HH:MM` becomes `20:00`.
 
-**Evidence:** `migrateState()` in `queue-engine.js`; checked 2026-12-10. The reminder checks were added 2026-12-11 after the pre-release Android audit: a backup could carry markup in `reminder.time`, which Settings wrote into its HTML, so it ran on every visit to Settings. Settings now sets the field's value as a property. The case "a reminder from a damaged backup falls back to off at 20:00" in `tests/penelope-cases.js` covers it.
+**Evidence:** `migrateState()` in `queue-engine.js`; checked 2026-12-10. The reminder checks were added 2026-12-11 after the pre-release Android audit: a backup could carry markup in `reminder.time`, which Settings wrote into its HTML, so it ran on every visit to Settings. Since 2026-12-11 Settings sets the field's value as a property. The case "a reminder from a damaged backup falls back to off at 20:00" in `tests/penelope-cases.js` covers it.
 
 **Since:** 2026-12-11 · builder · own words
 
@@ -561,13 +561,13 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Bottom nav icons and labels | 150% (`--chrome-scale`) |
 | Wordmark in the top bar | 150% (`--chrome-scale`) |
 
-**Evidence:** `FONT_SCALE_STEPS` in `queue-engine.js`; `--chrome-scale`, `hyphens` and `overflow-wrap` in `style.css`; `main`'s bottom padding follows the measured nav height (`wireBottomNavHeight()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780, every step, both languages, nine views (Today, Progress, Settings closed and open, Glossario, Ricerche, Support sheet, roadmap sheet, Support over the roadmap): no text wider than its box or off-screen, nav labels on one line, content ends above the nav, Support on top and clear of the wordmark. Markdown tables scroll sideways inside their own wrapper, as data tables may. Not checked: the Android build, and how the WebView combines the system font size with `--font-scale`.
+**Evidence:** `FONT_SCALE_STEPS` in `queue-engine.js`; `--chrome-scale`, `hyphens` and `overflow-wrap` in `style.css`; `main`'s bottom padding follows the measured nav height (`wireBottomNavHeight()` in `app.js`). Checked 2026-12-10 in the PWA at 360 × 780, every step, both languages, nine views (Today, Progress, Settings closed and open, Glossario, Ricerche, Support sheet, roadmap sheet, Support over the roadmap): no text wider than its box or off-screen, nav labels on one line, content ends above the nav, Support on top and clear of the wordmark. Markdown tables scroll sideways inside their own wrapper, as data tables may. The reminder's time field stayed at the browser's default size at every step until 2026-12-11, when it was set to follow `--font-scale` (14 px at 100%, 28 px at 200%, checked in the PWA). Not checked: the Android build, and how the WebView combines the system font size with `--font-scale`.
 
 **Acceptance:** The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 
 **Not:** Nav and wordmark growing to 200%: labels broke mid-word ("Impos", "tazion", "i") and the nav took up to 196 px of a 780 px screen.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 10. Reminder
 
@@ -731,7 +731,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v11` |
+| `CACHE_VERSION` | `penelope-v12` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 

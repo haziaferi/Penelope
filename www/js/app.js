@@ -120,9 +120,12 @@ function wireBottomNavHeight() {
 }
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.getElementById('screen-' + name).classList.add('active');
-  document.querySelector('.nav-btn[data-screen="' + name + '"]').classList.add('active');
+  const current = document.querySelector('.nav-btn[data-screen="' + name + '"]');
+  current.classList.add('active');
+  // The active tab differs from the others by weight only; screen readers get it from here.
+  current.setAttribute('aria-current', 'page');
 }
 
 // The "Fix" buttons in Settings launch a system Settings screen via an Android intent —
@@ -156,13 +159,21 @@ function wireRoadmap() {
 function openSheet(innerHtml) {
   const overlay = document.createElement('div');
   overlay.className = 'support-overlay';
-  overlay.innerHTML = `<div class="support-sheet">${innerHtml}</div>`;
+  // No aria-modal: it would hide the Support button, which stays reachable over every sheet (SPEC:R05).
+  overlay.innerHTML = `<div class="support-sheet" role="dialog">${innerHtml}</div>`;
   document.body.appendChild(overlay);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
   const closeBtn = overlay.querySelector('[data-sheet-close]');
   if (closeBtn) closeBtn.addEventListener('click', () => overlay.remove());
   return overlay;
 }
+
+// Escape (a hardware keyboard) closes the topmost sheet, as a tap outside it does.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const sheets = document.querySelectorAll('.support-overlay');
+  if (sheets.length) sheets[sheets.length - 1].remove();
+});
 
 // SPEC:R05 the Support button stays above every sheet, so it can be tapped while one is
 // open: the Support sheet then opens on top, and closing it returns to the sheet beneath.
@@ -846,7 +857,7 @@ function renderSettings() {
     return `
       <div class="toggle-row">
         <div class="toggle-info">
-          <div class="toggle-title">${renderInlineText(meta.name)}</div>
+          <div class="toggle-title" id="track-title-${track}">${renderInlineText(meta.name)}</div>
           <div class="toggle-desc">${renderInlineText(meta.short)}</div>
           <div class="row-flex tight" style="margin-top:var(--space-xs);">
             ${trackNote ? `<button type="button" class="btn btn-ghost btn-small track-description" data-track="${track}">${t('settings.description')}</button>` : ''}
@@ -857,7 +868,7 @@ function renderSettings() {
           </div>
         </div>
         <label class="switch">
-          <input type="checkbox" class="track-toggle" data-track="${track}" ${trackOn ? 'checked' : ''} data-partial="${isPartial}" />
+          <input type="checkbox" class="track-toggle" data-track="${track}" ${trackOn ? 'checked' : ''} data-partial="${isPartial}" aria-labelledby="track-title-${track}" />
           <span class="slider"></span>
         </label>
       </div>
@@ -870,11 +881,11 @@ function renderSettings() {
         ${units.map(u => `
           <div class="toggle-row unit-row">
             <div class="toggle-info">
-              <div class="toggle-title unit-title">${renderInlineText(u.unit_name)}</div>
+              <div class="toggle-title unit-title" id="unit-title-${track}-${u.unit_num}">${renderInlineText(u.unit_name)}</div>
               ${u.intro ? `<button type="button" class="btn btn-ghost btn-small unit-description" data-track="${track}" data-unit="${u.unit_num}">${t('settings.description')}</button>` : ''}
             </div>
             <label class="switch switch-small">
-              <input type="checkbox" class="unit-toggle" data-track="${track}" data-unit="${u.unit_num}" ${!disabledUnits.includes(u.unit_num) ? 'checked' : ''} />
+              <input type="checkbox" class="unit-toggle" data-track="${track}" data-unit="${u.unit_num}" ${!disabledUnits.includes(u.unit_num) ? 'checked' : ''} aria-labelledby="unit-title-${track}-${u.unit_num}" />
               <span class="slider"></span>
             </label>
           </div>
@@ -984,11 +995,11 @@ function renderSettings() {
   reminderCard.innerHTML = `
     <div class="toggle-row" style="border-bottom:none; padding-top:0;">
       <div class="toggle-info">
-        <div class="toggle-title">${t('settings.remindDaily')}</div>
+        <div class="toggle-title" id="reminderTitle">${t('settings.remindDaily')}</div>
         <div class="toggle-desc">${t('settings.remindDailyDesc')}</div>
       </div>
       <label class="switch">
-        <input type="checkbox" id="reminderToggle" ${STATE.settings.reminder.enabled ? 'checked' : ''} />
+        <input type="checkbox" id="reminderToggle" ${STATE.settings.reminder.enabled ? 'checked' : ''} aria-labelledby="reminderTitle" />
         <span class="slider"></span>
       </label>
     </div>

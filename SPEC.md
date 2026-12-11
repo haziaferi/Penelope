@@ -192,9 +192,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Texture | tiled paper-grain image at low opacity |
 | Icon | the ensō in `ic_launcher_foreground.xml`, the same mark in `www/icons/` |
 
+**Evidence:** The launch theme `AppTheme.NoActionBarLaunch` in `values/styles.xml` shows the launcher icon (`windowSplashScreenAnimatedIcon`, `@mipmap/ic_launcher`) on the paper colour (`windowSplashScreenBackground`, `@color/ic_launcher_background`), and its `@drawable/splash` is that colour alone. Until 2026-12-11 it painted Capacitor's template `splash.png`, a blue Capacitor logo on white, at 11 densities, and kept the defaults of `Theme.SplashScreen` (read in core-splashscreen 1.2.0's resources): the generic Android icon `sym_def_app_icon` on `?android:colorBackground`, which follows the system's dark mode. Not checked: the launch screen on a device, below and above Android 12.
+
 **Acceptance:** The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 3. Data
 

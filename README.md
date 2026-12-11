@@ -40,7 +40,7 @@ penelope/
 
 `capacitor.config.json` rather than the more common `capacitor.config.ts` — Capacitor supports both equally (TypeScript only buys you editor type-checking on the config shape), and TypeScript isn't used anywhere else in this project, so a `.ts` file would've been the one odd-language-out for zero benefit. No `typescript` package was ever an actual dependency here either way. The native side's own language choice is separate and unrelated: Java targeting JDK 21, per `android/app/build.gradle`.
 
-One thing worth knowing since it no longer has anywhere to live as an inline comment: `plugins.LocalNotifications` is the only plugin configured here on purpose — there's no `SplashScreen` or `StatusBar` block because those packages aren't installed (`package.json` only pulls in `local-notifications`, `preferences`, and `app`). Add `@capacitor/splash-screen` / `@capacitor/status-bar` if you ever want to customize either beyond Capacitor's default template behavior.
+One thing worth knowing since it no longer has anywhere to live as an inline comment: `plugins.LocalNotifications` is the only plugin configured here on purpose — there's no `SplashScreen` or `StatusBar` block because those packages aren't installed (`package.json` only pulls in `local-notifications`, `preferences`, and `app`). Add `@capacitor/splash-screen` / `@capacitor/status-bar` if you ever want to customize either beyond Capacitor's default template behavior. The launch screen itself needs no plugin: the launch theme in `android/app/src/main/res/values/styles.xml` shows the ensō launcher icon on the paper colour through `androidx.core:core-splashscreen`, and `drawable/splash.xml` is that colour alone.
 
 ## Backup & restore
 

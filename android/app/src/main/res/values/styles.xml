@@ -16,7 +16,11 @@
     </style>
 
 
+    <!-- SPEC:R07 the launch screen shows the ensō launcher icon on the paper colour, on
+         Android 12+ through the system splash and below it through core-splashscreen. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>

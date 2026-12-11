@@ -25,7 +25,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R13 | Original language of the content | 4. Content |
 | D-R14 | Content provenance | 4. Content |
 | D-R15 | Content licence | 4. Content |
-| Q-R16 | Crediting the source books | 4. Content |
+| D-R16 | Crediting the source books | 4. Content |
 | O-R17 | Sparse unit intros | 4. Content |
 | D-R18 | Gender-neutral asterisks | 4. Content |
 | O-R19 | Track order | 5. Deep prompts |
@@ -304,15 +304,26 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-11 · owner · agreed rewording
 
-### Q-R16 · Crediting the source books
+### D-R16 · Crediting the source books
 
-**Rule:** Are the books the content is based on named anywhere?
-
-**Default:** A "Sources" section in the README naming the books each track draws on; nothing in the app. Changes: the README, and whether the roadmap sheet needs a credits paragraph.
+**Rule:** The README's "Sources" section names the books Track B draws on. No other track names a book, and the app itself shows no credits.
 
 **Why:** Naming the books is transparent and courteous to their authors; with no verbatim text (R14), it is not required.
 
-**Since:** 2026-12-10 · builder · own words
+**Values:**
+
+| Track | Books named |
+|---|---|
+| B | Cedar R. Koons, The Mindfulness Solution for Intense Emotions; Hayes, Follette and Linehan (eds.), Mindfulness and Acceptance: Expanding the Cognitive-Behavioral Tradition |
+| 0, A, C, D | none |
+
+**Evidence:** README "Sources" section, added 2026-12-11; the two Track B titles are the ones Track B's own note in `track_notes.json` names.
+
+**Acceptance:** The README's "Sources" section names exactly the books in the table, and no screen of the app shows a credits paragraph.
+
+**Not:** A credits paragraph on the roadmap sheet: new on-screen text in two languages for something the README already covers.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### O-R17 · Sparse unit intros
 
@@ -874,6 +885,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R13 · Original language of the content: Both languages have the same ids in every content file.
 - R15 · Content licence: `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
+- R16 · Crediting the source books: The README's "Sources" section names exactly the books in the table, and no screen of the app shows a credits paragraph.
 - R18 · Gender-neutral asterisks: A unit test renders Track C's name with literal asterisks and a bold span containing a gender-neutral asterisk as one `<strong>`.
 - R19 · Track order: A unit test with all tracks on and Track 0 finished offers Track A's first prompt.
 - R20 · Track C unit order: Both languages' `track_unit_order.json` list Track C in this order.

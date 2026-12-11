@@ -326,6 +326,15 @@ Changes reach `main` only through pull requests, merged by the owner after CI pa
 nothing is pushed to `main` directly. Releases are tagged `vX.Y.Z` (see `SPEC.md`, R47
 and R50).
 
+## Sources
+
+The content is original writing; none of it is quoted from a book (see `SPEC.md`, R14).
+Track B draws on two books:
+
+- Cedar R. Koons, *The Mindfulness Solution for Intense Emotions*.
+- Steven C. Hayes, Victoria M. Follette and Marsha M. Linehan (eds.), *Mindfulness and
+  Acceptance: Expanding the Cognitive-Behavioral Tradition*.
+
 ## Licence
 
 The code is licensed under the GNU General Public License v3.0 (`LICENSE`). The content in

@@ -40,6 +40,30 @@ public class PowerPlugin extends Plugin {
         call.resolve(ret);
     }
 
+    /**
+     * SPEC:R37 the Fix for a refused notification permission. Android 13+ stops showing the
+     * permission dialog after two refusals, so the only way back is this app's own
+     * notification settings. Needs no permission of its own.
+     */
+    @PluginMethod
+    public void openNotificationSettings(PluginCall call) {
+        String pkg = getContext().getPackageName();
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, pkg);
+        } else {
+            intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + pkg));
+        }
+        try {
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Could not open notification settings: " + e.getMessage(), e);
+        }
+    }
+
     @PluginMethod
     public void requestIgnoreBatteryOptimizations(PluginCall call) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {

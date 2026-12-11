@@ -233,8 +233,8 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | State | Track | Knob | Contrast |
 |---|---|---|---|
 | Off | 2 px outline in `--color-control-edge`, no fill | small, `--color-control-edge`, at the start | 3.03:1 on the card |
-| On | `--color-accent` fill and outline | large, `--color-surface-raised`, at the end | track 4.71:1 on the card, knob 6.54:1 on the fill |
-| Partly on | 2 px outline in `--color-accent`, no fill | small, `--color-accent`, at mid-travel | 4.71:1 on the card |
+| On | `--color-accent` fill and outline | large, `--color-surface-raised`, at the end | track 4.70:1 on the card, knob 6.52:1 on the fill |
+| Partly on | 2 px outline in `--color-accent`, no fill | small, `--color-accent`, at mid-travel | 4.70:1 on the card |
 
 **Evidence:** `--color-control-edge` and the `.slider` and `.switch-small` rules in `style.css`. Ratios from WCAG relative luminance against `--color-surface` `#d8cec5`, 2026-12-11; `#7d7266` fitted from `#c4b8ab` by lightness alone (designkit `fit`).
 

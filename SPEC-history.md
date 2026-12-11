@@ -127,3 +127,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v15 · builder
 - 2026-12-11 · R60 · added · switch states: outlined off, filled on, accent-outlined partly on, each 3:1 · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v17 (v16 is on the unmerged owner-csp branch) · builder
+- 2026-12-11 · R60 · changed · accent #7e492c -> #7a4c23 (less red, OKLCh hue 48 -> 60): on and partly-on ratios 4.70:1 · owner

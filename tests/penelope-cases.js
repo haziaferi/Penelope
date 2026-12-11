@@ -98,6 +98,30 @@ function penelopeCases(sources, assert) {
       assert.deepEqual(good.settings.reminder, { enabled: true, time: '07:30' });
     }],
 
+    ['SPEC:R11 a malformed session from a backup is dropped and rebuilt, a valid one is kept', () => {
+      const E = fresh().PenelopeEngine;
+      const s = E.getDefaultState();
+      s.trackOnboardingSeen = clone(allSeen);
+      E.getTodaysSession(s, true);
+      const date = s.today.date;
+      assert.deepEqual(E.migrateState(clone(s)).today, s.today);
+      const broken = [
+        'nope',
+        { date, deep: null, light: 'nope' },
+        { date, deep: { needsOnboarding: true, track: 'X' }, light: [] },
+        { date, deep: { id: 'a1', track: 'A' }, light: [] },
+        { date, deep: null, light: [{ id: 'l1', category: 'nope', confirmed: false }] },
+        { date, light: [] }
+      ];
+      for (const today of broken) {
+        const m = E.migrateState(Object.assign(clone(s), { today }));
+        assert.equal(m.today, null, JSON.stringify(today));
+        assert.ok(Array.isArray(E.getTodaysSession(m, false).light), JSON.stringify(today));
+      }
+      assert.equal(E.getPromptById('constructor'), null);
+      assert.equal(E.getLightById('__proto__'), null);
+    }],
+
     ['SPEC:R19 the deep prompt comes from the first enabled, unfinished track in order 0, A, B, C, D', () => {
       const E = fresh().PenelopeEngine;
       const s = E.getDefaultState();

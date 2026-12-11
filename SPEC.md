@@ -242,9 +242,9 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### I-R11 · State repair on load
 
-**Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`; a `reminder.enabled` that is not a boolean becomes `false`, and a `reminder.time` that is not a 24-hour `HH:MM` becomes `20:00`.
+**Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`; a `reminder.enabled` that is not a boolean becomes `false`, a `reminder.time` that is not a 24-hour `HH:MM` becomes `20:00`, and a `today` without a session's shape becomes `null`, so today's session is built again.
 
-**Evidence:** `migrateState()` in `queue-engine.js`; checked 2026-12-10. The reminder checks were added 2026-12-11 after the pre-release Android audit: a backup could carry markup in `reminder.time`, which Settings wrote into its HTML, so it ran on every visit to Settings. Since 2026-12-11 Settings sets the field's value as a property. The case "a reminder from a damaged backup falls back to off at 20:00" in `tests/penelope-cases.js` covers it.
+**Evidence:** `migrateState()` in `queue-engine.js`; checked 2026-12-10. The reminder checks were added 2026-12-11 after the pre-release Android audit: a backup could carry markup in `reminder.time`, which Settings wrote into its HTML, so it ran on every visit to Settings. Since 2026-12-11 Settings sets the field's value as a property. The case "a reminder from a damaged backup falls back to off at 20:00" in `tests/penelope-cases.js` covers it. The session check was added the same day: a backup dated today with a malformed `today` stopped `boot()` inside `renderToday()`, so Today stayed empty and Settings never rendered, which left no way to restore another file; checked in the PWA. Prompt lookups by id use prototype-free maps, so an id such as `constructor` finds nothing. The case "a malformed session from a backup is dropped and rebuilt" covers both.
 
 **Since:** 2026-12-11 · builder · own words
 

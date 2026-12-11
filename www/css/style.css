@@ -595,8 +595,7 @@ h1.page-title {
 .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
 /* SPEC:R60 off, on and partly on differ in fill, edge and knob, each at least 3:1 against
-   the card. The outline is a border, not a box-shadow, so forced-colors mode keeps it;
-   knob offsets are measured inside the 2px border. */
+   the card. Knob offsets are measured inside the 2px border. */
 .slider {
   position: absolute; cursor: pointer; inset: 0;
   background: transparent;
@@ -660,6 +659,18 @@ input:focus-visible + .slider { outline: 2px solid var(--color-accent); outline-
 .switch-small .slider:before { height: 10px; width: 10px; left: 4px; bottom: 4px; }
 .switch-small input:checked + .slider:before { height: 16px; width: 16px; left: 1px; bottom: 1px; transform: translateX(16px); }
 .switch-small input:indeterminate + .slider:before { height: 10px; width: 10px; left: 4px; bottom: 4px; transform: translateX(8px); }
+
+/* SPEC:R60 in forced-colors mode (Windows High Contrast) the browser repaints backgrounds
+   with the page colour, so every knob vanished and the three states looked alike. The
+   switch opts out and draws the same states in system colours. */
+@media (forced-colors: active) {
+  .slider { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+  .slider:before { background: CanvasText; }
+  input:checked + .slider { background: Highlight; border-color: Highlight; }
+  input:checked + .slider:before { background: HighlightText; }
+  input:indeterminate + .slider { background: Canvas; border-color: Highlight; }
+  input:indeterminate + .slider:before { background: Highlight; }
+}
 
 /* ---------- Onboarding / notices ---------- */
 .notice-card {

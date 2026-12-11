@@ -224,7 +224,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R60 · Switch states
 
-**Rule:** A switch shows off, on and partly on by its fill, edge and knob together, and each state is at least 3:1 against the card. Its off outline and knob use `--color-control-edge`, the border colour with its lightness lowered.
+**Rule:** A switch shows off, on and partly on by its fill, edge and knob together, and each state is at least 3:1 against the card. Its off outline and knob use `--color-control-edge`, the border colour with its lightness lowered. In forced-colors mode it draws the same three states in system colours: `CanvasText` when off, `Highlight` when on or partly on.
 
 **Why:** The filled off track was 1.26:1 against the card and the partly-on track, the accent at 55% opacity, 2.18:1: below the 3:1 that WCAG 1.4.11 asks of a control's state.
 
@@ -236,9 +236,9 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | On | `--color-accent` fill and outline | large, `--color-surface-raised`, at the end | track 4.70:1 on the card, knob 6.52:1 on the fill |
 | Partly on | 2 px outline in `--color-accent`, no fill | small, `--color-accent`, at mid-travel | 4.70:1 on the card |
 
-**Evidence:** `--color-control-edge` and the `.slider` and `.switch-small` rules in `style.css`. Ratios from WCAG relative luminance against `--color-surface` `#d8cec5`, 2026-12-11; `#7d7266` fitted from `#c4b8ab` by lightness alone (designkit `fit`).
+**Evidence:** `--color-control-edge` and the `.slider` and `.switch-small` rules in `style.css`. Ratios from WCAG relative luminance against `--color-surface` `#d8cec5`, 2026-12-11; `#7d7266` fitted from `#c4b8ab` by lightness alone (designkit `fit`). Forced colors emulated in headless Edge on 2026-12-11 (`Emulation.setEmulatedMedia`): before the `forced-colors` block every knob took the page colour and the three states drew as the same empty outline; with it, each state's knob and fill show.
 
-**Acceptance:** In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`.
+**Acceptance:** In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`; with forced colors on, the off knob is `CanvasText` and the on track `Highlight`.
 
 **Not:** A filled off track with a 1 px edge: it left partly on at 2.18:1. An outline drawn with `box-shadow`: forced-colors mode removes it.
 
@@ -977,7 +977,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R58 · Pressed feedback: Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
-- R60 · Switch states: In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`.
+- R60 · Switch states: In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`; with forced colors on, the off knob is `CanvasText` and the on track `Highlight`.
 - R13 · Original language of the content: Both languages have the same ids in every content file.
 - R15 · Content licence: `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
 - R16 · Crediting the source books: The README's "Sources" section names exactly the books in the table, and no screen of the app shows a credits paragraph.

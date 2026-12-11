@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of the launch theme (styles.xml, AppTheme.NoActionBarLaunch): the paper
+     colour alone. The ensō on the launch screen is drawn by the splash screen itself from
+     windowSplashScreenAnimatedIcon, at the launcher icon's proportions (SPEC:R07). This
+     replaces Capacitor's template splash.png, a blue Capacitor logo on white. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ic_launcher_background" />
+</layer-list>

@@ -20,7 +20,8 @@ let IDS_BY_TRACK_AND_UNIT = {}; // { trackId: { unitNum: [id, id, ...] } } — b
 
 function initEngine(data) {
   DATA = data;
-  PROMPTS_BY_ID = {};
+  // No prototype: an id from saved state such as 'constructor' must find nothing (SPEC:R11).
+  PROMPTS_BY_ID = Object.create(null);
   IDS_BY_TRACK_AND_UNIT = {};
   data.allPrompts.forEach(p => {
     PROMPTS_BY_ID[p.id] = p;
@@ -28,7 +29,7 @@ function initEngine(data) {
     if (!IDS_BY_TRACK_AND_UNIT[p.track][p.unit_num]) IDS_BY_TRACK_AND_UNIT[p.track][p.unit_num] = [];
     IDS_BY_TRACK_AND_UNIT[p.track][p.unit_num].push(p.id);
   });
-  LIGHT_BY_ID = {};
+  LIGHT_BY_ID = Object.create(null);
   LIGHT_BY_CATEGORY = {};
   LIGHT_CATEGORIES.forEach(c => { LIGHT_BY_CATEGORY[c] = []; });
   data.lightPrompts.forEach(p => {
@@ -88,6 +89,10 @@ function getDefaultState() {
 // Anyone who already passed Track C's old gate keeps that recorded so they don't see it
 // a second time — every other track's gate is new, so it's correct for it to show up
 // once for existing users too, not just new ones.
+function isValidReminderTime(time) {
+  return typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+}
+
 function migrateState(state) {
   if (!state.trackOnboardingSeen || typeof state.trackOnboardingSeen !== 'object') {
     const alreadySawC = state.trackCOnboardingSeen === true;
@@ -171,6 +176,10 @@ function migrateState(state) {
   if (!state.settings.reminder || typeof state.settings.reminder !== 'object') {
     state.settings.reminder = { enabled: false, time: '20:00' };
   }
+  // SPEC:R11 a backup file is outside input: reminder.time ends up in Settings' markup and
+  // in the native alarm's hour and minute, so anything but a 24-hour HH:MM falls back too.
+  if (typeof state.settings.reminder.enabled !== 'boolean') state.settings.reminder.enabled = false;
+  if (!isValidReminderTime(state.settings.reminder.time)) state.settings.reminder.time = '20:00';
   // fontScale did not exist before the text-size setting shipped, and a hand-edited or
   // otherwise corrupted backup could carry a value outside FONT_SCALE_STEPS (e.g. a
   // stray float, or something below the 100% floor) — either way, falling back to 1
@@ -183,8 +192,26 @@ function migrateState(state) {
     if (!Array.isArray(state.lightRecents[cat])) state.lightRecents[cat] = [];
   });
   if (!Array.isArray(state.history)) state.history = [];
+  // Undo reads h.date of every entry; mergeStates() already skips non-objects the same way.
+  state.history = state.history.filter(h => h && typeof h === 'object');
+  // SPEC:R11 Replace keeps a backup's session when it is dated today (R29), and every screen
+  // reads it without checks: a session without a session's shape is dropped, and
+  // getTodaysSession() builds a new one, instead of Today and Settings failing to render.
+  if (state.today !== null && !isValidSession(state.today)) state.today = null;
 
   return state;
+}
+
+function isValidSession(s) {
+  if (!s || typeof s !== 'object' || typeof s.date !== 'string' || !Array.isArray(s.light)) return false;
+  const lightOk = s.light.every(l => l && typeof l === 'object' && typeof l.id === 'string' &&
+    LIGHT_CATEGORIES.includes(l.category) && typeof l.confirmed === 'boolean');
+  if (!lightOk) return false;
+  const d = s.deep;
+  if (d === null) return true;
+  if (!d || typeof d !== 'object' || !MACRO_ORDER.includes(d.track)) return false;
+  if (d.needsOnboarding === true) return true;
+  return typeof d.id === 'string' && typeof d.confirmed === 'boolean';
 }
 
 // Builds the ordered prompt-id list for one track, respecting, per Section 4, any units
@@ -496,6 +523,7 @@ window.PenelopeEngine = {
   initEngine,
   getDefaultState,
   migrateState,
+  isValidReminderTime,
   getTodaysSession,
   confirmDeep,
   unconfirmDeep,

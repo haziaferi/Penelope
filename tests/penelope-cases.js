@@ -84,7 +84,44 @@ function penelopeCases(sources, assert) {
       assert.equal(s.settings.fontScale, 1);
       assert.ok(Array.isArray(s.history));
       assert.deepEqual(s.settings.unitsDisabled.B, [1, 2, 3, 4, 5, 6, 7]);
+      const h = E.migrateState({ history: [null, 3, 'x', { date: '2026-12-01', type: 'deep', track: 'A', id: 'a1' }] }).history;
+      assert.deepEqual(h, [{ date: '2026-12-01', type: 'deep', track: 'A', id: 'a1' }]);
       assert.ok(Array.isArray(s.deepDone.A));
+    }],
+
+    ['SPEC:R11 a reminder from a damaged backup falls back to off at 20:00, a valid one is kept', () => {
+      const E = fresh().PenelopeEngine;
+      const bad = E.migrateState({ settings: { reminder: { enabled: 'yes', time: '"><img src=x onerror=alert(1)>' } } });
+      assert.deepEqual(bad.settings.reminder, { enabled: false, time: '20:00' });
+      for (const time of [7, '7:30', '24:00', '12:60', '12:30:00', '']) {
+        assert.equal(E.migrateState({ settings: { reminder: { enabled: true, time } } }).settings.reminder.time, '20:00', JSON.stringify(time));
+      }
+      const good = E.migrateState({ settings: { reminder: { enabled: true, time: '07:30' } } });
+      assert.deepEqual(good.settings.reminder, { enabled: true, time: '07:30' });
+    }],
+
+    ['SPEC:R11 a malformed session from a backup is dropped and rebuilt, a valid one is kept', () => {
+      const E = fresh().PenelopeEngine;
+      const s = E.getDefaultState();
+      s.trackOnboardingSeen = clone(allSeen);
+      E.getTodaysSession(s, true);
+      const date = s.today.date;
+      assert.deepEqual(E.migrateState(clone(s)).today, s.today);
+      const broken = [
+        'nope',
+        { date, deep: null, light: 'nope' },
+        { date, deep: { needsOnboarding: true, track: 'X' }, light: [] },
+        { date, deep: { id: 'a1', track: 'A' }, light: [] },
+        { date, deep: null, light: [{ id: 'l1', category: 'nope', confirmed: false }] },
+        { date, light: [] }
+      ];
+      for (const today of broken) {
+        const m = E.migrateState(Object.assign(clone(s), { today }));
+        assert.equal(m.today, null, JSON.stringify(today));
+        assert.ok(Array.isArray(E.getTodaysSession(m, false).light), JSON.stringify(today));
+      }
+      assert.equal(E.getPromptById('constructor'), null);
+      assert.equal(E.getLightById('__proto__'), null);
     }],
 
     ['SPEC:R19 the deep prompt comes from the first enabled, unfinished track in order 0, A, B, C, D', () => {

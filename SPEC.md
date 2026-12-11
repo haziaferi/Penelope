@@ -202,7 +202,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R58 · Pressed feedback
 
-**Rule:** Every tappable control shows a darker fill while it is held, with no motion. Outlined and bare controls take `--color-accent-soft`; filled ones darken.
+**Rule:** The controls in the table show a darker fill while they are held, with no motion. Outlined and bare controls take `--color-accent-soft`; filled ones darken.
 
 **Why:** The tap highlight is off (`-webkit-tap-highlight-color: transparent`), so these controls gave no sign of being pressed.
 
@@ -214,7 +214,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Selected language, text-size and segmented buttons, cross-link pills | `filter: brightness(0.9)` |
 | Confirm button | `opacity: 0.85`, as before 2026-12-11 |
 
-**Evidence:** the `:active` block before the R35 rule at the end of `style.css`; checked in the PWA on 2026-12-11 with each selector's computed style.
+**Evidence:** the `:active` block before the R35 rule at the end of `style.css`; checked in the PWA on 2026-12-11 that both rules parse and name these selectors. Not checked: the fills under a finger on a touch screen. The Support button, the unit disclosures in Settings and the research summaries in Sapere have no pressed state.
 
 **Acceptance:** Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
 

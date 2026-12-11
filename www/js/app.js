@@ -272,9 +272,9 @@ function renderDeepCard(deepSlot) {
       <span class="unit-name">${renderInlineText(prompt.unit_name)}</span>
       <div class="row-flex tight">
         ${deepSlot.confirmed ? `<button class="btn btn-ghost" id="deep-undo-btn">${t('common.undo')}</button>` : ''}
-        <button class="btn ${deepSlot.confirmed ? 'btn-ghost' : 'btn-confirm'}" id="deep-confirm-btn" ${deepSlot.confirmed ? 'disabled' : ''}>
-          ${deepSlot.confirmed ? t('common.written') : t('common.markWritten')}
-        </button>
+        ${deepSlot.confirmed
+          ? `<span class="written-label">${t('common.written')}</span>`
+          : `<button class="btn btn-confirm" id="deep-confirm-btn">${t('common.markWritten')}</button>`}
       </div>
     </div>
   `;
@@ -335,9 +335,9 @@ function renderLightCard(slot, index) {
       <div class="row-flex tight">
         ${!slot.confirmed ? `<button class="btn btn-ghost" id="light-shuffle-${index}">${t('light.shuffle')}</button>` : ''}
         ${slot.confirmed ? `<button class="btn btn-ghost" id="light-undo-${index}">${t('common.undo')}</button>` : ''}
-        <button class="btn ${slot.confirmed ? 'btn-ghost' : 'btn-confirm'}" id="light-confirm-${index}" ${slot.confirmed ? 'disabled' : ''}>
-          ${slot.confirmed ? t('common.written') : t('common.markWritten')}
-        </button>
+        ${slot.confirmed
+          ? `<span class="written-label">${t('common.written')}</span>`
+          : `<button class="btn btn-confirm" id="light-confirm-${index}">${t('common.markWritten')}</button>`}
       </div>
     </div>
   `;

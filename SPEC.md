@@ -192,7 +192,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Texture | tiled paper-grain image at low opacity |
 | Icon | the ensō in `ic_launcher_foreground.xml`, the same mark in `www/icons/` |
 
-**Evidence:** For Android 13+ themed icons, both adaptive icons in `mipmap-anydpi-v26` have a `<monochrome>` layer, `drawable/ic_launcher_monochrome.xml`, which draws the same ensō path as `drawable-v24/ic_launcher_foreground.xml`; added 2026-12-11. Not checked: a themed icon on a device running Android 13 or later.
+**Evidence:** Both adaptive icons in `mipmap-anydpi-v26` draw their foreground from `drawable-v24/ic_launcher_foreground.xml`; until 2026-12-11 they drew five PNG copies of the same ensō, which were removed. For Android 13+ themed icons both have a `<monochrome>` layer, `drawable/ic_launcher_monochrome.xml`, with the same ensō path; added 2026-12-11. Not checked: the icon and the themed icon on a device.
 
 **Acceptance:** The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 

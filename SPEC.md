@@ -18,6 +18,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R06 | Layout stays within the principles | 2. Principles |
 | D-R07 | Visual identity | 2. Principles |
 | D-R58 | Pressed feedback | 2. Principles |
+| D-R60 | Switch states | 2. Principles |
 | I-R08 | Saved state | 3. Data |
 | I-R09 | Storage | 3. Data |
 | A-R10 | History growth | 3. Data |
@@ -218,6 +219,28 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 **Evidence:** the `:active` block before the R35 rule at the end of `style.css`; checked in the PWA on 2026-12-11 that both rules parse and name these selectors. Not checked: the fills under a finger on a touch screen. The Support button, the unit disclosures in Settings and the research summaries in Sapere have no pressed state.
 
 **Acceptance:** Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
+### D-R60 · Switch states
+
+**Rule:** A switch shows off, on and partly on by its fill, edge and knob together, and each state is at least 3:1 against the card. Its off outline and knob use `--color-control-edge`, the border colour with its lightness lowered.
+
+**Why:** The filled off track was 1.26:1 against the card and the partly-on track, the accent at 55% opacity, 2.18:1: below the 3:1 that WCAG 1.4.11 asks of a control's state.
+
+**Values:**
+
+| State | Track | Knob | Contrast |
+|---|---|---|---|
+| Off | 2 px outline in `--color-control-edge`, no fill | small, `--color-control-edge`, at the start | 3.03:1 on the card |
+| On | `--color-accent` fill and outline | large, `--color-surface-raised`, at the end | track 4.71:1 on the card, knob 6.54:1 on the fill |
+| Partly on | 2 px outline in `--color-accent`, no fill | small, `--color-accent`, at mid-travel | 4.71:1 on the card |
+
+**Evidence:** `--color-control-edge` and the `.slider` and `.switch-small` rules in `style.css`. Ratios from WCAG relative luminance against `--color-surface` `#d8cec5`, 2026-12-11; `#7d7266` fitted from `#c4b8ab` by lightness alone (designkit `fit`).
+
+**Acceptance:** In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`.
+
+**Not:** A filled off track with a 1 px edge: it left partly on at 2.18:1. An outline drawn with `box-shadow`: forced-colors mode removes it.
 
 **Since:** 2026-12-11 · owner · agreed rewording
 
@@ -796,7 +819,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v15` |
+| `CACHE_VERSION` | `penelope-v17` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -954,6 +977,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R58 · Pressed feedback: Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.
+- R60 · Switch states: In Settings, an off, an on and a partly-on track switch and an off and an on unit switch each draw the track and knob in the table; an off switch's computed border colour is `rgb(125, 114, 102)`.
 - R13 · Original language of the content: Both languages have the same ids in every content file.
 - R15 · Content licence: `LICENSE-content.md` names CC BY-SA 4.0 and `www/data/`, and the README's "Licence" section points to it.
 - R16 · Crediting the source books: The README's "Sources" section names exactly the books in the table, and no screen of the app shows a credits paragraph.

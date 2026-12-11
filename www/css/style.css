@@ -19,6 +19,9 @@
   --color-text: #3d2a1a;
   --color-text-muted: #67533f;
   --color-border-solid: #c4b8ab;
+  /* SPEC:R60 the edge and knob of a switch, which must show against the card: the hue and
+     chroma of --color-border-solid with the lightness lowered to 3.03:1 on --color-surface. */
+  --color-control-edge: #7d7266;
   --color-accent: #7e492c;
   --color-accent-soft: #e0cfc2;
   --color-support: #44666a;
@@ -591,24 +594,35 @@ h1.page-title {
 
 .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
+/* SPEC:R60 off, on and partly on differ in fill, edge and knob, each at least 3:1 against
+   the card. The outline is a border, not a box-shadow, so forced-colors mode keeps it;
+   knob offsets are measured inside the 2px border. */
 .slider {
   position: absolute; cursor: pointer; inset: 0;
-  background: var(--color-border-solid);
+  background: transparent;
+  border: 2px solid var(--color-control-edge);
   border-radius: 999px; transition: 0.15s;
 }
 .slider:before {
-  content: ""; position: absolute; height: 20px; width: 20px;
-  left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.15s;
+  content: ""; position: absolute; height: 14px; width: 14px;
+  left: 4px; bottom: 4px; background: var(--color-control-edge); border-radius: 50%; transition: 0.15s;
 }
-input:checked + .slider { background: var(--color-accent); }
-input:checked + .slider:before { transform: translateX(20px); }
+input:checked + .slider { background: var(--color-accent); border-color: var(--color-accent); }
+input:checked + .slider:before {
+  height: 20px; width: 20px; left: 1px; bottom: 1px;
+  background: var(--color-surface-raised); transform: translateX(20px);
+}
 
-/* A track switch shows this when it's on but at least one of its units has been switched
-   off individually (Section 4) — the accent color says "on," the mid-travel dot and lower
-   opacity say "not entirely." Uses the checkbox's real :indeterminate state, set from JS
-   (app.js's renderSettings) since HTML has no attribute for it. */
-input:indeterminate + .slider { background: var(--color-accent); opacity: 0.55; }
-input:indeterminate + .slider:before { transform: translateX(10px); }
+/* A track switch is partly on when it's on but at least one of its units has been switched
+   off individually (Section 4): accent outline, small accent knob at mid-travel. The input
+   is also :checked then, so these rules come after and undo the on knob's size. Uses the
+   checkbox's real :indeterminate state, set from JS (app.js's renderSettings) since HTML
+   has no attribute for it. */
+input:indeterminate + .slider { background: transparent; border-color: var(--color-accent); }
+input:indeterminate + .slider:before {
+  height: 14px; width: 14px; left: 4px; bottom: 4px;
+  background: var(--color-accent); transform: translateX(10px);
+}
 /* The checkbox itself is invisible, so keyboard focus is drawn on its track. */
 input:focus-visible + .slider { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
@@ -643,8 +657,9 @@ input:focus-visible + .slider { outline: 2px solid var(--color-accent); outline-
 .unit-row .unit-title { font-size: calc(var(--font-scale) * 14px); font-weight: 500; }
 
 .switch-small { width: 38px; height: 22px; }
-.switch-small .slider:before { height: 16px; width: 16px; left: 3px; bottom: 3px; }
-.switch-small input:checked + .slider:before { transform: translateX(16px); }
+.switch-small .slider:before { height: 10px; width: 10px; left: 4px; bottom: 4px; }
+.switch-small input:checked + .slider:before { height: 16px; width: 16px; left: 1px; bottom: 1px; transform: translateX(16px); }
+.switch-small input:indeterminate + .slider:before { height: 10px; width: 10px; left: 4px; bottom: 4px; transform: translateX(8px); }
 
 /* ---------- Onboarding / notices ---------- */
 .notice-card {

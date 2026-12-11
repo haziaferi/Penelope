@@ -41,12 +41,13 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R29 | One session per day | 7. Today |
 | I-R30 | Confirm and undo | 7. Today |
 | I-R31 | Navigation | 8. Screens |
+| D-R57 | Android Back button | 8. Screens |
 | I-R32 | Progress | 8. Screens |
 | I-R33 | Sapere | 8. Screens |
 | D-R34 | Language | 9. Language and text size |
 | D-R35 | Text size | 9. Language and text size |
 | D-R36 | Daily reminder | 10. Reminder |
-| I-R37 | Reminder reliability on Android | 10. Reminder |
+| D-R37 | Reminder reliability on Android | 10. Reminder |
 | I-R38 | Reminder on the web | 10. Reminder |
 | D-R39 | Support content | 11. Support |
 | D-R40 | Backup file | 12. Backup and restore |
@@ -520,6 +521,20 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
+### D-R57 · Android Back button
+
+**Rule:** Back closes the topmost open sheet, Support included. With no sheet open, Back on another tab returns to Today, and Back on Today leaves the app.
+
+**Why:** Back left the app even with the Support sheet open, which drops a person out of the one place R05 keeps reachable.
+
+**Evidence:** the `backButton` listener in `wireLifecycle()` and `closeTopSheet()` in `app.js`, which Escape also uses. Not checked: on a device.
+
+**Acceptance:** On a device: with Support open over Settings, Back closes Support, a second Back shows Today, and a third leaves the app.
+
+**Not:** Back through every tab visited: the tabs are not a history, and Today is where every session starts (R28).
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
 ### I-R32 · Progress
 
 **Rule:** Progress shows, for each track, the confirmed deep prompts out of the prompts in its switched-on units, and whether the track is on.
@@ -583,13 +598,25 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Since:** 2026-12-10 · owner · agreed rewording
 
-### I-R37 · Reminder reliability on Android
+### D-R37 · Reminder reliability on Android
 
-**Rule:** Every launch reschedules the reminder when it is on. A restore and a language switch reschedule it when it is on and cancel it when it is off. While it is on, Settings checks the exact-alarm permission and battery-optimisation exemption, offers a fix for each that is missing, and checks again when the app returns to the foreground.
+**Rule:** Every launch reschedules the reminder when it is on, and a restore or a language switch reschedules it when it is on and cancels it when it is off. Only turning the reminder on, changing its time and the Fix button ask for notification permission; a launch, a restore and a language switch only check it. While the reminder is on, Settings checks the three conditions in the table, offers a fix for each one missing, and checks again when the app returns to the foreground.
 
-**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `PowerPlugin.java`; checked 2026-12-10. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Not checked: on a device.
+**Why:** A refused permission silenced the reminder while Settings still said it looked good, and every launch asked again.
 
-**Since:** 2026-12-11 · builder · own words
+**Values:**
+
+| Missing | Settings line | Fix |
+|---|---|---|
+| Notification permission | "Le notifiche sono disattivate per questa app, quindi il promemoria non può comparire." / "Notifications are off for this app, so the reminder can't show." | shows the permission dialog; when Android reports the permission as denied for good, opens the app's notification settings instead |
+| Exact alarms | `reminder.exactAlarmsIssue` | opens the exact-alarm setting |
+| Battery exemption | `reminder.batteryIssue` | asks for the exemption |
+
+**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `requestNotificationAccess()` in `notifications.js`, `openNotificationSettings()` in `PowerPlugin.java`. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Until 2026-12-11 every launch requested the permission while the reminder was on, and a refusal was not shown. Not checked: on a device.
+
+**Acceptance:** On an Android 13 device with the reminder on and notifications refused, a launch shows no permission dialog, and Settings shows the notifications line with "Correggi"; after it is granted, the line is gone when the app is back in front.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### I-R38 · Reminder on the web
 
@@ -733,7 +760,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v12` |
+| `CACHE_VERSION` | `penelope-v13` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -905,9 +932,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R28 · Start screen: A cold start shows Today.
 - R29 · One session per day: After Replace with a backup made on an earlier day, Today shows a session for today's date.
 - R30 · Confirm and undo: A unit test: confirm then undo returns a state deep-equal to the one before.
+- R57 · Android Back button: On a device: with Support open over Settings, Back closes Support, a second Back shows Today, and a third leaves the app.
 - R34 · Language: A fresh install on an Italian device opens in Italian, on an English or French device in English; after switching in Settings, a restart keeps the chosen language.
 - R35 · Text size: The Android accessibility audit passes text resizing to 200% (WCAG 1.4.4); at 200% on a 360 dp wide screen no text is clipped or overlapped.
 - R36 · Daily reminder: A fresh state has the reminder off with time `20:00`.
+- R37 · Reminder reliability on Android: On an Android 13 device with the reminder on and notifications refused, a launch shows no permission dialog, and Settings shows the notifications line with "Correggi"; after it is granted, the line is gone when the app is back in front.
 - R39 · Support content: Each number is checked against its service's own site before every release, and the check date is recorded in the release notes. No `track_notes.json` contains a helpline number other than `112` in Italian.
 - R40 · Backup file: Unit tests: a file tagged `patina` restores; a file with `formatVersion` 2 is refused with `backup.error.newerVersion`; a file one character over 10 MiB is refused with `backup.error.readFailed`.
 - R41 · Restore: merge or replace: The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.

@@ -49,11 +49,15 @@ async function requestPermission() {
   return true;
 }
 
-async function scheduleDailyReminder(timeString, lang) {
+// SPEC:R37 asking for notification permission is reserved for the user's own actions
+// (turning the reminder on, changing its time, the Fix button); launch, a restore and a
+// language switch pass ask: false, so a refusal is reported in Settings instead of asked
+// again on every launch.
+async function scheduleDailyReminder(timeString, lang, { ask = true } = {}) {
   // On the web there is nothing to "schedule" in advance — permission is requested here
   // anyway so it's ready by the time checkAndNudgeIfDue() needs it, but the actual nudge
   // only happens on next app open, from checkAndNudgeIfDue().
-  await requestPermission();
+  if (ask) await requestPermission();
   if (IS_WEB_BUILD) return;
 
   const [hour, minute] = timeString.split(':').map(Number);
@@ -127,6 +131,33 @@ async function requestExactAlarmsSetting() {
   await LocalNotifications.changeExactNotificationSetting();
 }
 
+async function checkNotificationsAllowed() {
+  if (!LocalNotifications) return true;
+  try {
+    const perm = await LocalNotifications.checkPermissions();
+    return perm.display === 'granted';
+  } catch (e) {
+    return true;
+  }
+}
+
+// The Fix for a refused permission. Capacitor reports 'denied' only when Android will not
+// show the dialog again (refused for good on Android 13+, or notifications switched off in
+// the system below 13); then only this app's notification settings can change it. Any other
+// state ('prompt', 'prompt-with-rationale') shows the dialog, and a refusal there is final
+// for this tap rather than a jump into the system settings.
+async function requestNotificationAccess() {
+  if (IS_WEB_BUILD) return requestPermission();
+  const perm = await LocalNotifications.checkPermissions();
+  if (perm.display === 'granted') return true;
+  if (perm.display === 'denied') {
+    if (Power && Power.openNotificationSettings) await Power.openNotificationSettings();
+    return false;
+  }
+  const req = await LocalNotifications.requestPermissions();
+  return req.display === 'granted';
+}
+
 async function checkBatteryExempt() {
   if (!Power) return true; // plugin unavailable (e.g. web preview) — nothing to flag
   try {
@@ -150,17 +181,19 @@ async function getReliabilityStatus() {
     const permission = supported ? Notification.permission : 'unsupported';
     return { web: true, supported, permission, allGood: false };
   }
-  const [exactAlarms, batteryExempt] = await Promise.all([
+  const [notifications, exactAlarms, batteryExempt] = await Promise.all([
+    checkNotificationsAllowed(),
     checkExactAlarmsAllowed(),
     checkBatteryExempt()
   ]);
-  return { exactAlarms, batteryExempt, allGood: exactAlarms && batteryExempt };
+  return { notifications, exactAlarms, batteryExempt, allGood: notifications && exactAlarms && batteryExempt };
 }
 
 window.PenelopeNotifications = {
   scheduleDailyReminder,
   cancelDailyReminder,
   requestPermission,
+  requestNotificationAccess,
   getReliabilityStatus,
   requestExactAlarmsSetting,
   requestBatteryExemption,

@@ -133,6 +133,7 @@ const STRINGS = {
 
     'reminder.checking': 'Verifica dell\u2019affidabilità del promemoria in corso…',
     'reminder.allGood': 'Il promemoria sembra a posto — dovrebbe continuare a suonare anche con l\u2019app chiusa.',
+    'reminder.notificationsIssue': 'Le notifiche sono disattivate per questa app, quindi il promemoria non può comparire.',
     'reminder.exactAlarmsIssue': 'Le sveglie esatte sono disattivate per questa app, quindi il promemoria potrebbe slittare o saltare.',
     'reminder.batteryIssue': 'L\u2019ottimizzazione della batteria potrebbe interrompere il promemoria in background su questo telefono.',
     'reminder.fixBtn': 'Correggi',
@@ -240,6 +241,7 @@ const STRINGS = {
 
     'reminder.checking': 'Checking reminder reliability…',
     'reminder.allGood': 'Reminder looks good — should keep firing even with the app closed.',
+    'reminder.notificationsIssue': "Notifications are off for this app, so the reminder can't show.",
     'reminder.exactAlarmsIssue': 'Exact alarms are off for this app, so the reminder may drift or get dropped.',
     'reminder.batteryIssue': 'Battery optimization may kill the reminder in the background on this phone.',
     'reminder.fixBtn': 'Fix',

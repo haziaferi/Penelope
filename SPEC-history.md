@@ -106,6 +106,7 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R42 · changed · PWA on GitHub Pages at haziaferi.github.io/Penelope, deployed by pages.yml on each release tag · owner
 - 2026-12-11 · R42 · changed · PWA deploy moved into release.yml, run only after the signed APK release succeeds · builder
 - 2026-12-11 · R51 · changed · PWA job added after Release; six jobs · builder
+- 2026-12-11 · R07 · changed · evidence: adaptive icon draws the vector ensō at 0.95 to fit the safe zone; monochrome layer added · builder
 - 2026-12-11 · R11 · changed · reminder.enabled and reminder.time repaired on load; a backup could inject markup through time · builder
 - 2026-12-11 · R37 · changed · restore and language switch re-arm or cancel the alarm · builder
 - 2026-12-11 · R05 · changed · evidence: Support tap target widened to about 48 px, pill unchanged; sheets role dialog without aria-modal · builder

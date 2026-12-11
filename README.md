@@ -306,7 +306,9 @@ this was a naming and package-identity change only, not a design change.
   devices see the same icon, not a stale default. The script that generated them is not
   in this repository. `www/icons/` (PWA manifest + Home Screen icons) are rendered from
   this exact same path data on a flat `--color-bg` square, so the installed-PWA icon and
-  the APK launcher icon are the same mark, not two different logos.
+  the APK launcher icon are the same mark, not two different logos. The adaptive icon
+  (API 26+) draws this vector directly, and its `<monochrome>` layer,
+  `drawable/ic_launcher_monochrome.xml`, carries the same path for Android 13+ themed icons.
 - **This time, the identity actually changed underneath too**: `applicationId`/`appId` is
   now `com.hazia.penelope` (was `com.personal.marginalia`), and the local storage key is
   `penelope_state_v1` (was `marginalia_state_v1`). When this app was renamed

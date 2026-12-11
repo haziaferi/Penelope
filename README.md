@@ -288,12 +288,15 @@ this was a naming and package-identity change only, not a design change.
   (raw clay → fired terracotta) rather than a flat lightness ramp, so all four stay
   legible at 8px dot size instead of collapsing into each other.
 - **Type**: [Fraunces](https://github.com/undercasetype/Fraunces) (SIL OFL, vendored at
-  `www/fonts/Fraunces-Variable.ttf`, ~360KB — the one deliberate asset-weight trade-off
+  `www/fonts/Fraunces-Variable.woff2`, ~195KB, converted losslessly from the upstream TTF — the one deliberate asset-weight trade-off
   in an otherwise tiny offline app), specifically for its `WONK` variable axis, which
   turns on the font's intentionally-irregular alternate letterforms. The previous serif
   stack (`Iowan Old Style` etc.) was never actually available on Android and always
   silently fell back to the system default; this one is bundled so it actually renders
-  as designed.
+  as designed. To update it, take upstream's `Fraunces-Variable.ttf` and run
+  `python -m fontTools.ttLib.woff2 compress -o Fraunces-Variable.woff2 Fraunces-Variable.ttf`
+  (fontTools with brotli; from the TTF of 2026-12-11 this reproduces the vendored file
+  byte for byte), then raise `CACHE_VERSION` in `www/sw.js`.
 - **Shape**: irregular, fixed per-component border-radius presets (`--radius-card`,
   `--radius-card-alt`, …) instead of one uniform radius — alternating between two presets
   on cards so the asymmetry reads as a considered rhythm, not a mistake.

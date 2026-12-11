@@ -1,7 +1,8 @@
 @font-face {
   font-family: 'Fraunces';
-  src: url('../fonts/Fraunces-Variable.ttf') format('truetype-variations'),
-       url('../fonts/Fraunces-Variable.ttf') format('truetype');
+  /* SPEC:R07 WOFF2 of the upstream TTF: same tables and glyphs, without the DSIG signature. */
+  src: url('../fonts/Fraunces-Variable.woff2') format('woff2-variations'),
+       url('../fonts/Fraunces-Variable.woff2') format('woff2');
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;

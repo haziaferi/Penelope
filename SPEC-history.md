@@ -123,3 +123,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R33 · changed · evidence: clear-search button named in both languages · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v13 · builder
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v14 · builder
+- 2026-12-11 · R07 · changed · font vendored as WOFF2 (195 KB) in place of the 360 KB TTF · owner
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v15 · builder

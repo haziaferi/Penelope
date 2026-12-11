@@ -84,6 +84,8 @@ function penelopeCases(sources, assert) {
       assert.equal(s.settings.fontScale, 1);
       assert.ok(Array.isArray(s.history));
       assert.deepEqual(s.settings.unitsDisabled.B, [1, 2, 3, 4, 5, 6, 7]);
+      const h = E.migrateState({ history: [null, 3, 'x', { date: '2026-12-01', type: 'deep', track: 'A', id: 'a1' }] }).history;
+      assert.deepEqual(h, [{ date: '2026-12-01', type: 'deep', track: 'A', id: 'a1' }]);
       assert.ok(Array.isArray(s.deepDone.A));
     }],
 

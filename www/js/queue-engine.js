@@ -192,6 +192,8 @@ function migrateState(state) {
     if (!Array.isArray(state.lightRecents[cat])) state.lightRecents[cat] = [];
   });
   if (!Array.isArray(state.history)) state.history = [];
+  // Undo reads h.date of every entry; mergeStates() already skips non-objects the same way.
+  state.history = state.history.filter(h => h && typeof h === 'object');
   // SPEC:R11 Replace keeps a backup's session when it is dated today (R29), and every screen
   // reads it without checks: a session without a session's shape is dropped, and
   // getTodaysSession() builds a new one, instead of Today and Settings failing to render.

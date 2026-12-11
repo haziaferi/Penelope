@@ -140,13 +140,13 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Why:** The same as R03: what never leaves the phone cannot leak.
 
-**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission, and no Capacitor plugin manifest in `node_modules/@capacitor/` adds one; checked 2026-12-10. On Android 12 and later `allowBackup="false"` does not stop device-to-device transfer, so `res/xml/data_extraction_rules.xml` excludes every domain from cloud backup and transfer (added 2026-12-10, after lint's `DataExtractionRules` warning). `ci.yml` fails when the merged debug manifest requests `INTERNET` or lacks `dataExtractionRules`. Not checked: a transfer to a new phone.
+**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission, and no Capacitor plugin manifest in `node_modules/@capacitor/` adds one; checked 2026-12-10. On Android 12 and later `allowBackup="false"` does not stop device-to-device transfer, so `res/xml/data_extraction_rules.xml` excludes every domain from cloud backup and transfer (added 2026-12-10, after lint's `DataExtractionRules` warning). `ci.yml` fails when the merged debug manifest requests `INTERNET` or lacks `dataExtractionRules`. Since 2026-12-11 a Content-Security-Policy in `index.html` lets the page load and contact only its own origin: scripts `'self'`, inline style attributes allowed (app.js writes them), `img-src` adds `data:` for the paper grain. Checked in the PWA that day: every tab, both sheets, the Sapere search and its cross-links, a language switch and a reload served by the service worker raised no violation, and an injected inline script and an image from another host were both blocked. Capacitor 7 injects its bridge at document start where the WebView supports `DOCUMENT_START_SCRIPT` (`Bridge.java`), which the policy does not touch; on an older WebView it inserts an inline `<script>` instead (`JSInjector.java`), which `script-src 'self'` blocks, and the app would then run as the web build. Not checked: a transfer to a new phone; the policy on a device.
 
 **Acceptance:** The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
 
 **Not:** Web Push for the PWA reminder: it would route through an external server.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### O-R05 · Support always reachable
 
@@ -733,7 +733,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v12` |
+| `CACHE_VERSION` | `penelope-v13` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 

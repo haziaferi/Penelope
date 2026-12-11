@@ -116,4 +116,10 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R37 · kind · I → D · owner
 - 2026-12-11 · R37 · changed · launch, restore and language switch only check notification permission; Settings reports a refusal with a Fix · owner
 - 2026-12-11 · R57 · added · Back closes the top sheet, then returns to Today, then exits · owner
+- 2026-12-11 · R35 · changed · system font size no longer multiplies the app's step (textZoom 100); subtitle names the nav's 150% · owner
+- 2026-12-11 · R07 · changed · Icon row names ic_launcher_monochrome.xml · owner
+- 2026-12-11 · R58 · added · pressed feedback on tappable controls · owner
+- 2026-12-11 · R59 · added · confirmed prompt shows a Scritto status, not a disabled button · owner
+- 2026-12-11 · R33 · changed · evidence: clear-search button named in both languages · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v13 · builder
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v14 · builder

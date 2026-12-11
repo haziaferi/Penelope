@@ -99,3 +99,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R16 · kind · Q → D: README Sources names Track B's two books; no other track, no in-app credits · owner
 - 2026-12-11 · R14 · changed · the one Linehan quotation in the glossaries reworded by the owner · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v9 · builder
+- 2026-12-11 · R41 · changed · sheet says "this device"; Merge names the today exception · owner
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v10 · builder

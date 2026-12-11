@@ -88,6 +88,10 @@ function getDefaultState() {
 // Anyone who already passed Track C's old gate keeps that recorded so they don't see it
 // a second time — every other track's gate is new, so it's correct for it to show up
 // once for existing users too, not just new ones.
+function isValidReminderTime(time) {
+  return typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+}
+
 function migrateState(state) {
   if (!state.trackOnboardingSeen || typeof state.trackOnboardingSeen !== 'object') {
     const alreadySawC = state.trackCOnboardingSeen === true;
@@ -171,6 +175,10 @@ function migrateState(state) {
   if (!state.settings.reminder || typeof state.settings.reminder !== 'object') {
     state.settings.reminder = { enabled: false, time: '20:00' };
   }
+  // SPEC:R11 a backup file is outside input: reminder.time ends up in Settings' markup and
+  // in the native alarm's hour and minute, so anything but a 24-hour HH:MM falls back too.
+  if (typeof state.settings.reminder.enabled !== 'boolean') state.settings.reminder.enabled = false;
+  if (!isValidReminderTime(state.settings.reminder.time)) state.settings.reminder.time = '20:00';
   // fontScale did not exist before the text-size setting shipped, and a hand-edited or
   // otherwise corrupted backup could carry a value outside FONT_SCALE_STEPS (e.g. a
   // stray float, or something below the 100% floor) — either way, falling back to 1
@@ -496,6 +504,7 @@ window.PenelopeEngine = {
   initEngine,
   getDefaultState,
   migrateState,
+  isValidReminderTime,
   getTodaysSession,
   confirmDeep,
   unconfirmDeep,

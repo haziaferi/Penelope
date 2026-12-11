@@ -87,6 +87,17 @@ function penelopeCases(sources, assert) {
       assert.ok(Array.isArray(s.deepDone.A));
     }],
 
+    ['SPEC:R11 a reminder from a damaged backup falls back to off at 20:00, a valid one is kept', () => {
+      const E = fresh().PenelopeEngine;
+      const bad = E.migrateState({ settings: { reminder: { enabled: 'yes', time: '"><img src=x onerror=alert(1)>' } } });
+      assert.deepEqual(bad.settings.reminder, { enabled: false, time: '20:00' });
+      for (const time of [7, '7:30', '24:00', '12:60', '12:30:00', '']) {
+        assert.equal(E.migrateState({ settings: { reminder: { enabled: true, time } } }).settings.reminder.time, '20:00', JSON.stringify(time));
+      }
+      const good = E.migrateState({ settings: { reminder: { enabled: true, time: '07:30' } } });
+      assert.deepEqual(good.settings.reminder, { enabled: true, time: '07:30' });
+    }],
+
     ['SPEC:R19 the deep prompt comes from the first enabled, unfinished track in order 0, A, B, C, D', () => {
       const E = fresh().PenelopeEngine;
       const s = E.getDefaultState();

@@ -994,7 +994,7 @@ function renderSettings() {
     </div>
     <div class="row-flex" style="margin-top:var(--space-xs);">
       <label for="reminderTime" style="font-size: calc(var(--font-scale) * 14px);">${t('settings.timeLabel')}</label>
-      <input type="time" id="reminderTime" value="${STATE.settings.reminder.time}" />
+      <input type="time" id="reminderTime" />
     </div>
     <div id="reminderReliability" style="margin-top:var(--space-sm);"></div>
   `;
@@ -1008,7 +1008,11 @@ function renderSettings() {
     }
     renderReminderReliability();
   });
+  // Set as a property, not written into the markup above: the value comes from saved state.
+  reminderCard.querySelector('#reminderTime').value = STATE.settings.reminder.time;
   reminderCard.querySelector('#reminderTime').addEventListener('change', async (e) => {
+    // A cleared field gives '', which would schedule the alarm at NaN:NaN.
+    if (!window.PenelopeEngine.isValidReminderTime(e.target.value)) return;
     STATE.settings.reminder.time = e.target.value;
     await persist();
     if (STATE.settings.reminder.enabled) {
@@ -1159,6 +1163,13 @@ async function switchLanguage(newLang) {
   renderProgress();
   renderSapere();
   renderSettings();
+  // SPEC:R37 a restored backup may turn the reminder off or move it, and the notification
+  // text follows the language: re-arm the alarm when it is on, cancel it when it is off.
+  const reminder = STATE.settings.reminder;
+  const sync = reminder.enabled
+    ? window.PenelopeNotifications.scheduleDailyReminder(reminder.time, lang())
+    : window.PenelopeNotifications.cancelDailyReminder();
+  sync.catch(err => console.warn('reminder sync failed', err));
 }
 
 document.addEventListener('DOMContentLoaded', boot);

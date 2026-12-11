@@ -240,11 +240,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### I-R11 · State repair on load
 
-**Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`.
+**Rule:** Every loaded or restored state passes through `migrateState()`, which converts older shapes and replaces any missing or malformed field with its default, so a damaged state never crashes the app. A `fontScale` that is not a text size step becomes `1`; a `reminder.enabled` that is not a boolean becomes `false`, and a `reminder.time` that is not a 24-hour `HH:MM` becomes `20:00`.
 
-**Evidence:** `migrateState()` in `queue-engine.js:81`; checked 2026-12-10.
+**Evidence:** `migrateState()` in `queue-engine.js`; checked 2026-12-10. The reminder checks were added 2026-12-11 after the pre-release Android audit: a backup could carry markup in `reminder.time`, which Settings wrote into its HTML, so it ran on every visit to Settings. Settings now sets the field's value as a property. The case "a reminder from a damaged backup falls back to off at 20:00" in `tests/penelope-cases.js` covers it.
 
-**Since:** 2026-12-10 · builder · own words
+**Since:** 2026-12-11 · builder · own words
 
 ## 4. Content
 
@@ -583,11 +583,11 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### I-R37 · Reminder reliability on Android
 
-**Rule:** Every launch reschedules the reminder when it is on. While it is on, Settings checks the exact-alarm permission and battery-optimisation exemption, offers a fix for each that is missing, and checks again when the app returns to the foreground.
+**Rule:** Every launch reschedules the reminder when it is on. A restore and a language switch reschedule it when it is on and cancel it when it is off. While it is on, Settings checks the exact-alarm permission and battery-optimisation exemption, offers a fix for each that is missing, and checks again when the app returns to the foreground.
 
-**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `PowerPlugin.java`; checked 2026-12-10.
+**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `PowerPlugin.java`; checked 2026-12-10. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Not checked: on a device.
 
-**Since:** 2026-12-10 · builder · own words
+**Since:** 2026-12-11 · builder · own words
 
 ### I-R38 · Reminder on the web
 

@@ -53,7 +53,8 @@ async function boot() {
   // between sessions. Re-scheduling here is cheap and idempotent (it cancels + re-sets),
   // so every launch is a free chance to heal a reminder that quietly stopped firing.
   if (STATE.settings.reminder.enabled) {
-    window.PenelopeNotifications.scheduleDailyReminder(STATE.settings.reminder.time, lang());
+    window.PenelopeNotifications.scheduleDailyReminder(STATE.settings.reminder.time, lang(), { ask: false })
+      .catch(err => console.warn('reminder re-arm failed', err));
   }
 
   // Web build only: a real background alarm isn't possible offline in a browser, so this
@@ -139,6 +140,18 @@ function wireLifecycle() {
   App.addListener('appStateChange', ({ isActive }) => {
     if (isActive) renderReminderReliability();
   });
+  // SPEC:R57 Back closes the topmost sheet first, then returns to Today from another tab,
+  // and leaves the app only from Today. With a listener present Capacitor no longer exits
+  // on its own, so the last step is explicit.
+  App.addListener('backButton', () => {
+    if (closeTopSheet()) return;
+    const active = document.querySelector('.screen.active');
+    if (active && active.id !== 'screen-today') {
+      showScreen('today');
+      return;
+    }
+    App.exitApp();
+  });
 }
 
 // ---------- Support (persistent, Italian resources) ----------
@@ -168,11 +181,17 @@ function openSheet(innerHtml) {
   return overlay;
 }
 
+// Closes the most recently opened sheet; false when none is open.
+function closeTopSheet() {
+  const sheets = document.querySelectorAll('.support-overlay');
+  if (!sheets.length) return false;
+  sheets[sheets.length - 1].remove();
+  return true;
+}
+
 // Escape (a hardware keyboard) closes the topmost sheet, as a tap outside it does.
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  const sheets = document.querySelectorAll('.support-overlay');
-  if (sheets.length) sheets[sheets.length - 1].remove();
+  if (e.key === 'Escape') closeTopSheet();
 });
 
 // SPEC:R05 the Support button stays above every sheet, so it can be tapped while one is
@@ -272,9 +291,9 @@ function renderDeepCard(deepSlot) {
       <span class="unit-name">${renderInlineText(prompt.unit_name)}</span>
       <div class="row-flex tight">
         ${deepSlot.confirmed ? `<button class="btn btn-ghost" id="deep-undo-btn">${t('common.undo')}</button>` : ''}
-        <button class="btn ${deepSlot.confirmed ? 'btn-ghost' : 'btn-confirm'}" id="deep-confirm-btn" ${deepSlot.confirmed ? 'disabled' : ''}>
-          ${deepSlot.confirmed ? t('common.written') : t('common.markWritten')}
-        </button>
+        ${deepSlot.confirmed
+          ? `<span class="written-label">${t('common.written')}</span>`
+          : `<button class="btn btn-confirm" id="deep-confirm-btn">${t('common.markWritten')}</button>`}
       </div>
     </div>
   `;
@@ -335,9 +354,9 @@ function renderLightCard(slot, index) {
       <div class="row-flex tight">
         ${!slot.confirmed ? `<button class="btn btn-ghost" id="light-shuffle-${index}">${t('light.shuffle')}</button>` : ''}
         ${slot.confirmed ? `<button class="btn btn-ghost" id="light-undo-${index}">${t('common.undo')}</button>` : ''}
-        <button class="btn ${slot.confirmed ? 'btn-ghost' : 'btn-confirm'}" id="light-confirm-${index}" ${slot.confirmed ? 'disabled' : ''}>
-          ${slot.confirmed ? t('common.written') : t('common.markWritten')}
-        </button>
+        ${slot.confirmed
+          ? `<span class="written-label">${t('common.written')}</span>`
+          : `<button class="btn btn-confirm" id="light-confirm-${index}">${t('common.markWritten')}</button>`}
       </div>
     </div>
   `;
@@ -727,6 +746,14 @@ async function renderReminderReliability() {
   }
 
   const issues = [];
+  if (!status.notifications) {
+    issues.push(`
+      <div class="row-flex-between" style="margin-top:var(--space-2xs);">
+        <span style="font-size: calc(var(--font-scale) * 12.5px); color:var(--color-text-muted);">${t('reminder.notificationsIssue')}</span>
+        <button class="btn btn-ghost" id="fixNotifications" style="white-space:nowrap;">${t('reminder.fixBtn')}</button>
+      </div>
+    `);
+  }
   if (!status.exactAlarms) {
     issues.push(`
       <div class="row-flex-between" style="margin-top:var(--space-2xs);">
@@ -746,6 +773,16 @@ async function renderReminderReliability() {
 
   box.innerHTML = issues.join('');
 
+  const notifBtn = box.querySelector('#fixNotifications');
+  if (notifBtn) {
+    notifBtn.addEventListener('click', async () => {
+      // A granted dialog answers here; a trip to the system settings is re-checked on resume.
+      if (await window.PenelopeNotifications.requestNotificationAccess()) {
+        await window.PenelopeNotifications.scheduleDailyReminder(STATE.settings.reminder.time, lang(), { ask: false });
+        renderReminderReliability();
+      }
+    });
+  }
   const exactBtn = box.querySelector('#fixExactAlarms');
   if (exactBtn) {
     exactBtn.addEventListener('click', async () => {
@@ -1012,11 +1049,11 @@ function renderSettings() {
   reminderCard.querySelector('#reminderToggle').addEventListener('change', async (e) => {
     STATE.settings.reminder.enabled = e.target.checked;
     await persist();
-    if (e.target.checked) {
-      window.PenelopeNotifications.scheduleDailyReminder(STATE.settings.reminder.time, lang());
-    } else {
-      window.PenelopeNotifications.cancelDailyReminder();
-    }
+    // Awaited, so the status below is checked after the permission dialog is answered.
+    const sync = e.target.checked
+      ? window.PenelopeNotifications.scheduleDailyReminder(STATE.settings.reminder.time, lang())
+      : window.PenelopeNotifications.cancelDailyReminder();
+    await sync.catch(err => console.warn('reminder sync failed', err));
     renderReminderReliability();
   });
   // Set as a property, not written into the markup above: the value comes from saved state.
@@ -1178,7 +1215,7 @@ async function switchLanguage(newLang) {
   // text follows the language: re-arm the alarm when it is on, cancel it when it is off.
   const reminder = STATE.settings.reminder;
   const sync = reminder.enabled
-    ? window.PenelopeNotifications.scheduleDailyReminder(reminder.time, lang())
+    ? window.PenelopeNotifications.scheduleDailyReminder(reminder.time, lang(), { ask: false })
     : window.PenelopeNotifications.cancelDailyReminder();
   sync.catch(err => console.warn('reminder sync failed', err));
 }

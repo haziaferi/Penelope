@@ -14,6 +14,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R02 | Users | 1. Purpose and jobs |
 | O-R03 | Writing is never stored | 2. Principles |
 | O-R04 | Nothing leaves the device | 2. Principles |
+| D-R61 | Content-Security-Policy | 2. Principles |
 | O-R05 | Support always reachable | 2. Principles |
 | D-R06 | Layout stays within the principles | 2. Principles |
 | D-R07 | Visual identity | 2. Principles |
@@ -143,11 +144,34 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Why:** The same as R03: what never leaves the phone cannot leak.
 
-**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission, and no Capacitor plugin manifest in `node_modules/@capacitor/` adds one; checked 2026-12-10. On Android 12 and later `allowBackup="false"` does not stop device-to-device transfer, so `res/xml/data_extraction_rules.xml` excludes every domain from cloud backup and transfer (added 2026-12-10, after lint's `DataExtractionRules` warning). `ci.yml` fails when the merged debug manifest requests `INTERNET` or lacks `dataExtractionRules`. Since 2026-12-11 a Content-Security-Policy in `index.html` lets the page load and contact only its own origin: scripts `'self'`, inline style attributes allowed (app.js writes them), `img-src` adds `data:` for the paper grain. Checked in the PWA that day: every tab, both sheets, the Sapere search and its cross-links, a language switch, a reload served by the service worker and a restore (the Merge/Replace sheet, then Merge) raised no violation, and an injected inline script and an image from another host were both blocked. The web build's backup export saves through a `blob:` link with `download`, which no CSP directive governs; it was not run, to keep a file out of the downloads folder. Capacitor 7 injects its bridge at document start where the WebView supports `DOCUMENT_START_SCRIPT` (`Bridge.java`), which the policy does not touch; on an older WebView it inserts an inline `<script>` instead (`JSInjector.java`), which `script-src 'self'` blocks, and the app would then run as the web build. Not checked: a transfer to a new phone; the policy on a device.
+**Evidence:** `AndroidManifest.xml` requests no `INTERNET` permission, and no Capacitor plugin manifest in `node_modules/@capacitor/` adds one; checked 2026-12-10. On Android 12 and later `allowBackup="false"` does not stop device-to-device transfer, so `res/xml/data_extraction_rules.xml` excludes every domain from cloud backup and transfer (added 2026-12-10, after lint's `DataExtractionRules` warning). `ci.yml` fails when the merged debug manifest requests `INTERNET` or lacks `dataExtractionRules`. Not checked: a transfer to a new phone.
 
 **Acceptance:** The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
 
 **Not:** Web Push for the PWA reminder: it would route through an external server.
+
+**Since:** 2026-12-10 · owner · agreed rewording
+
+### D-R61 · Content-Security-Policy
+
+**Rule:** `index.html` carries a Content-Security-Policy that lets the page load and contact only its own origin. Scripts load only from the app's own files; inline style attributes are allowed.
+
+**Why:** It enforces R04 inside the page: a script added by mistake, or markup injected through content, cannot load from or send to another host.
+
+**Values:**
+
+| Directive | Value |
+|---|---|
+| `default-src`, `script-src`, `font-src`, `connect-src`, `manifest-src`, `worker-src`, `base-uri` | `'self'` |
+| `style-src` | `'self' 'unsafe-inline'`: `app.js` writes inline style attributes |
+| `img-src` | `'self' data:`: the paper grain in `style.css` |
+| `object-src`, `form-action` | `'none'` |
+
+**Evidence:** The `<meta http-equiv>` tag at the top of `index.html`, the app's only page. A search of `www/` on 2026-12-11 found no inline `<script>`, inline event handler, `javascript:` URL, `eval`, `new Function`, string timer or `<form>`, and every fetch and image URL relative; `capacitor.config.json` does not enable `CapacitorHttp`. Checked in the PWA on 2026-12-11: every tab, both sheets, the Sapere search and its cross-links, a language switch, a reload served by the service worker and a restore (the Merge/Replace sheet, then Merge) raised no violation, and an injected inline script and an image from another host were both blocked. The web build's backup export, run on 2026-12-11 with the link's click stubbed, built the backup and its `blob:` link with `download` and raised no violation; the download itself, which no CSP directive governs, was not run, to keep a file out of the downloads folder. Capacitor 7 injects its bridge at document start where the WebView supports `DOCUMENT_START_SCRIPT` (`Bridge.java`), which the policy does not touch; on an older WebView it inserts an inline `<script>` instead (`JSInjector.java`), which `script-src 'self'` blocks, and the app would then run as the web build. Not checked: a transfer to a new phone; the policy on a device.
+
+**Acceptance:** In the PWA every screen, both sheets, a restore and a backup export raise no `securitypolicyviolation` event; on an Android device the app opens with its saved progress, the reminder fires, and logcat shows no Content-Security-Policy error.
+
+**Not:** `'unsafe-inline'` for scripts: an injected script would run. A response header instead of the tag: the Capacitor build is served by its local server, where the app sets no headers, so only the tag reaches both builds.
 
 **Since:** 2026-12-11 · owner · agreed rewording
 
@@ -951,6 +975,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 - R01 · Jobs and how often: Each job can be completed on the Android build and on the PWA, starting from a fresh install.
 - R03 · Writing is never stored: No text input in the app accepts prompt responses; the backup file holds no free text written by the user.
 - R04 · Nothing leaves the device: The merged manifest of a release build has no `INTERNET` permission, and the PWA, once cached, makes no request other than to its own origin.
+- R61 · Content-Security-Policy: In the PWA every screen, both sheets, a restore and a backup export raise no `securitypolicyviolation` event; on an Android device the app opens with its saved progress, the reminder fires, and logcat shows no Content-Security-Policy error.
 - R05 · Support always reachable: On each of the four tabs, with each sheet open, and at text size 200% on a 360 dp wide screen, the Support button is fully visible and opens the Support sheet with one tap.
 - R07 · Visual identity: The design audit finds every colour in `style.css` within the clay family except `--color-support`, and every text pair at or above 4.5:1.
 - R58 · Pressed feedback: Holding each control in the table shows its fill; `prefers-reduced-motion` changes nothing, because nothing moves.

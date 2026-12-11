@@ -125,5 +125,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v14 · builder
 - 2026-12-11 · R07 · changed · font vendored as WOFF2 (195 KB) in place of the 360 KB TTF · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v15 · builder
-- 2026-12-11 · R04 · changed · evidence: Content-Security-Policy in index.html limits the page to its own origin · owner
+- 2026-12-11 · R61 · added · Content-Security-Policy in index.html limits the page to its own origin · owner
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v16 · builder

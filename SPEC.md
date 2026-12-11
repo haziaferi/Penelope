@@ -647,7 +647,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 ### D-R41 · Restore: merge or replace
 
-**Rule:** Restore first lets the user pick a file; a valid backup then opens a sheet offering Merge, Replace and Cancel, in that order, and nothing changes until one is tapped. Replace swaps the whole state for the file's. Merge combines them as the rows below say.
+**Rule:** Restore first lets the user pick a file; a valid backup then opens a sheet offering Merge, Replace and Cancel, in that order, and nothing changes until one is tapped. Replace swaps the whole state for the file's; Merge combines them as the rows below say. The sheet's descriptions say both act on "this device", since the sheet also runs in the PWA, and Merge's names the one way today's prompts can change.
 
 **Values:**
 
@@ -655,18 +655,18 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 |---|---|
 | `deepDone` | union per track |
 | `history` | union, duplicates of the same date, type and id dropped, sorted by date |
-| `lightRecents` | the phone's |
+| `lightRecents` | the device's |
 | `trackOnboardingSeen` | seen if seen on either side |
-| `settings` | the phone's |
-| `today` | the phone's; an unconfirmed deep prompt the file already completed moves on to the next |
+| `settings` | the device's |
+| `today` | the device's; an unconfirmed deep prompt the file already completed moves on to the next |
 
-**Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. The same cases pass under `node --test` in CI (R51). Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin).
+**Evidence:** `mergeStates()` in `queue-engine.js`; `openRestoreChoiceSheet()` in `app.js`, which replaced `window.confirm()`; strings `restore.*` and `common.cancel` in `strings.js`. Checked 2026-12-10: the R41 cases in `tests/penelope-cases.js` pass, run in the browser, and fail against the engine without `mergeStates`; in the PWA at 360 × 780, Cancel left the state unchanged, Merge kept language and text size and saved the combined progress, merging the same file twice added nothing, and Replace brought the file's language and text size. The same cases pass under `node --test` in CI (R51). Not checked: the file picker on Android (the unit tests drive `importState()` through a stand-in plugin). The wording of `restore.mergeDesc` and `restore.replaceDesc` in both languages was agreed by the owner on 2026-12-11.
 
 **Acceptance:** The R41 cases in `tests/penelope-cases.js` pass under `node --test "tests/*.test.js"`.
 
-**Not:** A native confirmation dialog: it blocks the Support button (R05).
+**Not:** A native confirmation dialog: it blocks the Support button (R05). A hint on Replace to export a backup first: the owner kept the description to what Replace does.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ## 13. Platform and build
 
@@ -727,7 +727,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v9` |
+| `CACHE_VERSION` | `penelope-v10` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 

@@ -133,7 +133,10 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v16 · builder
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v18 (main reached v17 with #14) · builder
 - 2026-12-11 · R52 · changed · the device walk also checks R61: no Content-Security-Policy error in logcat · owner
-- 2026-12-12 · R37 · changed · evidence: a resume re-arms a missing reminder when notifications are allowed, so a grant made outside the app takes effect on return · builder
+- 2026-12-12 · R37 · changed · evidence: exact-alarm check reads exact_alarm, so allowed exact alarms are no longer flagged · builder
 - 2026-12-12 · R52 · changed · evidence: 23 unit cases, R37 case added · builder
-- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v20 (PR #16 holds v19, unmerged) · builder
+- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v19 (main reached v18 with #13) · builder
+- 2026-12-12 · R37 · changed · evidence: a resume re-arms a missing reminder when notifications are allowed, so a grant made outside the app takes effect on return · builder
+- 2026-12-12 · R52 · changed · evidence: 24 unit cases, second R37 case (resume re-arm) added · builder
+- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v20 (main reached v19 with #16) · builder
 - 2026-12-12 · R37 · changed · evidence: resume re-arm checked on a OnePlus 9 Pro with the a3bb32b debug APK · builder

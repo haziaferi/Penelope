@@ -130,11 +130,13 @@ async function checkAndNudgeIfDue(state, todayFullyDone) {
 // repeat keeps firing after the app hasn't been opened in a while, which is the actual
 // complaint this file is meant to prevent.
 
+// SPEC:R37 the plugin resolves to { exact_alarm: 'granted' | 'denied' | ... }; reading any
+// other key made this always false, so Settings flagged exact alarms even when allowed.
 async function checkExactAlarmsAllowed() {
   if (!LocalNotifications || !LocalNotifications.checkExactNotificationSetting) return true;
   try {
     const res = await LocalNotifications.checkExactNotificationSetting();
-    return res.value === 'granted';
+    return res.exact_alarm === 'granted';
   } catch (e) {
     return true; // older Android / plugin without this API — nothing to flag
   }

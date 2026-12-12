@@ -288,6 +288,24 @@ function penelopeCases(sources, assert) {
       assert.equal(result.error, 'backup.error.readFailed');
     }],
 
+    ['SPEC:R37 exact alarms are flagged only when the plugin reports exact_alarm not granted', async () => {
+      const capacitorWith = (exactSetting) => ({ Plugins: {
+        LocalNotifications: Object.assign({ checkPermissions: async () => ({ display: 'granted' }) }, exactSetting),
+        Power: { isIgnoringBatteryOptimizations: async () => ({ ignoring: true }) }
+      } });
+      const statusFor = (exactSetting) =>
+        loadPenelope(sources, { capacitor: capacitorWith(exactSetting) }).PenelopeNotifications.getReliabilityStatus();
+      const granted = await statusFor({ checkExactNotificationSetting: async () => ({ exact_alarm: 'granted' }) });
+      assert.equal(granted.exactAlarms, true);
+      assert.equal(granted.allGood, true);
+      const denied = await statusFor({ checkExactNotificationSetting: async () => ({ exact_alarm: 'denied' }) });
+      assert.equal(denied.exactAlarms, false);
+      assert.equal(denied.allGood, false);
+      assert.equal((await statusFor({})).exactAlarms, true, 'plugin without the method');
+      const throws = await statusFor({ checkExactNotificationSetting: async () => { throw new Error('unsupported'); } });
+      assert.equal(throws.exactAlarms, true, 'method that throws');
+    }],
+
     ['SPEC:R18 gender-neutral asterisks render literally, and bold around them still renders', () => {
       const M = loadPenelope(sources).PenelopeMarkdown;
       const plain = M.mdInline('Lavoro sul* bambin* interiori');

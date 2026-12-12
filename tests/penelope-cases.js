@@ -11,7 +11,7 @@ function loadPenelope(sources, opts) {
     Capacitor: options.capacitor || undefined
   };
   const nav = { languages: options.languages || ['it-IT'], language: (options.languages || ['it-IT'])[0] || '' };
-  for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js']) {
+  for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js', 'notifications.js']) {
     // eslint-disable-next-line no-new-func
     new Function('window', 'navigator', 'document', sources[name])(win, nav, undefined);
   }
@@ -286,6 +286,24 @@ function penelopeCases(sources, assert) {
       const X = loadPenelope(sources, { capacitor }).PenelopeExportImport;
       const result = await X.importState('en');
       assert.equal(result.error, 'backup.error.readFailed');
+    }],
+
+    ['SPEC:R37 exact alarms are flagged only when the plugin reports exact_alarm not granted', async () => {
+      const capacitorWith = (exactSetting) => ({ Plugins: {
+        LocalNotifications: Object.assign({ checkPermissions: async () => ({ display: 'granted' }) }, exactSetting),
+        Power: { isIgnoringBatteryOptimizations: async () => ({ ignoring: true }) }
+      } });
+      const statusFor = (exactSetting) =>
+        loadPenelope(sources, { capacitor: capacitorWith(exactSetting) }).PenelopeNotifications.getReliabilityStatus();
+      const granted = await statusFor({ checkExactNotificationSetting: async () => ({ exact_alarm: 'granted' }) });
+      assert.equal(granted.exactAlarms, true);
+      assert.equal(granted.allGood, true);
+      const denied = await statusFor({ checkExactNotificationSetting: async () => ({ exact_alarm: 'denied' }) });
+      assert.equal(denied.exactAlarms, false);
+      assert.equal(denied.allGood, false);
+      assert.equal((await statusFor({})).exactAlarms, true, 'plugin without the method');
+      const throws = await statusFor({ checkExactNotificationSetting: async () => { throw new Error('unsupported'); } });
+      assert.equal(throws.exactAlarms, true, 'method that throws');
     }],
 
     ['SPEC:R18 gender-neutral asterisks render literally, and bold around them still renders', () => {

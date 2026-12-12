@@ -141,3 +141,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v20 (main reached v19 with #16) · builder
 - 2026-12-12 · R37 · changed · evidence: resume re-arm checked on a OnePlus 9 Pro with the a3bb32b debug APK · builder
 - 2026-12-12 · R37 · changed · rule restated as a table of moments, return to the app added; Acceptance adds the alarm without relaunch and a shown reminder kept · owner
+- 2026-12-12 · R37 · changed · phone restart row added; rule says scheduling does nothing while notifications are refused · owner

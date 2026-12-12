@@ -11,7 +11,7 @@ function loadPenelope(sources, opts) {
     Capacitor: options.capacitor || undefined
   };
   const nav = { languages: options.languages || ['it-IT'], language: (options.languages || ['it-IT'])[0] || '' };
-  for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js']) {
+  for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js', 'notifications.js']) {
     // eslint-disable-next-line no-new-func
     new Function('window', 'navigator', 'document', sources[name])(win, nav, undefined);
   }
@@ -296,6 +296,33 @@ function penelopeCases(sources, assert) {
       const bold = M.mdInline('**per tutt* noi** oggi');
       assert.equal((bold.match(/<strong>/g) || []).length, 1, bold);
       assert.ok(bold.includes('tutt*'), bold);
+    }],
+
+    ['SPEC:R37 coming back re-arms a missing reminder once notifications are allowed, and never asks', async () => {
+      const plugin = (display, pendingIds) => {
+        const calls = [];
+        const LocalNotifications = {
+          checkPermissions: async () => ({ display }),
+          requestPermissions: async () => { calls.push('request'); return { display }; },
+          getPending: async () => ({ notifications: pendingIds.map(id => ({ id })) }),
+          cancel: async () => { calls.push('cancel'); },
+          schedule: async (opts) => {
+            if (display !== 'granted') throw new Error('Notifications not enabled on this device');
+            calls.push('schedule ' + JSON.stringify(opts.notifications[0].schedule.on));
+          }
+        };
+        const N = loadPenelope(sources, { capacitor: { Plugins: { LocalNotifications } } }).PenelopeNotifications;
+        return { N, calls };
+      };
+      const refused = plugin('denied', []);
+      assert.equal(await refused.N.rearmIfMissing('21:05', 'en'), false);
+      assert.deepEqual(refused.calls, [], 'refused: nothing scheduled, nothing asked');
+      const granted = plugin('granted', []);
+      assert.equal(await granted.N.rearmIfMissing('21:05', 'en'), true);
+      assert.deepEqual(granted.calls, ['cancel', 'schedule {"hour":21,"minute":5}'], 'granted, no alarm: re-armed without asking');
+      const armed = plugin('granted', [1]);
+      assert.equal(await armed.N.rearmIfMissing('21:05', 'en'), false);
+      assert.deepEqual(armed.calls, [], 'granted, alarm pending: left alone');
     }]
   ];
 }

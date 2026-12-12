@@ -695,7 +695,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Exact alarms | `reminder.exactAlarmsIssue` | opens the exact-alarm setting |
 | Battery exemption | `reminder.batteryIssue` | asks for the exemption |
 
-**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `requestNotificationAccess()` in `notifications.js`, `openNotificationSettings()` in `PowerPlugin.java`. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Until 2026-12-11 every launch requested the permission while the reminder was on, and a refusal was not shown. Not checked: on a device.
+**Evidence:** `boot()` and `renderReminderReliability()` in `app.js`, `requestNotificationAccess()` in `notifications.js`, `openNotificationSettings()` in `PowerPlugin.java`. `switchLanguage()`, which a restore also runs, syncs the alarm since 2026-12-11; before that, a Replace with a backup whose reminder was off left the old alarm firing. Until 2026-12-11 every launch requested the permission while the reminder was on, and a refusal was not shown. Since 2026-12-12 the `appStateChange` handler in `wireLifecycle()` also calls `rearmIfMissing()` in `notifications.js` when the reminder is on: it schedules the reminder without asking when notifications are allowed and no reminder is pending. Before that, a resume only re-checked Settings; seen on 2026-12-12 on a OnePlus 9 Pro (Android 14): while notifications were refused the plugin rejected scheduling ("Notifications not enabled on this device"), and after a grant in the system settings Settings looked fine on return while `dumpsys alarm` held no Penelope alarm until the next launch. The case "coming back re-arms a missing reminder once notifications are allowed, and never asks" in `tests/penelope-cases.js` covers it. Not checked: on a device.
 
 **Acceptance:** On an Android 13 device with the reminder on and notifications refused, a launch shows no permission dialog, and Settings shows the notifications line with "Correggi"; after it is granted, the line is gone when the app is back in front.
 
@@ -843,7 +843,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v18` |
+| `CACHE_VERSION` | `penelope-v20` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -851,7 +851,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Not:** `cache.addAll()` on plain URLs: it may store the browser's HTTP-cached copy instead of the deployed file.
 
-**Since:** 2026-12-11 · builder · own words
+**Since:** 2026-12-12 · builder · own words
 
 ### D-R46 · Signing
 
@@ -951,7 +951,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 | Android audit | permissions, accessibility, hardening | R04, R35, R44 | before each release |
 | Device walk | every job of R01 on an Android phone and on the PWA; logcat shows no Content-Security-Policy error | R01, R05, R34, R35, R36, R61 | before each release |
 
-**Evidence:** `tests/penelope-cases.js` holds 20 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser; all 26 pass under `node --test` in CI on pull request 2 (26 pass, 0 fail).
+**Evidence:** `tests/penelope-cases.js` holds 23 unit cases (R11, R18, R19, R21, R22, R23, R24, R25, R27, R30, R34, R35, R37, R40, R41), each named with its `SPEC:Rnn`; `tests/engine.test.js` runs them under `node --test`, and a browser can run the same cases. `tests/versions.test.js` holds 6 cases for R47. CI runs `node --test "tests/*.test.js"`. Checked 2026-12-10: the first 19 cases pass in the browser; all 26 pass under `node --test` in CI on pull request 2 (26 pass, 0 fail). Checked 2026-12-12: all 23 cases pass in the browser.
 
 **Acceptance:** The unit test files cite the rule they check as `SPEC:Rnn`.
 

@@ -74,6 +74,20 @@ async function scheduleDailyReminder(timeString, lang, { ask = true } = {}) {
   });
 }
 
+// SPEC:R37 called when the app comes back to the foreground with the reminder on. While
+// notifications are refused the plugin rejects schedule(), so no alarm exists; a grant made
+// in the system settings would otherwise leave it missing until the next launch. Re-arms
+// only when notifications are allowed and no reminder is pending (cancel() would also clear
+// a reminder already showing), and never asks.
+async function rearmIfMissing(timeString, lang) {
+  if (IS_WEB_BUILD) return false;
+  if (!(await checkNotificationsAllowed())) return false;
+  const pending = await LocalNotifications.getPending();
+  if (pending.notifications.some(n => n.id === 1)) return false;
+  await scheduleDailyReminder(timeString, lang, { ask: false });
+  return true;
+}
+
 async function cancelDailyReminder() {
   if (IS_WEB_BUILD) return;
   await LocalNotifications.cancel({ notifications: [{ id: 1 }] });
@@ -191,6 +205,7 @@ async function getReliabilityStatus() {
 
 window.PenelopeNotifications = {
   scheduleDailyReminder,
+  rearmIfMissing,
   cancelDailyReminder,
   requestPermission,
   requestNotificationAccess,

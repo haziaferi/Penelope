@@ -138,7 +138,13 @@ function wireLifecycle() {
   const App = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.App : null;
   if (!App) return;
   App.addListener('appStateChange', ({ isActive }) => {
-    if (isActive) renderReminderReliability();
+    if (!isActive) return;
+    // SPEC:R37 a permission granted outside the app leaves no alarm behind until re-armed.
+    if (STATE.settings.reminder.enabled) {
+      window.PenelopeNotifications.rearmIfMissing(STATE.settings.reminder.time, lang())
+        .catch(err => console.warn('reminder re-arm on resume failed', err));
+    }
+    renderReminderReliability();
   });
   // SPEC:R57 Back closes the topmost sheet first, then returns to Today from another tab,
   // and leaves the app only from Today. With a listener present Capacitor no longer exits

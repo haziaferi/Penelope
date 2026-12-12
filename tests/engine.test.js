@@ -8,7 +8,7 @@ const { penelopeCases } = require('./penelope-cases.js');
 
 const jsDir = path.join(__dirname, '..', 'www', 'js');
 const sources = {};
-for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js']) {
+for (const name of ['queue-engine.js', 'export-import.js', 'markdown.js', 'notifications.js']) {
   sources[name] = fs.readFileSync(path.join(jsDir, name), 'utf8');
 }
 

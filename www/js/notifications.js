@@ -119,8 +119,10 @@ async function checkAndNudgeIfDue(state, todayFullyDone) {
 async function checkExactAlarmsAllowed() {
   if (!LocalNotifications || !LocalNotifications.checkExactNotificationSetting) return true;
   try {
+    // SPEC:R37 the plugin answers { exact_alarm: 'granted' | 'denied' | ... }; reading another
+    // field flagged exact alarms as off on every phone.
     const res = await LocalNotifications.checkExactNotificationSetting();
-    return res.value === 'granted';
+    return res.exact_alarm === 'granted';
   } catch (e) {
     return true; // older Android / plugin without this API — nothing to flag
   }

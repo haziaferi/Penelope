@@ -819,7 +819,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 | Setting | Value |
 |---|---|
-| `CACHE_VERSION` | `penelope-v17` |
+| `CACHE_VERSION` | `penelope-v19` |
 
 **Evidence:** `PRECACHE_URLS` and the `install` handler in `sw.js`. Checked 2026-12-10 in the PWA: after a version change the cache held the new `queue-engine.js` and both languages' `glossary.json` and `roadmap.md`. Before this, the install step stored a stale HTTP-cached `queue-engine.js` under the new version, and the glossary and roadmap files were not precached, so switching language offline could fail.
 
@@ -827,7 +827,7 @@ People working through a structured self-help practice (DBT skills, mindfulness,
 
 **Not:** `cache.addAll()` on plain URLs: it may store the browser's HTTP-cached copy instead of the deployed file.
 
-**Since:** 2026-12-11 · builder · own words
+**Since:** 2026-12-12 · builder · own words
 
 ### D-R46 · Signing
 

@@ -296,6 +296,23 @@ function penelopeCases(sources, assert) {
       const bold = M.mdInline('**per tutt* noi** oggi');
       assert.equal((bold.match(/<strong>/g) || []).length, 1, bold);
       assert.ok(bold.includes('tutt*'), bold);
+    }],
+
+    ['SPEC:R37 Settings flags exact alarms only when the plugin reports them not granted', async () => {
+      for (const setting of ['granted', 'denied']) {
+        const win = { Capacitor: { Plugins: {
+          LocalNotifications: {
+            checkPermissions: async () => ({ display: 'granted' }),
+            checkExactNotificationSetting: async () => ({ exact_alarm: setting })
+          },
+          Power: { isIgnoringBatteryOptimizations: async () => ({ ignoring: true }) }
+        } } };
+        // eslint-disable-next-line no-new-func
+        new Function('window', 'navigator', 'document', sources['notifications.js'])(win, {}, undefined);
+        const status = await win.PenelopeNotifications.getReliabilityStatus();
+        assert.equal(status.exactAlarms, setting === 'granted', setting);
+        assert.equal(status.allGood, setting === 'granted', setting);
+      }
     }]
   ];
 }

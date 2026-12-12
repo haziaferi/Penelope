@@ -133,3 +133,6 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v16 · builder
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v18 (main reached v17 with #14) · builder
 - 2026-12-11 · R52 · changed · the device walk also checks R61: no Content-Security-Policy error in logcat · owner
+- 2026-12-12 · R37 · changed · evidence: exact-alarm check reads exact_alarm, so allowed exact alarms are no longer flagged · builder
+- 2026-12-12 · R52 · changed · evidence: 23 unit cases, R37 case added · builder
+- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v19 (main reached v18 with #13) · builder

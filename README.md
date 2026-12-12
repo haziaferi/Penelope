@@ -234,8 +234,8 @@ manual step — see "Notifications not firing" below for what that covers.
 If the daily reminder shows up right after you toggle it on but stops appearing once
 you haven't opened the app in a while, this is almost never the app failing to schedule
 the notification — `LocalNotifications.schedule()` hands the alarm to Android's
-`AlarmManager`, which fires independently of whether the app process is alive. The two
-things that actually kill it:
+`AlarmManager`, which fires independently of whether the app process is alive. The three
+things that actually stop it:
 
 1. **OEM battery management.** Xiaomi, Samsung, OnePlus, Huawei and similar all ship a
    battery manager on top of stock Android that kills scheduled alarms for apps that
@@ -246,16 +246,26 @@ things that actually kill it:
 2. **Exact alarms toggled off.** Android's per-app "Alarms & reminders" permission can be
    off, or get silently revoked by the user later — when that happens the OS deletes any
    exact alarm the app had scheduled. Settings now checks
-   `LocalNotifications.checkExactNotificationSetting()` on every launch and after the
-   toggle changes, and offers a "Fix" button that opens the relevant system setting via
-   `changeExactNotificationSetting()`.
+   `LocalNotifications.checkExactNotificationSetting()` on every launch, on every return
+   to the app and after the toggle changes, and offers a "Fix" button that opens the
+   relevant system setting via `changeExactNotificationSetting()`.
+3. **Notifications refused.** While notification permission is refused, the plugin
+   rejects `schedule()` outright, so no alarm exists at all. Settings shows a "Fix" prompt
+   that asks again, or opens the app's notification settings once Android has stopped
+   showing the dialog. The app never asks on its own at launch or on a return.
 
-Both checks run automatically in Settings whenever the reminder is on, and `boot()` in
+All three checks run automatically in Settings whenever the reminder is on. `boot()` in
 `app.js` also re-issues `scheduleDailyReminder()` on every app launch as a cheap,
-idempotent safety net — so a reminder that got silently dropped between sessions repairs
-itself the next time the app is opened, without needing the user to re-toggle it.
+idempotent safety net, so a reminder that got silently dropped between sessions repairs
+itself the next time the app is opened, without needing the user to re-toggle it. On a
+return to the app, `rearmIfMissing()` in `notifications.js` schedules the reminder only
+when notifications are allowed and the plugin lists none pending, so a permission granted
+in the system settings takes effect right away. It doesn't re-issue on every return,
+because scheduling first clears a reminder already on screen. After a phone restart, the
+plugin's own boot receiver reschedules the saved reminder. SPEC.md rule R37 lists every
+moment the reminder is scheduled.
 
-If reminders are still unreliable after both checks pass, it's most likely a
+If reminders are still unreliable after all three checks pass, it's most likely a
 manufacturer-specific "auto-start manager" (common on Xiaomi/Oppo/Vivo) that sits outside
 the standard Android battery-optimization API entirely — there's no programmatic fix for
 that; the user has to allow auto-start for the app manually in that phone's own settings

@@ -50,9 +50,9 @@ async function requestPermission() {
 }
 
 // SPEC:R37 asking for notification permission is reserved for the user's own actions
-// (turning the reminder on, changing its time, the Fix button); launch, a restore and a
-// language switch pass ask: false, so a refusal is reported in Settings instead of asked
-// again on every launch.
+// (turning the reminder on, changing its time, the Fix button); a launch, a return to the
+// app, a restore and a language switch pass ask: false, so a refusal is reported in
+// Settings instead of asked again on every launch.
 async function scheduleDailyReminder(timeString, lang, { ask = true } = {}) {
   // On the web there is nothing to "schedule" in advance — permission is requested here
   // anyway so it's ready by the time checkAndNudgeIfDue() needs it, but the actual nudge
@@ -72,6 +72,20 @@ async function scheduleDailyReminder(timeString, lang, { ask = true } = {}) {
       smallIcon: 'ic_stat_icon_config_sample'
     }]
   });
+}
+
+// SPEC:R37 called on a return to the app with the reminder on. While
+// notifications are refused the plugin rejects schedule(), so no alarm exists; a grant made
+// in the system settings would otherwise leave it missing until the next launch. Re-arms
+// only when notifications are allowed and no reminder is pending (cancel() would also clear
+// a reminder already showing), and never asks.
+async function rearmIfMissing(timeString, lang) {
+  if (IS_WEB_BUILD) return false;
+  if (!(await checkNotificationsAllowed())) return false;
+  const pending = await LocalNotifications.getPending();
+  if (pending.notifications.some(n => n.id === 1)) return false;
+  await scheduleDailyReminder(timeString, lang, { ask: false });
+  return true;
 }
 
 async function cancelDailyReminder() {
@@ -193,6 +207,7 @@ async function getReliabilityStatus() {
 
 window.PenelopeNotifications = {
   scheduleDailyReminder,
+  rearmIfMissing,
   cancelDailyReminder,
   requestPermission,
   requestNotificationAccess,

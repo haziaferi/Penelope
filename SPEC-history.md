@@ -129,6 +129,10 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v17 (v16 is on the unmerged owner-csp branch) · builder
 - 2026-12-11 · R60 · changed · accent #7e492c -> #7a4c23 (less red, OKLCh hue 48 -> 60): on and partly-on ratios 4.70:1 · owner
 - 2026-12-11 · R60 · changed · forced-colors mode draws the three states in system colours · builder
+- 2026-12-11 · R61 · added · Content-Security-Policy in index.html limits the page to its own origin · owner
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v16 · builder
+- 2026-12-11 · R45 · changed · CACHE_VERSION penelope-v18 (main reached v17 with #14) · builder
+- 2026-12-11 · R52 · changed · the device walk also checks R61: no Content-Security-Policy error in logcat · owner
 - 2026-12-12 · R37 · changed · evidence: exact-alarm check reads exact_alarm, so allowed exact alarms are no longer flagged · builder
 - 2026-12-12 · R52 · changed · evidence: 23 unit cases, R37 case added · builder
-- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v19 (v18 is on the unmerged owner-csp branch) · builder
+- 2026-12-12 · R45 · changed · CACHE_VERSION penelope-v19 (main reached v18 with #13) · builder

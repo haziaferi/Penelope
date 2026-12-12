@@ -215,6 +215,7 @@ This scaffold already passes the standard hardening checks:
   device-to-device transfer (Android 12+)
 ✓ networkSecurityConfig set, cleartext traffic disabled
 ✓ No INTERNET permission requested at all — the app is fully offline
+✓ Content-Security-Policy in index.html: the page loads and contacts only its own origin
 ✓ android:exported explicitly set on all components
 ✓ enableOnBackInvokedCallback (predictive back gesture support)
 ✓ minifyEnabled + shrinkResources in release builds
